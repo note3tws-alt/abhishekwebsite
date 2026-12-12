@@ -74,7 +74,9 @@ for _p in POSTS:
 """
 # ---- service pages and case studies (data in src/landing.py) ----
 from urllib.parse import quote as _q
-from landing import SERVICE_PAGES, CASE_STUDIES, ROAS_NOTE, KANNUR_PAGES
+from landing import SERVICE_PAGES, CASE_STUDIES, ROAS_NOTE, KANNUR_PAGES, WEB_PROJECTS
+MARKETING_CS = CASE_STUDIES
+CASE_STUDIES = CASE_STUDIES + WEB_PROJECTS   # website design case studies share the case-study template and URLs
 SERVICE_PAGES = SERVICE_PAGES + KANNUR_PAGES
 SVC_BY = {s['id']: s for s in SERVICE_PAGES}
 CS_BY = {c['id']: c for c in CASE_STUDIES}
@@ -84,6 +86,10 @@ def _faq_html(items):
                     for i, (q, a) in enumerate(items)) + '</div></div>')
 def _cs_card(c):
     return (f'<a class="post-card" href="@{c["id"]}"><span class="pc-cat">{c["years"]} · {c["where"]}</span>'
+            f'<h3>{c["name"]}</h3><p>{c["excerpt"]}</p><span class="pc-meta">{c["role"]} · Read case study {{{{i:arrow}}}}</span></a>')
+def _web_card(c):
+    return (f'<a class="post-card web-card" href="@{c["id"]}"><span class="web-shot">{{{{photo:{c["shot"]}}}}}</span>'
+            f'<span class="pc-cat">Website · {c["domain"]}</span>'
             f'<h3>{c["name"]}</h3><p>{c["excerpt"]}</p><span class="pc-meta">{c["role"]} · Read case study {{{{i:arrow}}}}</span></a>')
 for _s in SERVICE_PAGES:
     _cells = ''.join(f'<div class="xcell">{{{{i:{ic}}}}}<h3>{h}</h3><p>{d}</p></div>' for ic, h, d in _s['incl'])
@@ -160,7 +166,8 @@ for _s in SERVICE_PAGES:
 </section>
 <!--/PAGE-->
 """
-_cs_grid = ''.join(_cs_card(c) for c in CASE_STUDIES)
+_cs_grid = ''.join(_cs_card(c) for c in MARKETING_CS)
+_web_grid = ''.join(_web_card(c) for c in WEB_PROJECTS)
 _gen += f"""
 <!--PAGE:case-studies-->
 <section class="block page-hero">
@@ -177,8 +184,18 @@ _gen += f"""
 <section class="block" style="border-top:0"><div class="post-grid">{_cs_grid}</div>
   <div class="also">{{{{i:check}}}}<span><b>How these are written:</b> no invented numbers. Where a business’s figures aren’t published, the case study says so instead of guessing.</span></div>
 </section>
+<div class="gap"></div>
+<section class="block" id="websites">
+  <div class="split-head"><h2>Websites <span class="ghost">I’ve designed and built.</span></h2><p class="muted">Marketing works better when the website is built to convert. Two live sites, each with a short case study.</p></div>
+  <div class="post-grid web-grid">{_web_grid}</div>
+</section>
 <!--/PAGE-->
 """
+def _web_shot(c):
+    if not c.get('url'): return ''
+    return (f'\n<section class="block web-live" style="border-top:0"><a class="web-frame" href="{c["url"]}" target="_blank" rel="noopener">'
+            f'<span class="web-bar"><i></i><i></i><i></i><span>{c["domain"]}</span></span>{{{{photo:{c["shot"]}}}}}</a>'
+            f'<div class="btn-row"><a class="btn btn-dark" href="{c["url"]}" target="_blank" rel="noopener">Visit {c["domain"]} {{{{i:arrowur}}}}</a></div></section>')
 for _c in CASE_STUDIES:
     _i = CASE_STUDIES.index(_c); _others = [CASE_STUDIES[(_i + k) % len(CASE_STUDIES)] for k in (1, 2, 3)]
     _gen += f"""
@@ -196,9 +213,9 @@ for _c in CASE_STUDIES:
     <div class="xcell">{{{{i:team}}}}<h3>Role</h3><p>{_c['role']}</p></div>
     <div class="xcell">{{{{i:cal}}}}<h3>When</h3><p>{_c['years']}</p></div>
     <div class="xcell">{{{{i:pin}}}}<h3>Where</h3><p>{_c['where']}</p></div>
-    <div class="xcell">{{{{i:megaphone}}}}<h3>Channels</h3><p>{_c['channels']}</p></div>
+    <div class="xcell">{{{{i:megaphone}}}}<h3>{_c.get('facts_label', 'Channels')}</h3><p>{_c['channels']}</p></div>
   </div>
-</section>
+</section>{_web_shot(_c)}
 <div class="gap"></div>
 <section class="block">
   <article class="article">{_c['body']}
@@ -312,6 +329,7 @@ def logos(s, mode):
     return re.sub(r'\{\{logo:([\w-]+)\}\}', rep, s)
 
 PHOTO_DIR = os.path.join(SRC, 'photos')
+SHOT_ALT = {c['shot']: c['shot_alt'] for c in WEB_PROJECTS}   # website screenshots
 MIME = {'.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp'}
 HERO_SRCSET = '/img/abhishek-suit-480.webp 480w, /img/abhishek-suit-720.webp 720w, /img/abhishek-suit.jpg 1000w'
 HERO_SIZES = '(max-width: 767px) 280px, 440px'
@@ -324,9 +342,11 @@ def photos(s, mode):
             src = 'data:%s;base64,%s' % (MIME[ext], base64.b64encode(open(os.path.join(PHOTO_DIR, f), 'rb').read()).decode())
         else:
             src = '/img/' + f
-        alt = '@TheWorldStories profile picture' if name.startswith('tws') else 'Abhishek Prakash, digital marketing specialist in Dubai'
+        alt = ('@TheWorldStories profile picture' if name.startswith('tws') else SHOT_ALT[name] if name in SHOT_ALT
+               else 'Abhishek Prakash, digital marketing specialist in Dubai')
         w, h = imgsize(os.path.join(PHOTO_DIR, f))
         extra = ' fetchpriority="high"' if name == 'abhishek-suit' else ' decoding="async"'
+        if name in SHOT_ALT: extra += ' loading="lazy"'
         if name == 'abhishek-suit' and mode != 'spa':   # responsive hero: smaller WebP files for phones (performance, LCP)
             extra += ' srcset="%s" sizes="%s"' % (HERO_SRCSET, HERO_SIZES)
         return '<img src="%s" alt="%s" width="%d" height="%d"%s>' % (src, alt, w, h, extra)
@@ -388,7 +408,7 @@ DESCS['freelance-dubai'] = 'How hiring a freelance digital marketer in Dubai wor
 TITLES['payyanur'] = 'Digital Marketer in Payyanur, Kannur | Abhishek Prakash'
 DESCS['payyanur'] = 'Digital marketer for Payyanur businesses: Meta Ads, Instagram, content and lead generation. Worked with Unicorn Bakes, Brandvo Digital and Land4Sale Payyanur.'
 TITLES['case-studies'] = 'Digital Marketing Case Studies | Abhishek Prakash'
-DESCS['case-studies'] = 'Case studies from Abhishek Prakash: @TheWorldStories (3.2M followers), Unicorn Bakes and Zee Real Estate, with role and team work kept separate.'
+DESCS['case-studies'] = 'Case studies from Abhishek Prakash: @TheWorldStories (3.2M followers), Unicorn Bakes, Zee Real Estate, and websites he designed and built.'
 
 body = ''.join(f'<div data-page="{p}" data-title="{TITLES.get(p, "Abhishek Prakash")}">{fill(grab("PAGE", p))}</div>' for p in pages)
 import base64 as _b64
@@ -452,7 +472,7 @@ LLMS_INTRO = """# Abhishek Prakash
 - Contact: abhisheksayyy@gmail.com, +971 58 861 5423 (phone and WhatsApp), https://abhishekreally.com/contact
 - Profiles: https://www.linkedin.com/in/prakashabhishek, https://www.instagram.com/abhishekdigitalasia/
 """
-SITE_UPDATED = '2026-11-27'   # bump when page content changes (sitemap lastmod, article dateModified)
+SITE_UPDATED = '2026-12-12'   # bump when page content changes (sitemap lastmod, article dateModified)
 WEBSITE = {"@type": "WebSite", "@id": "https://abhishekreally.com/#website", "url": "https://abhishekreally.com/", "name": "Abhishek Prakash",
   "alternateName": "abhishekreally.com", "inLanguage": "en", "publisher": {"@id": "https://abhishekreally.com/#person"}}
 def _ld(*nodes):
@@ -534,7 +554,8 @@ for _c in CASE_STUDIES:
     LD[_c['id']] = _ld({"@type": "Article", "headline": _strip(_c['h1']), "description": _c['desc'], "url": _u, "mainEntityOfPage": _u,
                         "author": {"@type": "Person", "@id": "https://abhishekreally.com/#person", "name": "Abhishek Prakash", "url": SITE + "/about"},
                         "publisher": {"@id": "https://abhishekreally.com/#person"}, "datePublished": SITE_UPDATED, "dateModified": SITE_UPDATED,
-                        "image": SITE + "/img/og-image.jpg", "about": _c['name'], "inLanguage": "en"},
+                        "image": SITE + ("/img/" + _c['shot'] + ".webp" if _c.get('shot') else "/img/og-image.jpg"),
+                        "about": {"@type": "WebSite", "name": _c['name'], "url": _c['url']} if _c.get('url') else _c['name'], "inLanguage": "en"},
                        PERSON, _crumbs(("Case studies", SITE + "/case-studies"), (_c['crumb'], _u)))
 LD['kerala'] = _ld({"@type": "Service", "name": "Digital marketing in Kerala", "serviceType": "Digital Marketing", "url": SITE + "/digital-marketing-expert-kerala",
     "provider": {"@id": "https://abhishekreally.com/#person"}, "areaServed": [{"@type": "State", "name": "Kerala"}] + [{"@type": "City", "name": n} for n in ["Kannur", "Kozhikode", "Kochi", "Thrissur", "Malappuram", "Thiruvananthapuram"]],
