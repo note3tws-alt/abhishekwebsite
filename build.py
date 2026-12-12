@@ -186,7 +186,7 @@ _gen += f"""
 </section>
 <div class="gap"></div>
 <section class="block" id="websites">
-  <div class="split-head"><h2>Websites <span class="ghost">I’ve designed and built.</span></h2><p class="muted">Marketing works better when the website is built to convert. Two live sites, each with a short case study.</p></div>
+  <div class="split-head"><h2>Websites <span class="ghost">I’ve designed and built.</span></h2><p class="muted">Marketing works better when the website is built to convert. Three live sites, each with a short case study.</p></div>
   <div class="post-grid web-grid">{_web_grid}</div>
 </section>
 <!--/PAGE-->

@@ -974,7 +974,8 @@ a.xcell{color:inherit;text-decoration:none}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 /* ---- Website design case studies (12 Dec 2026) ---- */
-.web-grid{grid-template-columns:repeat(2,1fr)}
+.web-grid{grid-template-columns:repeat(3,1fr)}
+@media (max-width:1023px) and (min-width:768px){.web-grid{grid-template-columns:repeat(2,1fr)}}
 .web-card .web-shot{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:8px;aspect-ratio:16/10;background:var(--soft)}
 .web-card .web-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
 .web-card:hover .web-shot img{transform:scale(1.02)}
