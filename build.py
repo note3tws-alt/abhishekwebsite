@@ -231,6 +231,7 @@ for _c in CASE_STUDIES:
 """
 _home_blog = ''.join(_card(p) for p in reversed(POSTS[-3:]))  # three newest
 raw = raw.replace('{{home-blog}}', _home_blog)
+raw = raw.replace('{{home-web}}', _web_grid)
 raw = raw.replace('\n<!--PAGE:thanks-->', _gen + '\n<!--PAGE:thanks-->', 1)
 
 P = {
