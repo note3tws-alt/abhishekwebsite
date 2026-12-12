@@ -600,3 +600,77 @@ KANNUR_PAGES = [
  ],
 },
 ]
+
+# ---------------------------------------------------------------- website design work (12 Dec 2026)
+# Websites Abhishek designed and built (confirmed by Hola). Copy describes only what is visible on the live sites:
+# no traffic, ranking, lead or revenue figures, and none of the businesses' own stats are repeated as his results.
+WEB_PROJECTS = [
+{
+ 'id': 'cs-theglodoc', 'slug': 'case-studies/theglodoc-website', 'crumb': 'THEGLODOC website', 'kind': 'web',
+ 'name': 'THEGLODOC website', 'years': '2026', 'where': 'Kannur, Kerala', 'role': 'Website design and build',
+ 'channels': 'Brand partnerships, health education, YouTube and Instagram', 'facts_label': 'Built for',
+ 'url': 'https://theglodoc.in/', 'domain': 'theglodoc.in', 'shot': 'site-theglodoc',
+ 'shot_alt': 'Home page of theglodoc.in, the website for Dr. Athmika Prakash',
+ 'seo_title': 'Website Case Study: THEGLODOC (theglodoc.in)',
+ 'desc': 'Abhishek Prakash designed and built theglodoc.in for Dr. Athmika Prakash, a doctor and health creator in Kannur: a site for brand collabs and health education.',
+ 'excerpt': 'A personal website for a Kannur doctor and health creator, built to win brand collaborations and share health education.',
+ 'h1': 'THEGLODOC: <span class="ghost">a website for a doctor who creates content.</span>',
+ 'lead': 'I designed and built theglodoc.in for Dr. Athmika Prakash, a doctor and certified consultant medical cosmetologist in Kannur who makes health education videos on Instagram and YouTube.',
+ 'body': '''
+<h2>The context</h2>
+<p>THEGLODOC is the health education and brand collaboration work of Dr. Athmika Prakash, a BHMS doctor in Kannur, Kerala. She posts short videos about women’s health, gut health, skin and hair as <strong>@the.glodoc</strong>. Brands that want to work with a creator need to see quickly who she is, what she talks about and how a collaboration works, and her audience needs a place to learn more.</p>
+<h2>What the website does</h2>
+<ul>
+<li><strong>Introduces her clearly:</strong> a home page that says who she is, her qualifications and where she posts, with a clear “Book a Paid Collab” button</li>
+<li><strong>Sells collaborations:</strong> a brand partnerships page with the formats she offers, how a collab works and an enquiry section</li>
+<li><strong>Media kit:</strong> a downloadable PDF media kit and an online version of it</li>
+<li><strong>Health education:</strong> four topic pages (women’s health, gut and everyday health, skin and hair, medical cosmetology) and a videos page with her YouTube Shorts</li>
+<li><strong>Trust pages a health site needs:</strong> an editorial policy, a medical disclaimer, a privacy policy and terms of use, and a paid-partnership label on sponsored work</li>
+<li><strong>Built to be found:</strong> a page for each topic, an XML sitemap, structured data and a social share card</li>
+</ul>
+<h2>My role</h2>
+<p>I designed and built the website. The health content, the videos and the brand collaborations are Dr. Athmika’s own work.</p>
+<h2>What other creators and professionals can take from it</h2>
+<ul>
+<li>A creator’s website should make the next step obvious for a brand: see the work, read the media kit, send a brief.</li>
+<li>In health, trust is the product. Clear qualifications, a disclaimer and an editorial policy belong on the site from day one.</li>
+<li>One page per topic gives search engines and people a clear place to land.</li>
+</ul>
+<p>See the live site at <a href="https://theglodoc.in/" target="_blank" rel="noopener">theglodoc.in</a>. Need a website that brings in enquiries? <a href="@contact">Tell me about your project</a>.</p>
+''',
+},
+{
+ 'id': 'cs-brandvo-website', 'slug': 'case-studies/brandvo-digital-website', 'crumb': 'Brandvo Digital website', 'kind': 'web',
+ 'name': 'Brandvo Digital Co. website', 'years': '2026', 'where': 'Payyanur, Kannur, Kerala', 'role': 'Website design and build',
+ 'channels': 'Agency services, local SEO pages, lead enquiries', 'facts_label': 'Built for',
+ 'url': 'https://brandvodigital.com/', 'domain': 'brandvodigital.com', 'shot': 'site-brandvo-digital',
+ 'shot_alt': 'Home page of brandvodigital.com, the website for Brandvo Digital Co.',
+ 'seo_title': 'Website Case Study: Brandvo Digital Co. (Payyanur)',
+ 'desc': 'Abhishek Prakash designed and built brandvodigital.com for Brandvo Digital Co., a Payyanur agency: service, industry and Kerala location pages built for enquiries.',
+ 'excerpt': 'An agency website for a Payyanur digital marketing company, with service, industry and Kerala location pages built to bring in enquiries.',
+ 'h1': 'Brandvo Digital Co.: <span class="ghost">an agency website built for local search.</span>',
+ 'lead': 'I designed and built brandvodigital.com for Brandvo Digital Co., a digital marketing and creative agency based in Payyanur, Kerala.',
+ 'body': '''
+<h2>The context</h2>
+<p>Brandvo Digital Co. is a digital marketing and creative agency in Payyanur, Kannur, working with businesses across Kerala. An agency is judged by its own website first, so the site had to look premium, explain the services clearly and turn visitors into strategy calls.</p>
+<h2>What the website does</h2>
+<ul>
+<li><strong>A clear home page:</strong> what the agency does, the team behind it, a five-step process, client testimonials and a contact form that asks which service the visitor needs</li>
+<li><strong>Service pages:</strong> separate pages for social media marketing, Meta Ads, performance marketing, lead generation, SEO, local SEO, website design and branding</li>
+<li><strong>Industry pages:</strong> real estate, healthcare, beauty and salons, and food and restaurants</li>
+<li><strong>Kerala location pages:</strong> 15 pages for places such as Kannur, Payyanur, Kozhikode, Kochi and Thiruvananthapuram, so local searches find a relevant page</li>
+<li><strong>Proof and content:</strong> a Unicorn Bakes case study and a blog</li>
+<li><strong>Easy to contact:</strong> phone, email and WhatsApp on every page, plus structured data for the business and an XML sitemap</li>
+</ul>
+<h2>My role</h2>
+<p>I designed and built the website. The agency’s client work, testimonials and figures shown on the site belong to Brandvo Digital Co. and its team.</p>
+<h2>What other agencies and local businesses can take from it</h2>
+<ul>
+<li>Give each service, industry and town its own page. Search engines match a page to a search, not a whole website.</li>
+<li>Put the people and the process on the home page. Clients buy from people they can see.</li>
+<li>Make contact one tap away on mobile, especially WhatsApp in Kerala.</li>
+</ul>
+<p>See the live site at <a href="https://brandvodigital.com/" target="_blank" rel="noopener">brandvodigital.com</a>, or read my <a href="@cs-unicorn-bakes">Unicorn Bakes case study</a>. Need a website that brings in enquiries? <a href="@contact">Tell me about your project</a>.</p>
+''',
+},
+]
