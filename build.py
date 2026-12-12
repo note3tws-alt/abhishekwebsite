@@ -56,7 +56,7 @@ for _p in POSTS:
     <h1>{_p['h1']}</h1>
   </div>
   <div class="right">
-    <div class="byline"><span class="me-pic sm">{{{{photo:abhishek-headshot}}}}</span><div><b>Abhishek Prakash</b><span>{_p.get('date_label', DATE_LABEL)} · {_p['read']}</span></div></div>
+    <div class="byline"><span class="me-pic sm">{{{{photo:abhishek-headshot-sm}}}}</span><div><b>Abhishek Prakash</b><span>{_p.get('date_label', DATE_LABEL)} · {_p['read']}</span></div></div>
     <p>{_p['excerpt']}</p>
   </div>
 </section>
@@ -332,8 +332,8 @@ def logos(s, mode):
 PHOTO_DIR = os.path.join(SRC, 'photos')
 SHOT_ALT = {c['shot']: c['shot_alt'] for c in WEB_PROJECTS}   # website screenshots
 MIME = {'.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp'}
-HERO_SRCSET = '/img/abhishek-suit-480.webp 480w, /img/abhishek-suit-720.webp 720w, /img/abhishek-suit.jpg 1000w'
-HERO_SIZES = '(max-width: 767px) 280px, 440px'
+HERO_SRCSET = '/img/abhishek-suit-480.webp 480w, /img/abhishek-suit-560.webp 560w, /img/abhishek-suit-720.webp 720w, /img/abhishek-suit.jpg 1000w'
+HERO_SIZES = '(max-width: 767px) 320px, 440px'
 def photos(s, mode):
     def rep(m):
         name = m.group(1)
@@ -347,11 +347,11 @@ def photos(s, mode):
                else 'Abhishek Prakash, digital marketing specialist in Dubai')
         w, h = imgsize(os.path.join(PHOTO_DIR, f))
         extra = ' fetchpriority="high"' if name == 'abhishek-suit' else ' decoding="async"'
-        if name in SHOT_ALT: extra += ' loading="lazy"'
+        if name in SHOT_ALT or m.group(2): extra += ' loading="lazy"'   # {{photo:name|lazy}} = below the fold
         if name == 'abhishek-suit' and mode != 'spa':   # responsive hero: smaller WebP files for phones (performance, LCP)
             extra += ' srcset="%s" sizes="%s"' % (HERO_SRCSET, HERO_SIZES)
         return '<img src="%s" alt="%s" width="%d" height="%d"%s>' % (src, alt, w, h, extra)
-    return re.sub(r'\{\{photo:([\w-]+)\}\}', rep, s)
+    return re.sub(r'\{\{photo:([\w-]+)(\|lazy)?\}\}', rep, s)
 
 def url_for(p):
     """Clean, root-relative URL for a page id. Matches the canonical URLs and the sitemap (Netlify serves about.html at /about)."""
@@ -371,11 +371,38 @@ def links(s, mode):
     return re.sub(r'href="@([\w-]+)"', rep, s)
 
 GA_ID = 'G-3WZ931YKTM'   # GA4 measurement ID (G-XXXXXXXXXX). Empty = no tracking tag.
-GA_TAG = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA_ID}",{{"anonymize_ip":true}});</script>' if GA_ID else '')
+# GA4: the gtag config is queued at once (so page views and events are never lost), but Google's ~150 KB library is
+# fetched only after the page has loaded and gone idle, or on the visitor's first scroll/tap/key, whichever comes first.
+# This keeps the third-party script off the critical path (faster first paint and LCP, less main-thread blocking on phones).
+GA_TAG = (f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA_ID}",{{"anonymize_ip":true}});'
+          f'(function(w,d){{var done=0;function go(){{if(done)return;done=1;var s=d.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id={GA_ID}";d.head.appendChild(s)}}'
+          f'w.addEventListener("load",function(){{w.requestIdleCallback?requestIdleCallback(go,{{timeout:2000}}):setTimeout(go,200)}});'
+          f'["scroll","pointerdown","keydown","touchstart"].forEach(function(e){{w.addEventListener(e,go,{{once:true,passive:true}})}})}})(window,document);</script>' if GA_ID else '')
 _FONT_URL = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap'
 FONT = (f'<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         f'<link rel="preload" as="style" href="{_FONT_URL}"><link rel="stylesheet" href="{_FONT_URL}" media="print" onload="this.media=\'all\'">'
         f'<noscript><link rel="stylesheet" href="{_FONT_URL}"></noscript>')
+# Hosted site: Plus Jakarta Sans is self-hosted (src/fonts, SIL Open Font License, same files Google Fonts serves).
+# Saves two extra connections (fonts.googleapis.com + fonts.gstatic.com) and lets the font arrive with the page.
+FONT_FILES = {'latin': 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD',
+              'latin-ext': 'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF'}
+FONT_FACE = ''.join("@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 800;font-display:swap;"
+                    f"src:url(/fonts/plus-jakarta-sans-{k}.woff2) format('woff2');unicode-range:{r}}}" for k, r in FONT_FILES.items())
+FONT_HOSTED = '<link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin.woff2" crossorigin>'
+
+def minify_css(c):
+    """Safe CSS minifier: drops comments and layout whitespace, keeps every rule (styles.css relies on rule order)."""
+    c = re.sub(r'/\*.*?\*/', '', c, flags=re.S)
+    c = re.sub(r'\s+', ' ', c)
+    c = re.sub(r'\s*([{};,>])\s*', r'\1', c)      # spaces around these never matter in this stylesheet (no '+' or '~' touched: calc() needs them)
+    c = c.replace(';}', '}')
+    return c.strip()
+
+import hashlib as _hl
+def fingerprint(name, data):
+    """assets/name.<hash>.ext: a new file name whenever the content changes, so browsers can cache it for a year."""
+    stem, ext = os.path.splitext(name)
+    return 'assets/%s.%s%s' % (stem, _hl.sha256(data.encode()).hexdigest()[:10], ext)
 DESC = 'Abhishek Prakash, Dubai-based digital marketing specialist with 7+ years across India and the UAE: Meta Ads, performance marketing and content.'
 os.makedirs(OUT, exist_ok=True)
 
@@ -433,8 +460,13 @@ open(os.path.join(OUT, 'abhishek-really.html'), 'w', encoding='utf-8').write(spa
 # ---- hosted: real multi-page site ----
 H = os.path.join(OUT, 'abhishek-really-site')
 shutil.rmtree(H, ignore_errors=True); os.makedirs(H)
-open(os.path.join(H, 'styles.css'), 'w', encoding='utf-8').write(css)
+CSS_INLINE = minify_css(FONT_FACE + css)       # inlined in every page: no render-blocking stylesheet request
+open(os.path.join(H, 'styles.css'), 'w', encoding='utf-8').write(CSS_INLINE)   # kept for anything that still links it
 open(os.path.join(H, 'main.js'), 'w', encoding='utf-8').write(js)
+JS_FILE = fingerprint('main.js', js)
+os.makedirs(os.path.join(H, 'assets'))
+open(os.path.join(H, JS_FILE), 'w', encoding='utf-8').write(js)
+shutil.copytree(os.path.join(SRC, 'fonts'), os.path.join(H, 'fonts'))
 os.makedirs(os.path.join(H, 'img', 'logos'))
 for f in os.listdir(PHOTO_DIR):
     shutil.copy(os.path.join(PHOTO_DIR, f), os.path.join(H, 'img', f))
@@ -603,18 +635,18 @@ for p in pages + ['thanks', 'notfound']:
 <script>document.documentElement.classList.add('rv-js')</script>
 {GA_TAG}
 <meta name="description" content="{DESCS.get(p, DESC)}">
-{FONT}
+{FONT_HOSTED}
+<style>{CSS_INLINE}</style>
 {FAVICON}
 {og}
 {LD.get(p, "")}
-<link rel="stylesheet" href="/styles.css">
 </head>
 <body data-current="{NAV_KEY.get(p, p)}">
 {links(fill(header), 'mpa')}
 <main class="wrap"><div class="frame">
 {links(fill(grab("PAGE", p)), 'mpa').replace('<form class="form" id="contact-form" novalidate>', FORM_NETLIFY)}
 {links(fill(footer), 'mpa').replace('</div></div>', '</div></main>', 1)}
-<script src="/main.js" defer></script>
+<script src="/{JS_FILE}" defer></script>
 </body>
 </html>
 '''
@@ -676,6 +708,15 @@ open(os.path.join(H, 'netlify.toml'), 'w', encoding='utf-8').write('''[build]
 
 [[headers]]
   for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+# assets/ file names carry a content hash (main.<hash>.js), so they can be cached for a year
+[[headers]]
+  for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 [[headers]]

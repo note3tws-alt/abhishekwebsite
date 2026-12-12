@@ -75,8 +75,8 @@
 
   /* blur-to-focus reveal: blocks start blurred and sharpen as they enter the screen */
   var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var RV=['.hero-copy>*','.hero-vis .pill','.portrait','.float-card','.page-hero .left>*','.page-hero .right','.about-hero .left>*','.about-photo .pop','.name-card',
-    '.split-head>*','.ai-left>*','.ai-right>*','.story-copy>*','.story-vis','.stat','.tool','.jr','.xcell','.wm','.lead-cell','.next-row','.svc-detail','.also','.step',
+  /* the above-the-fold intro (hero copy, portrait, float cards, page heroes) animates in pure CSS, see styles.css "herorise" */
+  var RV=['.split-head>*','.ai-left>*','.ai-right>*','.story-copy>*','.story-vis','.stat','.tool','.jr','.xcell','.wm','.lead-cell','.next-row','.svc-detail','.also','.step',
     '.faq details','.social','.post-card','.brands-head>*','.marquee','.spot-logo','.spot-copy>*','.philosophy .label','.q-lead','.q-cols p','.q-sign','.c-item','.form .field','.edu-list>.label','.edu-item','.cta>div','.foot-top>*'];
   var GRID='.xgrid,.clients,.stats,.tools,.socials,.q-cols,.edu-items,.steps,.form';
   var io=null;

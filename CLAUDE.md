@@ -32,7 +32,8 @@ Preview locally: `python3 tools/serve.py` → http://localhost:8000. (Internal l
 | `src/chat.js` | "AP Assistant" chat widget (concatenated after main.js at build time). |
 | `src/brand/` | Logo SVGs, favicon/app icons, official WhatsApp glyphs (from WhatsApp's brand pack; use unmodified). |
 | `src/logos/` | Client logos (supplied by Abhishek). |
-| `src/photos/` | `abhishek-suit.jpg` (home hero), `abhishek-headshot.webp` (cut-out, About/Contact/chat), `tws-avatar.jpg` (@TheWorldStories avatar). |
+| `src/photos/` | `abhishek-suit.jpg` + `-480/-560/-720.webp` (home hero srcset), `abhishek-headshot.webp` (cut-out, About), `abhishek-headshot-sm.webp` (small round avatars: contact, quote sign-off, blog byline, chat), `tws-avatar.webp` (@TheWorldStories avatar). |
+| `src/fonts/` | Self-hosted Plus Jakarta Sans (variable woff2, latin + latin-ext, OFL). The hosted site no longer calls Google Fonts; the SPA preview still does. |
 | `build.py` | Templating, per-page SEO titles/descriptions (`TITLES`, `DESCS`), JSON-LD structured data (`LD`), sitemap, robots, netlify.toml, 404/thanks pages, zip. |
 | `tools/make_icons.js` | Regenerates favicon PNGs from `src/brand/mark*.svg` (needs Playwright). |
 | `tools/make_og.js` | Regenerates the 1200×630 social share card `src/brand/og-image.jpg` (needs Playwright). |
@@ -43,7 +44,7 @@ Preview locally: `python3 tools/serve.py` → http://localhost:8000. (Internal l
 - `href="@about"` → link to a page id (hyphens allowed, e.g. `@google-first-page`). Becomes the clean URL `/about` on the real site (matching the canonical and sitemap) and `#about` in the preview. File names come from `FILE_NAMES` in build.py (e.g. `kannur` → `/digital-marketing-kannur`). The build stops with an error on an unknown `@id`.
 - `{{i:name}}` → inline SVG icon from the `P` dict in build.py.
 - `{{logo:slug}}` → client logo from `src/logos/slug.png`.
-- `{{photo:name}}` → photo from `src/photos/`.
+- `{{photo:name}}` → photo from `src/photos/`. `{{photo:name|lazy}}` adds `loading="lazy"` (use below the fold only).
 - `{{brandmark}}` → the AP logo (inline SVG from `src/brand/inline.svg`).
 - `{{waicon}}` → official white WhatsApp glyph.
 - `{{partname}}` → a `<!--PART:partname-->` block (e.g. `{{stats}}`, `{{faq}}`, `{{clients}}`, `{{brands-marquee}}`, `{{journey-short}}`, `{{journey-full}}`, `{{expertise}}`, `{{philosophy}}`, `{{socials}}`).
@@ -111,6 +112,15 @@ Keep all copy consistent with these. Do not invent clients, numbers, testimonial
 - **SEO build (16 Nov 2026):** Abhishek confirmed he takes work from Dubai and anywhere in Kerala, and approved case studies. Added `/digital-marketing-expert-kerala`, `/freelance-digital-marketer-dubai`, six `/services/*` pages, `/case-studies` + 3 studies (Fairmont study removed 22 Nov 2026), a "Work" menu item, a Locations footer column, and qualifying fields on the contact form. Nested pages are `services/x.html` next to `services.html`; netlify.toml force-rewrites `/services` and `/case-studies` to the hub pages. Case studies publish no figures other than the archived 3.21M followers.
 
 - **Dubai SEO build (26 Nov 2026):** home now targets "Freelance Digital Marketer in Dubai" (title + H1 role line, services grid linking every service page). `/freelance-digital-marketer-dubai` became the hiring guide ("Hire a freelance digital marketer in Dubai": who, ways to work, freelancer vs agency, first 90 days, industries, pricing models without prices, how to choose, FAQ). Dubai service pages got `problems` + `local` sections (rendered for any service page that has them) and a service-specific WhatsApp button. New `/services/google-ads` and `/services/seo` (Dubai). Three posts with their own `date`: freelancer vs agency, Meta Ads budget, Google vs Meta Ads. Blog index and home show newest posts first. Hero image has a WebP `srcset` (`src/photos/abhishek-suit-480/720.webp`); Google Fonts load without blocking render. Keyword-to-URL map: /mnt/project-files/seo-dubai-2026-11-26/.
+
+## Speed setup (Dec 2026)
+
+- CSS is minified and **inlined** into every page (`CSS_INLINE`); there is no render-blocking stylesheet. `/styles.css` is still written for anything old that links it.
+- JS ships as `/assets/main.<hash>.js` (`fingerprint()`), cached for a year via netlify.toml; the hash changes when main.js/chat.js change.
+- Fonts: self-hosted from `/fonts/` with a preload; `font-display:swap`.
+- GA4: config is queued inline at once, the gtag library loads after page load + idle or on first scroll/tap/key (`GA_TAG`). Events still fire.
+- Above-the-fold intro (hero copy, portrait, float cards, page heroes, about photo) animates in pure CSS (`herorise` in styles.css), not via main.js, so LCP doesn't wait for JS. Don't add those selectors back to `RV` in main.js.
+- Measure with Lighthouse mobile locally (PageSpeed API quota often exhausted).
 
 ## Open items
 
