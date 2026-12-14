@@ -24,61 +24,19 @@
   if(mb){mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o?'true':'false');});}
   function closeMenu(){if(nav){nav.classList.remove('open');}if(mb){mb.setAttribute('aria-expanded','false');}}
 
-  /* split headings into words so they can animate in */
-  function splitWords(el,cls){
-    if(el.getAttribute('data-split'))return;
-    el.setAttribute('data-split','1');
-    var full=el.textContent.replace(/\s+/g,' ').trim();  /* words below are aria-hidden; screen readers get this copy (aria-label isn't allowed on <p>) */
-    var i=0;
-    (function walk(node){
-      Array.prototype.slice.call(node.childNodes).forEach(function(n){
-        if(n.nodeType===3){
-          var frag=doc.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(function(part){
-            if(!part)return;
-            if(/^\s+$/.test(part)){frag.appendChild(doc.createTextNode(part));return;}
-            var w=doc.createElement('span');w.className='w';w.setAttribute('aria-hidden','true');w.style.setProperty('--i',i++);w.textContent=part;frag.appendChild(w);
-          });
-          node.replaceChild(frag,n);
-        }else if(n.nodeType===1&&n.tagName!=='BR'&&n.tagName.toLowerCase()!=='svg'){walk(n);}
-      });
-    })(el);
-    var sr=doc.createElement('span');sr.className='sr-only';sr.textContent=full;el.appendChild(sr);
-    el.classList.add(cls);
-  }
-  doc.querySelectorAll('.q-lead').forEach(function(el){splitWords(el,'split-hl');});
-
-  /* hero name: letters rise in one by one, then a soft glow passes over them now and then */
-  (function(){
-    var ht=doc.querySelector('.hero-title');
-    if(!ht||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))return;
-    ht.setAttribute('aria-label',ht.textContent.replace(/\s+/g,' ').trim());
-    var i=0;
-    (function walk(node){
-      Array.prototype.slice.call(node.childNodes).forEach(function(n){
-        if(n.nodeType===3){
-          var frag=doc.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(function(part){
-            if(!part)return;
-            if(/^\s+$/.test(part)){frag.appendChild(doc.createTextNode(part));return;}
-            var wd=doc.createElement('span');wd.className='wd';wd.setAttribute('aria-hidden','true');
-            Array.from(part).forEach(function(c){var ch=doc.createElement('span');ch.className='ch';ch.style.setProperty('--i',i++);ch.textContent=c;wd.appendChild(ch);});
-            frag.appendChild(wd);
-          });
-          node.replaceChild(frag,n);
-        }else if(n.nodeType===1){walk(n);}
-      });
-    })(ht);
-    ht.classList.add('name-anim');
-  })();
-
+  /* header gets a hairline once the page scrolls */
+  var head=doc.querySelector('.site-head');
+  if(head){var onS=function(){head.classList.toggle('scrolled',window.scrollY>8);};window.addEventListener('scroll',onS,{passive:true});onS();}
+  /* close the mobile menu after picking a link, or with Escape */
+  if(nav){nav.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu();});}
+  doc.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
 
   /* blur-to-focus reveal: blocks start blurred and sharpen as they enter the screen */
   var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* the above-the-fold intro (hero copy, portrait, float cards, page heroes) animates in pure CSS, see styles.css "herorise" */
-  var RV=['.split-head>*','.ai-left>*','.ai-right>*','.story-copy>*','.story-vis','.stat','.tool','.jr','.xcell','.wm','.lead-cell','.next-row','.svc-detail','.also','.step',
-    '.faq details','.social','.post-card','.brands-head>*','.marquee','.spot-logo','.spot-copy>*','.philosophy .label','.q-lead','.q-cols p','.q-sign','.c-item','.form .field','.edu-list>.label','.edu-item','.cta>div','.foot-top>*'];
-  var GRID='.xgrid,.clients,.stats,.tools,.socials,.q-cols,.edu-items,.steps,.form';
+  var RV=['.split-head>*','.sec-head>*','.story-grid>*','.timeline li','.case-vis','.case-body','.webs-head','.svcg','.lw','.jr','.xcell','.wm','.next-row','.svc-detail','.also','.step',
+    '.faq-list','.faq-wrap .side','.social','.post-card','.spot-logo','.spot-copy>*','.ph-inner>*','.q-cols p','.c-item','.cta>div','.cs-vis','.web-frame','.edu'];
+  var GRID='.xgrid,.clients,.logo-wall,.socials,.q-cols,.steps,.post-grid,.svcg-list,.timeline,.cases';
   var io=null;
   function arm(el){el.classList.remove('is-in','done');if(io)io.observe(el);}
   if(!reduceMotion&&'IntersectionObserver' in window){
@@ -94,7 +52,7 @@
       if(el.classList.contains('bz'))return;
       var p=el.parentNode,i=counts.get(p)||0;counts.set(p,i+1);
       var grid=p.matches&&p.matches(GRID);
-      var d=(grid?i%4:Math.min(i,6))*0.09+(el.classList.contains('float-card')?0.45:0);
+      var d=(grid?i%4:Math.min(i,4))*0.08;
       el.style.setProperty('--d',d.toFixed(2)+'s');
       el.classList.add('bz');
       io.observe(el);

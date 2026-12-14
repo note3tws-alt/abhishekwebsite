@@ -32,8 +32,8 @@ Preview locally: `python3 tools/serve.py` → http://localhost:8000. (Internal l
 | `src/chat.js` | "AP Assistant" chat widget (concatenated after main.js at build time). |
 | `src/brand/` | Logo SVGs, favicon/app icons, official WhatsApp glyphs (from WhatsApp's brand pack; use unmodified). |
 | `src/logos/` | Client logos (supplied by Abhishek). |
-| `src/photos/` | `abhishek-suit.jpg` + `-480/-560/-720.webp` (home hero srcset), `abhishek-headshot.webp` (cut-out, About), `abhishek-headshot-sm.webp` (small round avatars: contact, quote sign-off, blog byline, chat), `tws-avatar.webp` (@TheWorldStories avatar). |
-| `src/fonts/` | Self-hosted Plus Jakarta Sans (variable woff2, latin + latin-ext, OFL). The hosted site no longer calls Google Fonts; the SPA preview still does. |
+| `src/photos/` | `abhishek-portrait.jpg` + `-420/-620.webp` (home hero, a crop of `abhishek-suit.jpg`, which stays for JSON-LD), `abhishek-headshot.webp` (cut-out, About), `abhishek-headshot-sm.webp` (small round avatars: contact, quote sign-off, blog byline, chat), `tws-avatar.webp` (@TheWorldStories avatar). |
+| `src/fonts/` | Self-hosted Plus Jakarta Sans (variable woff2, latin + latin-ext, OFL) and Newsreader (regular + italic, 72pt optical size, latin, OFL). The hosted site no longer calls Google Fonts; the SPA preview still does. |
 | `build.py` | Templating, per-page SEO titles/descriptions (`TITLES`, `DESCS`), JSON-LD structured data (`LD`), sitemap, robots, netlify.toml, 404/thanks pages, zip. |
 | `tools/make_icons.js` | Regenerates favicon PNGs from `src/brand/mark*.svg` (needs Playwright). |
 | `tools/make_og.js` | Regenerates the 1200×630 social share card `src/brand/og-image.jpg` (needs Playwright). |
@@ -47,13 +47,13 @@ Preview locally: `python3 tools/serve.py` → http://localhost:8000. (Internal l
 - `{{photo:name}}` → photo from `src/photos/`. `{{photo:name|lazy}}` adds `loading="lazy"` (use below the fold only).
 - `{{brandmark}}` → the AP logo (inline SVG from `src/brand/inline.svg`).
 - `{{waicon}}` → official white WhatsApp glyph.
-- `{{partname}}` → a `<!--PART:partname-->` block (e.g. `{{stats}}`, `{{faq}}`, `{{clients}}`, `{{brands-marquee}}`, `{{journey-short}}`, `{{journey-full}}`, `{{expertise}}`, `{{philosophy}}`, `{{socials}}`).
+- `{{partname}}` → a `<!--PART:partname-->` block (e.g. `{{stats}}`, `{{faq}}`, `{{clients}}`, `{{logo-wall}}`, `{{tws-card}}`, `{{journey-full}}`, `{{philosophy}}`, `{{socials}}`; `{{home-cases}}`/`{{home-web}}`/`{{home-blog}}` are generated in build.py. `brands-marquee`, `journey-short` and `expertise` are no longer used).
 
 ### Adding things
 
 - **New page:** add a `<!--PAGE:id-->` block, add the id to `pages` (and `FILE_NAMES` if the URL should differ), add `TITLES[id]`/`DESCS[id]`, optionally `LD[id]`, and add it to the sitemap list in build.py.
 - **New blog post:** add a dict to `POSTS` in `src/posts.py`; it is picked up automatically (page, blog index, sitemap, structured data, "More articles").
-- **New client logo:** put the PNG in `src/logos/`, then add a tile to the `brands-marquee` part and a cell to the `clients` part. Logos with white text go on dark plates (`plate dk` / `mq-tile dk`).
+- **New client logo:** put the PNG in `src/logos/`, then add a tile to the `logo-wall` part and a cell to the `clients` part. Logos with white text go on dark tiles (`plate dk` / `lw dk`).
 
 ## Deploying
 
@@ -80,19 +80,23 @@ Keep all copy consistent with these. Do not invent clients, numbers, testimonial
 - **Contact:** abhisheksayyy@gmail.com · +971 58 861 5423 (also used as the WhatsApp number — confirm with Abhishek if unsure) · LinkedIn linkedin.com/in/prakashabhishek · Instagram instagram.com/abhishekdigitalasia. X and Facebook were removed on request.
 - **Removed on request (don't bring back):** projects/work gallery, "Hi, Abhishek here" greeting, "Available" badges, the yellow ring graphic, blur animations, the lime full stop after "Abhishek" in the footer, "including the accounts I managed through Brandvo".
 
-## Design system
+## Design system (editorial redesign, 14 Dec 2026)
 
-- **Look:** clean neutrals + one lime accent. Tokens in `:root`: `--ink #0e0e10`, `--paper #fff`, `--soft #f4f4f5`, `--lime #dfff4f`, `--night #0b0b0d`. Font: Plus Jakarta Sans (Google Fonts).
-- **Layout:** a 1200px framed column with hairline borders; sections are bordered `.block`s separated by `.gap` bands. Home hero is dark; philosophy block and footer are dark; the CTA band near the bottom is lime.
-- **Logo:** Abhishek's own AP mark (lime slash forming the A, joined to a white P on a dark tile), recreated as SVG in `src/brand/`. The original PNG is `src/brand/logo-mark-1024.png`.
-- **Motion:** blocks fade and rise into view (no blur) via IntersectionObserver; hero name letters rise in then a lime glow passes over them; achievement numbers count up; skills ticker; infinite client-logo strip; all respect `prefers-reduced-motion`.
-- **AP Assistant (chat.js):** rule-based assistant (no AI backend). Answers services/results/pricing/location/content/reply-time questions, collects name → need → email/phone, posts to Netlify Forms (`chatbot`) and offers WhatsApp/email hand-off. Pops up once per visit after 10 s with a bounce, lime glow and a Web Audio chime (browsers only allow sound after the visitor has clicked/tapped).
+- **Look:** warm off-white paper, charcoal type, one lime accent (from the AP logo) used sparingly: a dot on eyebrows and primary buttons, the marker under the hero's italic line, thin rules on result quotes. Tokens in `:root`: `--bg #f6f3ed`, `--paper #fbfaf7`, `--soft #efebe3`, `--ink #1c1b19`, `--muted #5f5b54`, `--ghost #77726a` (italic accents), `--line #e0dbd1`, `--lime #dfff4f`, `--night #171614`.
+- **Type:** headings in **Newsreader** (serif, regular + italic, self-hosted `src/fonts/newsreader*.woff2`); body in **Plus Jakarta Sans**. The `<span class="ghost">` / `<em>` part of a heading renders as grey italic serif. `h3` stays sans except where a section restyles it.
+- **Layout:** open 1280px column, no boxes. Sections are `.block`s separated by whitespace and a hairline top rule; `.gap` is hidden (kept so old markup still works). Section heads are `.sec-head` (eyebrow + h2 + note) or the older `.split-head`. Dark areas: the philosophy pull quote (full-bleed) and the footer.
+- **Home order:** hero (H1 = keyword kicker + headline, portrait `abhishek-portrait` crop of the suit photo) → typographic stats → Selected work (case rows built from `CASE_STUDIES` in landing.py via `_case_row`, plus the three website cards) → How I got here (story + timeline) → Services in 4 groups (links to all 8 service pages) → client logo wall (`{{logo-wall}}`) → philosophy → blog → FAQ (visible, matches FAQPage JSON-LD) with service-area links → closing CTA.
+- **Case study visuals** use only real material: the archived @TheWorldStories profile data (`{{tws-card}}`), client logos on tinted panels, website screenshots. Case rows need `industry`, `summary`, `result` in landing.py.
+- **Motion:** blocks fade and rise 18px into view (IntersectionObserver, `.bz`/`.is-in`); hero and page heroes rise in with CSS (`herorise`); a lime marker draws under the hero italic line once. No ticker, no marquee, no counters, no bouncing chat pop-up. All respect `prefers-reduced-motion`.
+- **Logo:** Abhishek's own AP mark, recreated as SVG in `src/brand/`. The original PNG is `src/brand/logo-mark-1024.png`.
+- **AP Assistant (chat.js):** rule-based assistant (no AI backend). Answers services/results/pricing/location/content/reply-time questions, collects name → need → email/phone, posts to Netlify Forms (`chatbot`) and offers WhatsApp/email hand-off. Pops up once per visit after 10 s (gentle rise) and a Web Audio chime. Its avatar is taken from the first `.me-pic img` on the page (the footer CTA has one on every page).
 
 ### Gotchas (learned the hard way)
 
 - The class `.in` is an old padding utility. The reveal animation uses `.bz` / `.is-in` — don't rename it back to `.in`.
 - `[hidden]{display:none!important}` must stay at the top of styles.css; panels and the contact "sent" box rely on it.
-- `.portrait` is centred with `transform: translateX(-50%)`; any animation on it must keep that transform.
+- Logo tiles (`.lw`, `.plate`) position the image absolutely inside a fixed-ratio box; otherwise the logo's intrinsic size stretches the grid.
+- Grids use `repeat(n, minmax(0,1fr))`; plain `1fr` let wide images push the page sideways.
 - Only use real logo/brand files supplied by Abhishek (e.g. the WhatsApp glyph). Don't redraw third-party logos.
 
 ## SEO setup

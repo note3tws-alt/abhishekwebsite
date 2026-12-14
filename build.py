@@ -166,6 +166,24 @@ for _s in SERVICE_PAGES:
 </section>
 <!--/PAGE-->
 """
+def _case_vis(c, link=True, cls='case-vis'):
+    """Visual for a case study, made only from real material: archived profile data, client logos."""
+    if c['id'] == 'cs-theworldstories':
+        return f'<div class="{cls} vis-tws">{{{{tws-card}}}}</div>'
+    tag = 'a' if link else 'div'
+    href = f' href="@{c["id"]}" aria-label="{c["name"]} case study"' if link else ''
+    if c['id'] == 'cs-zee-real-estate':
+        return (f'<{tag} class="{cls} vis-logo dark"{href}><span class="vis-tag">Dubai · 2026</span>{{{{logo:zee-real-estate}}}}'
+                f'<span class="with">with<span class="chip">{{{{logo:modus-d3}}}}</span></span></{tag}>')
+    return f'<{tag} class="{cls} vis-logo warm"{href}><span class="vis-tag">{c["where"].split(",")[0]} · {c["years"].replace(" ", "")}</span>{{{{logo:{c["logo"]}}}}}</{tag}>'
+def _case_row(c, n, h='h3'):
+    return (f'<article class="case">{_case_vis(c)}<div class="case-body"><span class="case-n">{n:02d}</span>'
+            f'<{h} class="case-h"><a href="@{c["id"]}">{c["name"]}</a></{h}>'
+            f'<dl class="case-meta"><div><dt>Industry</dt><dd>{c["industry"]}</dd></div><div><dt>My role</dt><dd>{c["role"]}</dd></div><div><dt>When</dt><dd>{c["years"]}</dd></div></dl>'
+            f'<p>{c["summary"]}</p>' + (f'<p class="case-result">{c["result"]}</p>' if c.get("result") else '') +
+            f'<a class="arrow-link" href="@{c["id"]}">Read the case study {{{{i:arrow}}}}</a></div></article>')
+_cases_html = '<div class="cases">' + ''.join(_case_row(c, i + 1) for i, c in enumerate(MARKETING_CS)) + '</div>'
+_cases_hub = '<div class="cases">' + ''.join(_case_row(c, i + 1, 'h2') for i, c in enumerate(MARKETING_CS)) + '</div>'
 _cs_grid = ''.join(_cs_card(c) for c in MARKETING_CS)
 _web_grid = ''.join(_web_card(c) for c in WEB_PROJECTS)
 _gen += f"""
@@ -177,20 +195,22 @@ _gen += f"""
     <h1>Case studies <span class="ghost">from Dubai, Kerala and beyond.</span></h1>
   </div>
   <div class="right">
-    <p>What I did, what changed and what I learned, for each stage of my career. Each case study says clearly what was my own work and what was a team effort.</p>
-    <div class="btn-row"><a class="btn btn-hot" href="@contact">Start a project</a><a class="btn btn-line" href="@clients">All clients</a></div>
+    <p>What I did, what changed and what I learned at each stage of my career. Each case study says clearly what was my own work and what was a team effort.</p>
+    <div class="btn-row"><a class="btn btn-hot" href="@contact">Start a project</a><a class="btn btn-line" href="@clients">All clients {{{{i:arrow}}}}</a></div>
   </div>
 </section>
-<section class="block" style="border-top:0"><div class="post-grid">{_cs_grid}</div>
+<section class="block" style="border-top:0">{_cases_hub}
   <div class="also">{{{{i:check}}}}<span><b>How these are written:</b> no invented numbers. Where a business’s figures aren’t published, the case study says so instead of guessing.</span></div>
 </section>
-<div class="gap"></div>
 <section class="block" id="websites">
-  <div class="split-head"><h2>Websites <span class="ghost">I’ve designed and built.</span></h2><p class="muted">Marketing works better when the website is built to convert. Three live sites, each with a short case study.</p></div>
+  <div class="split-head"><h2>Websites <span class="ghost">I’ve designed and built.</span></h2><p class="muted">Ads work better when the page they land on is built to convert. Three live sites, each with a short case study.</p></div>
   <div class="post-grid web-grid">{_web_grid}</div>
 </section>
 <!--/PAGE-->
 """
+def _cs_banner(c):
+    if c.get('kind') == 'web': return ''
+    return f'\n<section class="block cs-vis" style="border-top:0">{_case_vis(c, link=False)}</section>'
 def _web_shot(c):
     if not c.get('url'): return ''
     return (f'\n<section class="block web-live" style="border-top:0"><a class="web-frame" href="{c["url"]}" target="_blank" rel="noopener">'
@@ -210,12 +230,12 @@ for _c in CASE_STUDIES:
 </section>
 <section class="block" style="border-top:0">
   <div class="xgrid cs-facts">
-    <div class="xcell">{{{{i:team}}}}<h3>Role</h3><p>{_c['role']}</p></div>
-    <div class="xcell">{{{{i:cal}}}}<h3>When</h3><p>{_c['years']}</p></div>
-    <div class="xcell">{{{{i:pin}}}}<h3>Where</h3><p>{_c['where']}</p></div>
-    <div class="xcell">{{{{i:megaphone}}}}<h3>{_c.get('facts_label', 'Channels')}</h3><p>{_c['channels']}</p></div>
+    <div class="xcell">{{{{i:team}}}}<span class="fh">Role</span><p>{_c['role']}</p></div>
+    <div class="xcell">{{{{i:cal}}}}<span class="fh">When</span><p>{_c['years']}</p></div>
+    <div class="xcell">{{{{i:pin}}}}<span class="fh">Where</span><p>{_c['where']}</p></div>
+    <div class="xcell">{{{{i:megaphone}}}}<span class="fh">{_c.get('facts_label', 'Channels')}</span><p>{_c['channels']}</p></div>
   </div>
-</section>{_web_shot(_c)}
+</section>{_cs_banner(_c)}{_web_shot(_c)}
 <div class="gap"></div>
 <section class="block">
   <article class="article">{_c['body']}
@@ -232,6 +252,7 @@ for _c in CASE_STUDIES:
 _home_blog = ''.join(_card(p) for p in reversed(POSTS[-3:]))  # three newest
 raw = raw.replace('{{home-blog}}', _home_blog)
 raw = raw.replace('{{home-web}}', _web_grid)
+raw = raw.replace('{{home-cases}}', _cases_html)
 raw = raw.replace('\n<!--PAGE:thanks-->', _gen + '\n<!--PAGE:thanks-->', 1)
 
 P = {
@@ -332,8 +353,8 @@ def logos(s, mode):
 PHOTO_DIR = os.path.join(SRC, 'photos')
 SHOT_ALT = {c['shot']: c['shot_alt'] for c in WEB_PROJECTS}   # website screenshots
 MIME = {'.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp'}
-HERO_SRCSET = '/img/abhishek-suit-480.webp 480w, /img/abhishek-suit-560.webp 560w, /img/abhishek-suit-720.webp 720w, /img/abhishek-suit.jpg 1000w'
-HERO_SIZES = '(max-width: 767px) 320px, 440px'
+HERO_SRCSET = '/img/abhishek-portrait-420.webp 420w, /img/abhishek-portrait-620.webp 620w'
+HERO_SIZES = '(max-width: 960px) min(520px, 90vw), 420px'
 def photos(s, mode):
     def rep(m):
         name = m.group(1)
@@ -346,9 +367,9 @@ def photos(s, mode):
         alt = ('@TheWorldStories profile picture' if name.startswith('tws') else SHOT_ALT[name] if name in SHOT_ALT
                else 'Abhishek Prakash, digital marketing specialist in Dubai')
         w, h = imgsize(os.path.join(PHOTO_DIR, f))
-        extra = ' fetchpriority="high"' if name == 'abhishek-suit' else ' decoding="async"'
+        extra = ' fetchpriority="high"' if name == 'abhishek-portrait' else ' decoding="async"'
         if name in SHOT_ALT or m.group(2): extra += ' loading="lazy"'   # {{photo:name|lazy}} = below the fold
-        if name == 'abhishek-suit' and mode != 'spa':   # responsive hero: smaller WebP files for phones (performance, LCP)
+        if name == 'abhishek-portrait' and mode != 'spa':   # responsive hero: smaller WebP files for phones (performance, LCP)
             extra += ' srcset="%s" sizes="%s"' % (HERO_SRCSET, HERO_SIZES)
         return '<img src="%s" alt="%s" width="%d" height="%d"%s>' % (src, alt, w, h, extra)
     return re.sub(r'\{\{photo:([\w-]+)(\|lazy)?\}\}', rep, s)
@@ -378,7 +399,7 @@ GA_TAG = (f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataL
           f'(function(w,d){{var done=0;function go(){{if(done)return;done=1;var s=d.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id={GA_ID}";d.head.appendChild(s)}}'
           f'w.addEventListener("load",function(){{w.requestIdleCallback?requestIdleCallback(go,{{timeout:2000}}):setTimeout(go,200)}});'
           f'["scroll","pointerdown","keydown","touchstart"].forEach(function(e){{w.addEventListener(e,go,{{once:true,passive:true}})}})}})(window,document);</script>' if GA_ID else '')
-_FONT_URL = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap'
+_FONT_URL = 'https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,72,400;1,72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap'
 FONT = (f'<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         f'<link rel="preload" as="style" href="{_FONT_URL}"><link rel="stylesheet" href="{_FONT_URL}" media="print" onload="this.media=\'all\'">'
         f'<noscript><link rel="stylesheet" href="{_FONT_URL}"></noscript>')
@@ -388,7 +409,12 @@ FONT_FILES = {'latin': 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U
               'latin-ext': 'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF'}
 FONT_FACE = ''.join("@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 800;font-display:swap;"
                     f"src:url(/fonts/plus-jakarta-sans-{k}.woff2) format('woff2');unicode-range:{r}}}" for k, r in FONT_FILES.items())
-FONT_HOSTED = '<link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin.woff2" crossorigin>'
+# Display serif: Newsreader (OFL), regular + italic at the 72pt optical size, latin only (headings are English).
+_LATIN = FONT_FILES['latin']
+FONT_FACE += ''.join("@font-face{font-family:'Newsreader';font-style:%s;font-weight:400;font-display:swap;src:url(/fonts/newsreader%s-latin.woff2) format('woff2');unicode-range:%s}" % (st, sfx, _LATIN)
+                     for st, sfx in (('normal', ''), ('italic', '-italic')))
+FONT_HOSTED = ('<link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader-latin.woff2" crossorigin>'
+               '<link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin.woff2" crossorigin>')
 
 def minify_css(c):
     """Safe CSS minifier: drops comments and layout whitespace, keeps every rule (styles.css relies on rule order)."""
@@ -505,7 +531,7 @@ LLMS_INTRO = """# Abhishek Prakash
 - Contact: abhisheksayyy@gmail.com, +971 58 861 5423 (phone and WhatsApp), https://abhishekreally.com/contact
 - Profiles: https://www.linkedin.com/in/prakashabhishek, https://www.instagram.com/abhishekdigitalasia/
 """
-SITE_UPDATED = '2026-12-12'   # bump when page content changes (sitemap lastmod, article dateModified)
+SITE_UPDATED = '2026-12-14'   # bump when page content changes (sitemap lastmod, article dateModified)
 WEBSITE = {"@type": "WebSite", "@id": "https://abhishekreally.com/#website", "url": "https://abhishekreally.com/", "name": "Abhishek Prakash",
   "alternateName": "abhishekreally.com", "inLanguage": "en", "publisher": {"@id": "https://abhishekreally.com/#person"}}
 def _ld(*nodes):
@@ -599,7 +625,7 @@ LD['payyanur'] = _ld({"@type": "Service", "name": "Digital marketing in Payyanur
 LD['freelance-dubai'] = _ld({"@type": "Service", "name": "Freelance digital marketing in Dubai", "serviceType": "Digital Marketing", "url": SITE + "/freelance-digital-marketer-dubai",
     "provider": {"@id": "https://abhishekreally.com/#person"}, "areaServed": [{"@type": "City", "name": "Dubai"}, {"@type": "Country", "name": "United Arab Emirates"}],
     "description": DESCS['freelance-dubai']}, PERSON, _faqnode(_page_faq('freelance-dubai')), _crumbs(("Freelance digital marketer in Dubai", SITE + "/freelance-digital-marketer-dubai")))
-FAVICON = '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png"><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#121211">'
+FAVICON = '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png"><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#f6f3ed">'
 FILES = {'thanks': 'thanks', 'notfound': '404'}
 POST_IDS = {x['id'] for x in POSTS}
 POST_CAT = {x['id']: x['category'] for x in POSTS}
@@ -623,7 +649,7 @@ for p in pages + ['thanks', 'notfound']:
     if p == 'about':
         og += '<meta property="profile:first_name" content="Abhishek"><meta property="profile:last_name" content="Prakash">'
     if p == 'home':
-        og += f'<link rel="preload" as="image" href="/img/abhishek-suit.jpg" imagesrcset="{HERO_SRCSET}" imagesizes="{HERO_SIZES}" fetchpriority="high">'
+        og += f'<link rel="preload" as="image" href="/img/abhishek-portrait.jpg" imagesrcset="{HERO_SRCSET}" imagesizes="{HERO_SIZES}" fetchpriority="high">'
     if p in ('thanks', 'notfound'):
         og = '<meta name="robots" content="noindex">'
     html = f'''<!doctype html>
@@ -658,7 +684,7 @@ os.makedirs(os.path.join(H, 'img', 'brand'), exist_ok=True)
 for f in ['mark.svg', 'mark-lime.svg', 'logo-mark-1024.png', 'wa-glyph-white.svg', 'wa-glyph-green.svg']:
     shutil.copy(os.path.join(SRC, 'brand', f), os.path.join(H, 'img', 'brand', f))
 shutil.copy(os.path.join(SRC, 'brand', 'og-image.jpg'), os.path.join(H, 'img', 'og-image.jpg'))
-open(os.path.join(H, 'site.webmanifest'), 'w', encoding='utf-8').write('{"name":"Abhishek Prakash","short_name":"Abhishek","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}],"theme_color":"#121211","background_color":"#ffffff","display":"standalone","start_url":"/"}')
+open(os.path.join(H, 'site.webmanifest'), 'w', encoding='utf-8').write('{"name":"Abhishek Prakash","short_name":"Abhishek","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}],"theme_color":"#f6f3ed","background_color":"#f6f3ed","display":"standalone","start_url":"/"}')
 shutil.copy(os.path.join(SRC, 'brand', 'mark.svg'), os.path.join(H, 'favicon.svg'))
 open(os.path.join(H, 'netlify.toml'), 'w', encoding='utf-8').write('''[build]
   publish = "."
