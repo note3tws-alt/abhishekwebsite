@@ -673,4 +673,39 @@ WEB_PROJECTS = [
 <p>See the live site at <a href="https://brandvodigital.com/" target="_blank" rel="noopener">brandvodigital.com</a>, or read my <a href="@cs-unicorn-bakes">Unicorn Bakes case study</a>. Need a website that brings in enquiries? <a href="@contact">Tell me about your project</a>.</p>
 ''',
 },
+{
+ 'id': 'cs-thudakkam-website', 'slug': 'case-studies/thudakkam-website', 'crumb': 'Thudakkam website', 'kind': 'web',
+ 'name': 'Thudakkam Matrimony website', 'years': '2026', 'where': 'Kerala', 'role': 'Website design and build',
+ 'channels': 'Free sign-ups from Malayalis, families and marriage brokers', 'facts_label': 'Built for',
+ 'url': 'https://thudakkam.in/', 'domain': 'thudakkam.in', 'shot': 'site-thudakkam-2',
+ 'shot_alt': 'Home page of thudakkam.in, the website for Thudakkam Matrimony',
+ 'seo_title': 'Website Case Study: Thudakkam Matrimony (thudakkam.in)',
+ 'desc': 'Abhishek Prakash designed and built thudakkam.in for Thudakkam Matrimony, a Kerala matrimony site with match search, built around privacy and trust.',
+ 'excerpt': 'A website for a Kerala matrimony platform, with a match search on the first screen, built around privacy, trust and free sign-ups.',
+ 'h1': 'Thudakkam Matrimony: <span class="ghost">a matrimony website built on trust.</span>',
+ 'lead': 'I designed and built thudakkam.in, the website for Thudakkam Matrimony, a matrimony platform for Malayalis of every religion and community.',
+ 'body': '''
+<h2>The context</h2>
+<p>Thudakkam means “beginning” in Malayalam. It is a matrimony platform for Malayalis of every religion and community, where the team checks every profile and no one can contact you until you both say yes. In Kerala, finding a partner is usually a family affair, and people are careful about who sees their details. The website had to earn that trust in a few seconds and make signing up feel safe and simple.</p>
+<h2>What the website does</h2>
+<ul>
+<li><strong>Feels like Kerala from the first second:</strong> a full-width photo of a couple in traditional Kerala dress by the backwaters, with the promise written over it</li>
+<li><strong>Search on the first screen:</strong> pick age, religion and city or town and press “Find matches”, with the three things that matter right below (checked profiles, contact only when both agree, free to register)</li>
+<li><strong>Explains how it works:</strong> four simple steps, from creating a profile to a private chat that opens only when an interest is accepted</li>
+<li><strong>Privacy and safety:</strong> a section on how the platform protects members, such as adults only, OTP-confirmed accounts and phone numbers and email never shown</li>
+<li><strong>Every faith and tradition:</strong> a section that makes clear the platform is for every religion and community, and that each family sets its own preferences</li>
+<li><strong>Built for families:</strong> separate paths for a person looking for a partner, for parents and guardians, and for approved marriage brokers</li>
+<li><strong>Answers questions early:</strong> an FAQ on who can join, profile checks and cost, plus help, terms and privacy pages</li>
+</ul>
+<h2>My role</h2>
+<p>I designed and built the website. The matrimony service itself and its member community belong to Thudakkam.</p>
+<h2>What other businesses can take from it</h2>
+<ul>
+<li>When people are nervous about signing up, lead with how you protect them, not with features.</li>
+<li>Let visitors try the product straight away. A search on the first screen turns curiosity into a sign-up.</li>
+<li>Give each kind of visitor (the person, their parents, a broker) their own clear next step.</li>
+</ul>
+<p>See the live site at <a href="https://thudakkam.in/" target="_blank" rel="noopener">thudakkam.in</a>. Need a website that brings in sign-ups or enquiries? <a href="@contact">Tell me about your project</a>.</p>
+''',
+},
 ]

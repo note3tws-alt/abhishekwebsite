@@ -604,9 +604,23 @@ p{margin:0}
 .portrait.bz,.portrait.bz.is-in{transform:translateX(-50%)}
 .rv-js .hero-vis>.portrait{transform:translateX(-50%)}
 /* before the script runs, keep above-the-fold intro blurred so it never flashes sharp first */
-.rv-js .hero-copy>*,.rv-js .hero-vis>*,.rv-js .page-hero .left>*,.rv-js .page-hero .right,.rv-js .about-hero .left>*,.rv-js .about-photo>*{opacity:0;animation:rvfail 0s 2.6s forwards}
-.rv-js .bz.is-in{animation:none}
-@keyframes rvfail{to{opacity:1}}
+/* above-the-fold intro: pure CSS rise-in that starts with the first paint, so the hero no longer waits for main.js
+   (that wait was the main cause of a slow Largest Contentful Paint). Same motion and stagger as the .bz reveal. */
+@keyframes herorise{from{opacity:.01;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes herofade{from{opacity:.01}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .hero-copy>*,.hero-vis>.pill,.hero-vis>.float-card,.page-hero .left>*,.page-hero .right,.about-hero .left>*,.about-photo>*{animation:herorise 1.1s cubic-bezier(.16,1,.3,1) both}
+  .hero-vis>.portrait{animation:herofade 1s cubic-bezier(.2,.7,.2,1) both}
+  :is(.hero-copy,.page-hero .left,.about-hero .left,.hero-vis,.about-photo)>:nth-child(2){animation-delay:.09s}
+  :is(.hero-copy,.page-hero .left,.about-hero .left)>:nth-child(3){animation-delay:.18s}
+  :is(.hero-copy,.page-hero .left,.about-hero .left)>:nth-child(4){animation-delay:.27s}
+  :is(.hero-copy,.page-hero .left,.about-hero .left)>:nth-child(5){animation-delay:.36s}
+  :is(.hero-copy,.page-hero .left,.about-hero .left)>:nth-child(6){animation-delay:.45s}
+  :is(.hero-copy,.page-hero .left,.about-hero .left)>:nth-child(n+7){animation-delay:.54s}
+  .hero-vis>.float-card.fc-a{animation-delay:.63s}
+  .hero-vis>.float-card.fc-b{animation-delay:.72s}
+  .about-photo>.float-card.name-card{animation-delay:.54s}
+}
 @media (prefers-reduced-motion:reduce){.bz,.rv-js .hero-copy>*,.rv-js .hero-vis>*,.rv-js .page-hero .left>*,.rv-js .page-hero .right,.rv-js .about-hero .left>*,.rv-js .about-photo>*{opacity:1!important;filter:none!important;transform:none!important}}
 
 /* archived proof for @TheWorldStories */
@@ -960,7 +974,8 @@ a.xcell{color:inherit;text-decoration:none}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 /* ---- Website design case studies (12 Dec 2026) ---- */
-.web-grid{grid-template-columns:repeat(2,1fr)}
+.web-grid{grid-template-columns:repeat(3,1fr)}
+@media (max-width:1023px) and (min-width:768px){.web-grid{grid-template-columns:repeat(2,1fr)}}
 .web-card .web-shot{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:8px;aspect-ratio:16/10;background:var(--soft)}
 .web-card .web-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
 .web-card:hover .web-shot img{transform:scale(1.02)}
