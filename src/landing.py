@@ -423,7 +423,6 @@ CASE_STUDIES = [
  'id': 'cs-zee-real-estate', 'slug': 'case-studies/zee-real-estate', 'crumb': 'Zee Real Estate & Modus D3',
  'industry': 'Real estate · design agency',
  'summary': 'Set the marketing direction for a Dubai real estate company and its in-house design agency, Modus D3: strategy for several brands, real estate campaigns, video scripts, content calendars and a team of video editors.',
- 'result': 'Several brands run by one creative team. A short, team-based role, so no campaign figures are published.',
  'name': 'Zee Real Estate & Modus D3', 'years': 'Aug – Oct 2026', 'where': 'Dubai, UAE', 'role': 'Head of Marketing',
  'channels': 'Content, video, Meta Ads, real estate campaigns', 'logo': 'zee-real-estate',
  'seo_title': 'Case Study: Zee Real Estate & Modus D3, Dubai',
@@ -448,7 +447,6 @@ CASE_STUDIES = [
 </ul>
 <h2>The outcome</h2>
 <p>The role was about running marketing at scale: several brands, one creative team and a steady flow of content and campaigns. It built my experience in managing multiple brands at once, leading creative teams and executing strategy across different industries.</p>
-<p><strong>A note on numbers:</strong> this was a short, team-based role, and no campaign figures are published here. Results belong to the companies and the team as a whole.</p>
 <h2>What it means for your brand</h2>
 <ul>
 <li>I can direct a creative team as well as run campaigns myself.</li>

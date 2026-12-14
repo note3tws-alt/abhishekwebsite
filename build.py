@@ -180,7 +180,7 @@ def _case_row(c, n, h='h3'):
     return (f'<article class="case">{_case_vis(c)}<div class="case-body"><span class="case-n">{n:02d}</span>'
             f'<{h} class="case-h"><a href="@{c["id"]}">{c["name"]}</a></{h}>'
             f'<dl class="case-meta"><div><dt>Industry</dt><dd>{c["industry"]}</dd></div><div><dt>My role</dt><dd>{c["role"]}</dd></div><div><dt>When</dt><dd>{c["years"]}</dd></div></dl>'
-            f'<p>{c["summary"]}</p><p class="case-result">{c["result"]}</p>'
+            f'<p>{c["summary"]}</p>' + (f'<p class="case-result">{c["result"]}</p>' if c.get("result") else '') +
             f'<a class="arrow-link" href="@{c["id"]}">Read the case study {{{{i:arrow}}}}</a></div></article>')
 _cases_html = '<div class="cases">' + ''.join(_case_row(c, i + 1) for i, c in enumerate(MARKETING_CS)) + '</div>'
 _cases_hub = '<div class="cases">' + ''.join(_case_row(c, i + 1, 'h2') for i, c in enumerate(MARKETING_CS)) + '</div>'
