@@ -346,6 +346,9 @@ SERVICE_PAGES = [
 CASE_STUDIES = [
 {
  'id': 'cs-theworldstories', 'slug': 'case-studies/theworldstories', 'crumb': '@TheWorldStories',
+ 'industry': 'Travel media · Twitter',
+ 'summary': 'I started the page in 2011 with no budget or team, posted every day around destinations and travel photography, and grew it organically, without paid ads.',
+ 'result': '3.21M followers and 60.3K tweets, recorded by the Internet Archive on 26 July 2017. The most-followed travel page on Twitter in 2016.',
  'name': '@TheWorldStories', 'years': '2011 – 2018', 'where': 'Twitter · worldwide audience', 'role': 'Creator and sole manager',
  'channels': 'Twitter, organic content', 'logo': None,
  'seo_title': 'Case Study: Growing @TheWorldStories to 3.2M Followers',
@@ -379,6 +382,9 @@ CASE_STUDIES = [
 },
 {
  'id': 'cs-unicorn-bakes', 'slug': 'case-studies/unicorn-bakes', 'crumb': 'Unicorn Bakes',
+ 'industry': 'Customised cakes &amp; pastries',
+ 'summary': 'Four years running everything online for a cake shop in Payyanur: Meta Ads, content strategy and the content calendar, product shoots, and collaborations with local influencers.',
+ 'result': 'Helped make Unicorn Bakes one of the leading customised cake shops in its town. Sales figures stay with the business.',
  'name': 'Unicorn Bakes', 'years': '2020 – 2024', 'where': 'Payyanur, Kannur, Kerala', 'role': 'Digital marketing and social media lead',
  'channels': 'Meta Ads, Instagram, Facebook, influencers', 'logo': 'unicorn-bakes',
  'seo_title': 'Case Study: Unicorn Bakes, Payyanur | Abhishek Prakash',
@@ -415,6 +421,9 @@ CASE_STUDIES = [
 },
 {
  'id': 'cs-zee-real-estate', 'slug': 'case-studies/zee-real-estate', 'crumb': 'Zee Real Estate & Modus D3',
+ 'industry': 'Real estate · design agency',
+ 'summary': 'Set the marketing direction for a Dubai real estate company and its in-house design agency, Modus D3: strategy for several brands, real estate campaigns, video scripts, content calendars and a team of video editors.',
+ 'result': 'Several brands run by one creative team. A short, team-based role, so no campaign figures are published.',
  'name': 'Zee Real Estate & Modus D3', 'years': 'Aug – Oct 2026', 'where': 'Dubai, UAE', 'role': 'Head of Marketing',
  'channels': 'Content, video, Meta Ads, real estate campaigns', 'logo': 'zee-real-estate',
  'seo_title': 'Case Study: Zee Real Estate & Modus D3, Dubai',
