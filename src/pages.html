@@ -11,10 +11,11 @@
         <a href="@clients" data-nav="clients">Clients</a>
         <a href="@blog" data-nav="blog">Blog</a>
         <a href="@contact" data-nav="contact">Contact</a>
+        <a href="@hire" data-nav="hire" class="nav-hire">Hire me</a>
       </nav>
       <div class="head-cta">
         <a class="wa-btn" href="https://wa.me/971588615423?text=Hi%20Abhishek%2C%20I%20found%20your%20website%20and%20would%20like%20to%20discuss%20digital%20marketing%20for%20my%20business." target="_blank" rel="noopener" aria-label="Chat with Abhishek on WhatsApp">{{waicon}}<span>WhatsApp</span></a>
-        <a class="btn btn-dark btn-sm" href="@contact">Let’s talk</a>
+        <a class="btn btn-dark btn-sm" href="@hire">Hire me</a>
         <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"><span></span></button>
       </div>
     </div>
@@ -25,14 +26,17 @@
 <!--PAGE:home-->
 <section class="hero">
   <div class="hero-copy">
-    <h1 class="hero-h1"><span class="kicker">Abhishek Prakash · Freelance Digital Marketer in Dubai</span>
-      <span class="hero-line">I grew a travel page to 3.2 million followers. <em>Now I grow businesses.</em></span></h1>
-    <p class="lead">I’m a performance marketer based in Dubai, with 7+ years of work for brands in the UAE and Kerala. I plan and run Meta Ads, lead generation and the content behind them, and I judge every campaign by what it brings back: enquiries, bookings and sales.</p>
+    <h1 class="hero-h1"><span class="kicker">Abhishek Prakash · Dubai, UAE</span>
+      <span class="hero-line">Digital Marketing Specialist in Dubai</span><span class="sr"> | </span>
+      <span class="hero-sub">Performance Marketing, SEO &amp; Growth</span></h1>
+    <p class="lead">I help businesses grow through data-driven digital marketing, creative content, paid advertising and lead generation.</p>
+    <p class="hero-open">Open to full-time opportunities and freelance projects.</p>
     <div class="btn-row">
-      <a class="btn btn-hot" href="@contact">Start a conversation</a>
-      <a class="btn btn-line" href="@case-studies">Explore my work {{i:arrow}}</a>
+      <a class="btn btn-hot" href="@hire">Hire me</a>
+      <a class="btn btn-line" href="@case-studies">View my portfolio</a>
+      <a class="btn btn-line" {{cv}}>Download my CV</a>
     </div>
-    <p class="hero-proof"><span class="av img">{{photo:tws-avatar}}</span><span>Built <b>@TheWorldStories</b>, the most-followed travel page on Twitter, from scratch. <a href="https://web.archive.org/web/20170726141138/twitter.com/theworldstories" target="_blank" rel="noopener">See the 2017 archive ↗</a></span></p>
+    <p class="hero-proof"><span class="av img">{{photo:tws-avatar}}</span><span>I grew <b>@TheWorldStories</b>, a travel page on Twitter, from zero to 3.2 million followers. <a href="https://web.archive.org/web/20170726141138/twitter.com/theworldstories" target="_blank" rel="noopener">See the 2017 archive ↗</a></span></p>
   </div>
   <figure class="hero-fig">
     <div class="ph">{{photo:abhishek-portrait}}</div>
@@ -40,6 +44,8 @@
   </figure>
 </section>
 {{stats}}
+
+<section class="block paths-block" aria-label="How can I help?">{{paths}}</section>
 
 <section class="block" id="work">
   <div class="sec-head">
@@ -72,28 +78,30 @@
         <li><span class="yr">2020<i>–24</i></span><div><b>Unicorn Bakes, Payyanur</b><span>Meta Ads, content and influencer marketing for a customised cake shop.</span></div></li>
         <li><span class="yr">2023</span><div><b>Post Graduate Program in Digital Marketing</b><span>Digital Academy 360.</span></div></li>
         <li><span class="yr">2026</span><div><b>Head of Marketing, Zee Real Estate &amp; Modus D3</b><span>Dubai, August to October 2026.</span></div></li>
-        <li><span class="yr">Now</span><div><b>Freelance digital marketer in Dubai</b><span>Working with businesses in the UAE and anywhere in Kerala.</span></div></li>
+        <li><span class="yr">Now</span><div><b>Freelance in Dubai, and open to a full-time role</b><span>Working with businesses in the UAE and anywhere in Kerala.</span></div></li>
       </ol>
     </div>
   </div>
 </section>
 
-<section class="block">
+{{recruiter}}
+
+<section class="block" id="services">
   <div class="sec-head">
-    <span class="eyebrow">Services</span>
-    <h2>What I can do for you, <em>in plain words.</em></h2>
+    <span class="eyebrow">Freelance services</span>
+    <h2>What it does <em>for your business.</em></h2>
     <p>Hire me for one channel or the whole funnel: by project, every month, or as a consultant. <a class="v link" href="@freelance-dubai">How hiring a freelancer works</a></p>
   </div>
-  <div class="svcg-list">
-    <div class="svcg"><span class="n">01</span><h3>Meta Ads and performance marketing</h3><p>Facebook and Instagram ads are where most of my results come from. We agree the number that matters first, cost per lead or return on ad spend, then I plan, test and adjust every week. Google Ads join in where people already search for what you sell.</p>
-      <ul><li><a href="@svc-meta-ads">Meta Ads {{i:arrow}}</a></li><li><a href="@svc-performance">Performance marketing {{i:arrow}}</a></li><li><a href="@svc-google-ads">Google Ads {{i:arrow}}</a></li></ul></div>
-    <div class="svcg"><span class="n">02</span><h3>Lead generation</h3><p>For real estate and service businesses, a full inbox isn’t the goal. Enquiries your team can actually close are. I build the campaign, the form or WhatsApp flow, and check lead quality, not just lead count.</p>
-      <ul><li><a href="@svc-lead-generation">Lead generation {{i:arrow}}</a></li></ul></div>
-    <div class="svcg"><span class="n">03</span><h3>Social media, content and influencers</h3><p>Growing a page to 3.2M followers taught me what people stop scrolling for. I plan the calendar, write the scripts, direct shoots and editors, and bring in creators who suit the brand.</p>
-      <ul><li><a href="@svc-social-media">Social media strategy {{i:arrow}}</a></li><li><a href="@svc-content">Content &amp; video direction {{i:arrow}}</a></li><li><a href="@svc-social-media">Influencer marketing {{i:arrow}}</a></li></ul></div>
-    <div class="svcg"><span class="n">04</span><h3>SEO and consulting</h3><p>SEO for businesses that want to be found without paying for every click, with honest reporting and no ranking promises. Or an independent look at what you’re running now, and a plan your own team can follow.</p>
-      <ul><li><a href="@svc-seo">SEO {{i:arrow}}</a></li><li><a href="@svc-consulting">Marketing consulting {{i:arrow}}</a></li></ul></div>
+  {{svc-rows}}
+</section>
+
+<section class="block" id="industries">
+  <div class="sec-head">
+    <span class="eyebrow">Industries in Dubai</span>
+    <h2>Your customers don’t buy <em>the way everyone else’s do.</em></h2>
+    <p>So the plan changes with the business. Five guides to how I’d market yours. <a class="v link" href="@industries">All industries</a></p>
   </div>
+  {{ind-list}}
 </section>
 
 <section class="block">
@@ -104,6 +112,7 @@
   </div>
   {{logo-wall}}
 </section>
+{{testimonials}}
 
 {{philosophy}}
 
@@ -136,7 +145,7 @@
     <span class="pill">About me</span>
     <h1>Digital marketing strategist <em>in Dubai, UAE.</em></h1>
     <p>I’m Abhishek Prakash, a freelance digital marketing strategist and performance marketer with 7+ years of work across India and the UAE. I help businesses grow with Meta Ads, social media, lead generation and content people actually want to watch.</p>
-    <div class="btn-row"><a class="btn btn-hot" href="@contact">Work with me</a><a class="btn btn-line" href="@case-studies">See my work {{i:arrow}}</a></div>
+    <div class="btn-row"><a class="btn btn-hot" href="@hire">Hire me</a><a class="btn btn-line" href="@case-studies">See my work</a><a class="btn btn-line" {{cv}}>Download my CV</a></div>
   </div>
   <figure class="about-photo">
     <div class="frame-ph">{{photo:abhishek-headshot}}</div>
@@ -157,7 +166,7 @@
       <p>The page grew to more than <strong>3.2 million followers</strong>, and in <strong>2016</strong> it was the most-followed travel page on Twitter. Running it taught me the things I still use every week: how algorithms reward attention, why some posts get shared and others vanish, and how an audience grows when you give people something worth following.</p>
       <p>In 2018 the page was suspended in Twitter’s purge. The account went; the lessons didn’t. The Internet Archive still has the profile from July 2017, with 3.21M followers and 60.3K tweets, if you’d like to see it for yourself.</p>
       <p>From 2020 I put those lessons to work for real businesses. The first was <strong>Unicorn Bakes</strong>, a customised cake shop in Payyanur, where I ran everything online for four years: Meta Ads, content, shoots and local influencers. Then came brands across Kerala and the UAE, and in 2026 I joined <strong>Zee Real Estate</strong> in Dubai as Head of Marketing, also leading its in-house design agency, <strong>Modus D3</strong>.</p>
-      <p>Today I work freelance from Dubai. Most of my work is Meta Ads and lead generation, and I still write the scripts and plan the content myself, because the ad is only as good as what’s in it.</p>
+      <p>Today I work freelance from Dubai, and I’m open to <a class="v link" href="@hire">the right full-time role</a>. Most of my work is Meta Ads and lead generation, and I still write the scripts and plan the content myself, because the ad is only as good as what’s in it.</p>
       <p><a class="v link" href="@cs-theworldstories">Read the @TheWorldStories case study</a></p>
     </div>
   </div>
@@ -172,10 +181,7 @@
   {{journey-full}}
   <div class="edu">
     <span class="label">Education</span>
-    <div class="edu-items">
-      <div class="edu-item"><div><h3>Post Graduate Program in Digital Marketing</h3><p class="muted small">Digital Academy 360 · 2023</p></div></div>
-      <div class="edu-item"><div><h3>Bachelor of Business Management (BBM)</h3><p class="muted small">2014 – 2017</p></div></div>
-    </div>
+    {{edu-items}}
   </div>
 </section>
 
@@ -200,41 +206,57 @@
   </div>
   <div class="right">
     <p>Strategy, scripts, content, ads and the weekly work of making them better. I can run the whole thing or one part of it, for businesses in Dubai, the UAE and anywhere in Kerala.</p>
-    <div class="btn-row"><a class="btn btn-hot" href="@contact">Start a project</a><a class="btn btn-line" href="@case-studies">See case studies {{i:arrow}}</a></div>
+    <div class="btn-row"><a class="btn btn-hot" href="@contact#project">Request a consultation</a><a class="btn btn-line" href="@case-studies">See case studies {{i:arrow}}</a></div>
   </div>
 </section>
 
 <section class="block" style="border-top:0">
   <div class="svc-detail">
     <span class="n">01</span>
-    <div><h3><a href="@svc-meta-ads">Meta Ads</a> &amp; <a href="@svc-performance">performance marketing</a></h3><p>Campaigns on Facebook and Instagram, planned around one goal you can measure. I plan, launch and optimise for sales and leads, and across the brands I manage Meta Ads average a 10–15X return on ad spend.</p>
+    <div><h3><a href="@svc-meta-ads">Meta Ads</a></h3><p class="value">Reach the people who would buy from you, before they start searching.</p><p>Facebook and Instagram campaigns planned around one goal you can measure. Across the brands I manage, Meta Ads average a 10–15X return on ad spend.</p>
       <div class="platforms"><span class="pill plain">Facebook</span><span class="pill plain">Instagram</span><span class="pill plain">Meta Ads Manager</span></div></div>
-    <div><ul class="checks"><li>Campaign planning and set-up</li><li>Audience targeting</li><li>Ad concepts and creatives</li><li>Weekly optimisation</li><li>ROAS and conversion tracking</li><li>Reports in sales and leads</li></ul></div>
+    <div><ul class="checks"><li>Campaign strategy and set-up</li><li>Audience targeting</li><li>Creative testing</li><li>Weekly optimisation</li><li>Reporting in sales and leads</li></ul><a class="arrow-link" href="@svc-meta-ads">How it works {{i:arrow}}</a></div>
   </div>
   <div class="svc-detail">
     <span class="n">02</span>
-    <div><h3><a href="@svc-lead-generation">Lead generation</a></h3><p>For real estate, consultancies and service businesses: campaigns tuned for enquiries your team can close, not just a long list of names.</p>
-      <div class="platforms"><span class="pill plain">Real estate</span><span class="pill plain">Services</span><span class="pill plain">Retail</span></div></div>
-    <div><ul class="checks"><li>Lead-generation strategy</li><li>Lead forms and click-to-WhatsApp</li><li>Lead quality checks</li><li>Property campaigns</li><li>Conversion improvements</li></ul></div>
+    <div><h3><a href="@svc-google-ads">Google Ads</a></h3><p class="value">Be there at the moment someone is ready to call.</p><p>Search campaigns for the words your customers type when they need you, and a list of the searches you should never pay for.</p>
+      <div class="platforms"><span class="pill plain">Google Search</span><span class="pill plain">Call campaigns</span></div></div>
+    <div><ul class="checks"><li>Search campaigns</li><li>Keyword strategy and negatives</li><li>Ad copy matched to the page</li><li>Conversion tracking</li><li>Performance optimisation</li></ul><a class="arrow-link" href="@svc-google-ads">How it works {{i:arrow}}</a></div>
   </div>
   <div class="svc-detail">
     <span class="n">03</span>
-    <div><h3><a href="@svc-social-media">Social media</a> &amp; <a href="@svc-content">content and video direction</a></h3><p>Growing a page to 3.2M+ followers taught me what people stop for. I plan content calendars, write scripts, coordinate shoots, manage editors and run influencer collaborations from finding the right creator to the final post.</p>
-      <div class="platforms"><span class="pill plain">Reels</span><span class="pill plain">Stories</span><span class="pill plain">Influencers</span></div></div>
-    <div><ul class="checks"><li>Social media strategy</li><li>Video scripts and concepts</li><li>Content calendars</li><li>Shoot coordination and editors</li><li>Influencer marketing</li><li>Brand positioning</li></ul></div>
+    <div><h3><a href="@svc-seo">SEO</a></h3><p class="value">Get found without paying for every click.</p><p>Fix what holds the site back, then build pages that answer real searches. Honest reporting and no ranking guarantees.</p>
+      <div class="platforms"><span class="pill plain">Google Search</span><span class="pill plain">Google Maps</span><span class="pill plain">WordPress</span></div></div>
+    <div><ul class="checks"><li>Technical SEO</li><li>On-page SEO</li><li>Local SEO, where eligible</li><li>Keyword research</li><li>Organic growth reporting</li></ul><a class="arrow-link" href="@svc-seo">How it works {{i:arrow}}</a></div>
   </div>
   <div class="svc-detail">
     <span class="n">04</span>
-    <div><h3><a href="@svc-google-ads">Google Ads</a> &amp; <a href="@svc-seo">SEO</a></h3><p>Search campaigns for customers who are ready to buy, and SEO that helps them find you without paying per click. Honest reporting, no ranking guarantees.</p>
-      <div class="platforms"><span class="pill plain">Google Search</span><span class="pill plain">Google Business Profile</span><span class="pill plain">WordPress</span></div></div>
-    <div><ul class="checks"><li>Keyword and intent research</li><li>Search and call campaigns</li><li>Conversion tracking</li><li>Technical and on-page SEO</li><li>Local SEO where eligible</li></ul></div>
+    <div><h3><a href="@svc-social-media">Social media marketing</a></h3><p class="value">A page that earns trust before anyone messages you.</p><p>Growing a page to 3.2M+ followers taught me what people stop for. I plan the calendar, write the scripts and keep the brand consistent.</p>
+      <div class="platforms"><span class="pill plain">Instagram</span><span class="pill plain">Facebook</span><span class="pill plain">Reels</span><span class="pill plain">Creators</span></div></div>
+    <div><ul class="checks"><li>Content strategy</li><li>Creative direction</li><li>Content calendars</li><li>Reels concepts and scripts</li><li>Account management</li></ul><a class="arrow-link" href="@svc-social-media">How it works {{i:arrow}}</a></div>
   </div>
   <div class="svc-detail">
     <span class="n">05</span>
-    <div><h3><a href="@svc-consulting">Marketing consulting</a></h3><p>An independent look at the ads, content and tracking you already have, and a plan your own team can follow. Useful before you hire an agency, or when results have stalled and nobody can say why.</p></div>
-    <div><ul class="checks"><li>Ad account and tracking audit</li><li>Content and funnel review</li><li>A written, prioritised plan</li></ul></div>
+    <div><h3><a href="@svc-lead-generation">Lead generation</a></h3><p class="value">Enquiries your team can close, not a long list of names.</p><p>The ad, the form, the WhatsApp message and the follow-up, planned as one path. I look at lead quality as well as lead cost.</p>
+      <div class="platforms"><span class="pill plain">Real estate</span><span class="pill plain">Services</span><span class="pill plain">Retail</span></div></div>
+    <div><ul class="checks"><li>Campaign funnels</li><li>Landing pages</li><li>Lead forms with qualifying questions</li><li>WhatsApp conversion journeys</li><li>Lead quality feedback</li></ul><a class="arrow-link" href="@svc-lead-generation">How it works {{i:arrow}}</a></div>
   </div>
-  <div class="also">{{i:code}}<span><b>Also available:</b> WordPress website design and management. <a class="v link" href="@freelance-dubai">How hiring a freelancer works</a>.</span></div>
+  <div class="svc-detail">
+    <span class="n">06</span>
+    <div><h3><a href="@svc-web">Website optimisation</a></h3><p class="value">More enquiries from the visitors you already have.</p><p>Clearer pages, faster on a phone, with one obvious next step. I design and build websites too, and three of them are written up as case studies.</p>
+      <div class="platforms"><span class="pill plain">Landing pages</span><span class="pill plain">WordPress</span><span class="pill plain">Google Analytics</span></div></div>
+    <div><ul class="checks"><li>Landing page design</li><li>Conversion optimisation</li><li>Speed and mobile fixes</li><li>Enquiry and WhatsApp tracking</li></ul><a class="arrow-link" href="@svc-web">How it works {{i:arrow}}</a></div>
+  </div>
+  <div class="also">{{i:sliders}}<span><b>Also available:</b> <a class="v link" href="@svc-performance">performance marketing</a> across Meta and Google, <a class="v link" href="@svc-content">content strategy and video scripts</a>, and <a class="v link" href="@svc-consulting">marketing consulting</a> when you want a plan rather than a manager.</span></div>
+</section>
+
+<section class="block">
+  <div class="sec-head">
+    <span class="eyebrow">Industries in Dubai</span>
+    <h2>How it changes <em>by business.</em></h2>
+    <p>Challenges, plans and examples for five kinds of Dubai business. <a class="v link" href="@industries">All industries</a></p>
+  </div>
+  {{ind-list}}
 </section>
 
 <section class="block">
@@ -277,47 +299,92 @@
 <section class="block clients" style="border-top:0">{{clients}}</section>
 <!--/PAGE-->
 
+<!--PAGE:hire-->
+<section class="about-hero hire-hero">
+  <div class="left">
+    <div class="crumbs"><a href="@home">Home</a><span>/</span><span>Hire me</span></div>
+    <span class="pill">For recruiters, HR teams and business owners</span>
+    <h1>Digital marketing specialist in Dubai, <em>open to a full-time role.</em></h1>
+    <p>I’m Abhishek Prakash. I plan and run paid campaigns, content, SEO and lead generation, and I report on what they bring in. Most recently I was Head of Marketing at Zee Real Estate and Modus D3 in Dubai.</p>
+    <p class="hero-open">Based in Dubai and available for interviews, in person or online.</p>
+    <div class="btn-row"><a class="btn btn-hot" href="#career">Arrange an interview</a><a class="btn btn-line" {{cv}}>Download my CV</a><a class="btn btn-line" href="https://www.linkedin.com/in/prakashabhishek" target="_blank" rel="noopener">LinkedIn {{i:arrowur}}</a></div>
+  </div>
+  <figure class="about-photo">
+    <div class="frame-ph">{{photo:abhishek-headshot}}</div>
+    <figcaption><b>Abhishek Prakash</b><span>Dubai, UAE</span></figcaption>
+  </figure>
+</section>
+<section class="block" style="border-top:0">{{glance}}</section>
+
+<section class="block">
+  <div class="sec-head">
+    <span class="eyebrow">Skills</span>
+    <h2>What I can take on <em>from the first week.</em></h2>
+    <p>Twelve skills, and where I’ve used them.</p>
+  </div>
+  {{skills}}
+</section>
+
+<section class="block">
+  <div class="sec-head">
+    <span class="eyebrow">Experience</span>
+    <h2>Where I’ve worked, <em>and what I was responsible for.</em></h2>
+    <p>UAE experience as Head of Marketing in Dubai, four years building a brand in Kerala, and an audience of millions before that.</p>
+  </div>
+  {{journey-recent}}
+  <div class="edu">
+    <span class="label">Education</span>
+    {{edu-items}}
+  </div>
+  {{certs}}
+</section>
+
+<section class="block">
+  <div class="split-head"><h2>Proof, <span class="ghost">not just a job title.</span></h2><p class="muted">Each case study separates my own work from team work. <a class="v link" href="@case-studies">All case studies</a></p></div>
+  <div class="post-grid">{{hire-cases}}</div>
+</section>
+{{testimonials}}
+
+<section class="block" id="career">{{career-form}}</section>
+
+<section class="block">
+  <div class="faq-wrap">
+    <div class="side">
+      <span class="eyebrow">Recruiter questions</span>
+      <h2 style="margin-top:20px">Quick answers <em>before you call.</em></h2>
+      <p>Looking for freelance help instead? <a class="v link" href="@freelance-dubai">See how that works</a>.</p>
+    </div>
+    <div class="faq" style="border-top:0;padding-top:0">
+      <div class="faq-list" style="margin-top:0">
+        <details open><summary><span class="q">Q1</span>Are you available for interviews in Dubai?<span class="pm"></span></summary><div class="ans">Yes. I live in Dubai and can meet in person or online. Use the career enquiry form, call or send a WhatsApp message, and I’ll reply within 24 hours.</div></details>
+        <details><summary><span class="q">Q2</span>Which roles are you looking for?<span class="pm"></span></summary><div class="ans">Digital marketing specialist or executive, performance marketing executive, social media marketing executive, SEO specialist and marketing coordinator roles in Dubai and the UAE.</div></details>
+        <details><summary><span class="q">Q3</span>Do you have UAE experience?<span class="pm"></span></summary><div class="ans">Yes. I was Head of Marketing at Zee Real Estate and its in-house design agency, Modus D3, in Dubai from August to October 2026, and I work with UAE brands as a freelancer.</div></details>
+        <details><summary><span class="q">Q4</span>Can you run campaigns yourself, or do you manage a team?<span class="pm"></span></summary><div class="ans">Both. I plan and run Meta and Google campaigns hands-on, write the scripts and report on results. At Modus D3 I also coordinated video editors and the creative team.</div></details>
+        <details><summary><span class="q">Q5</span>Would you take a contract or part-time role?<span class="pm"></span></summary><div class="ans">I’m open to discussing it. I take on freelance and project work as well as full-time opportunities.</div></details>
+      </div>
+    </div>
+  </div>
+</section>
+<!--/PAGE-->
+
 <!--PAGE:contact-->
 <section class="block page-hero">
   <div class="left">
     <div class="crumbs"><a href="@home">Home</a><span>/</span><span>Contact</span></div>
-    <span class="pill">Hire a digital marketing expert in Dubai</span>
-    <h1>Contact Abhishek Prakash. <span class="ghost">Let’s grow your brand.</span></h1>
+    <span class="pill">Dubai, UAE · Replies within 24 hours</span>
+    <h1>Contact Abhishek Prakash. <span class="ghost">What’s it about?</span></h1>
   </div>
   <div class="right">
-    <p>I’m always open to connecting with ambitious businesses, brands and creative teams in Dubai, the UAE and anywhere in Kerala. A few details below help me reply with something useful.</p>
+    <p>I’m open to full-time roles in Dubai and to freelance projects in the UAE and Kerala. Pick the one that fits, so I can reply with something useful.</p>
   </div>
 </section>
 <section class="block" style="border-top:0">
-  <div class="contact">
-    <form class="form" id="contact-form" novalidate>
-      <div class="field"><label for="fname">First name <i>*</i></label><input id="fname" name="fname" autocomplete="given-name" required><span class="err" aria-live="polite"></span></div>
-      <div class="field"><label for="lname">Last name <i>*</i></label><input id="lname" name="lname" autocomplete="family-name" required><span class="err" aria-live="polite"></span></div>
-      <div class="field"><label for="email">Email <i>*</i></label><input id="email" name="email" type="email" autocomplete="email" required><span class="err" aria-live="polite"></span></div>
-      <div class="field"><label for="whatsapp">WhatsApp / phone</label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="Optional"></div>
-      <div class="field"><label for="company">Company or brand</label><input id="company" name="company" autocomplete="organization" placeholder="Optional"></div>
-      <div class="field"><label for="city">City / country</label><input id="city" name="city" autocomplete="address-level2" placeholder="e.g. Dubai, Kannur"></div>
-      <div class="field"><label for="service">What do you need?</label><select id="service" name="service"><option value="">Choose one (optional)</option><option>Meta Ads</option><option>Performance marketing</option><option>Lead generation</option><option>Social media marketing</option><option>Content strategy &amp; video scripts</option><option>Consulting / audit</option><option>Not sure yet</option></select></div>
-      <div class="field"><label for="budget">Monthly marketing budget</label><select id="budget" name="budget"><option value="">Prefer not to say</option><option>Under AED 5,000</option><option>AED 5,000 – 15,000</option><option>AED 15,000 – 50,000</option><option>Over AED 50,000</option><option>Kerala project (INR budget)</option></select></div>
-      <div class="field full"><label for="message">Message <i>*</i></label><textarea id="message" name="message" required placeholder="Tell me about your brand, goals and budget"></textarea><span class="err" aria-live="polite"></span></div>
-      <button class="btn btn-hot" type="submit">Send message {{i:arrow}}</button>
-      <div class="sent" id="sent" hidden>
-        <b>Your message is ready.</b>
-        <span class="muted">Send it to abhisheksayyy@gmail.com from your email app.</span>
-        <pre></pre>
-        <div class="btn-row"><a class="btn btn-dark btn-sm" href="#">Open in email app</a></div>
-      </div>
-    </form>
-    <div class="c-side">
-      <div class="c-item c-me"><span class="me-pic">{{photo:abhishek-headshot-sm}}</span><div><b>Abhishek Prakash</b><span class="muted small">Digital Marketing Specialist · Dubai</span><span class="pill plain" style="margin-top:8px"><span class="dot"></span>Replies within 24 hours</span></div></div>
-      <div class="c-item"><span class="label">Email</span><div class="row"><span class="v">abhisheksayyy@gmail.com</span><button class="copy" type="button" data-copy="abhisheksayyy@gmail.com">Copy</button></div></div>
-      <div class="c-item"><span class="label">Phone</span><div class="row"><span class="v">+971 58 861 5423</span><button class="copy" type="button" data-copy="+971588615423">Copy</button></div></div>
-      <div class="c-item"><span class="label">WhatsApp</span><div class="row"><span class="v">+971 58 861 5423</span><a class="btn btn-wa btn-sm" href="https://wa.me/971588615423?text=Hi%20Abhishek%2C%20I%20found%20your%20website%20and%20would%20like%20to%20discuss%20digital%20marketing%20for%20my%20business." target="_blank" rel="noopener">{{waicon}}Chat now</a></div></div>
-      <div class="c-item"><span class="label">LinkedIn</span><a class="v link" href="https://www.linkedin.com/in/prakashabhishek" target="_blank" rel="noopener">linkedin.com/in/prakashabhishek</a></div>
-      <div class="c-item"><span class="label">Instagram</span><a class="v link" href="https://www.instagram.com/abhishekdigitalasia/" target="_blank" rel="noopener">@abhishekdigitalasia</a></div>
-      <div class="c-item"><span class="label">Location</span><span class="v">Dubai, UAE</span></div>
-    </div>
+  <div class="ways" data-ways>
+    <a class="way" href="#project" data-way="project"><span class="label">For business owners</span><b>I need marketing for my business</b><span>Ask about ads, SEO, content or a website.</span></a>
+    <a class="way" href="#career" data-way="career"><span class="label">For recruiters and HR</span><b>I’m hiring for a role</b><span>Full-time opportunities and interviews.</span></a>
   </div>
+  <div class="way-panel" id="project" data-panel="project">{{project-form}}</div>
+  <div class="way-panel" id="career" data-panel="career">{{career-form}}</div>
 </section>
 
 <div class="gap"></div>
@@ -427,7 +494,7 @@
   </div>
   <div class="right">
     <p>Senior, hands-on digital marketing without hiring a full team. I work with Dubai and UAE businesses on Meta Ads, Google Ads, lead generation, social media and content, by project, every month or as a consultant. Here is exactly how it works.</p>
-    <div class="btn-row"><a class="btn btn-hot" href="@contact">Discuss your project</a><a class="btn btn-wa" href="https://wa.me/971588615423?text=Hi%20Abhishek%2C%20I%27m%20looking%20for%20a%20freelance%20digital%20marketer%20in%20Dubai%20and%20would%20like%20to%20discuss%20my%20business." target="_blank" rel="noopener">{{waicon}}WhatsApp</a><a class="btn btn-line" href="@about">My Journey</a></div>
+    <div class="btn-row"><a class="btn btn-hot" href="@contact#project">Request a consultation</a><a class="btn btn-wa" href="https://wa.me/971588615423?text=Hi%20Abhishek%2C%20I%27m%20looking%20for%20a%20freelance%20digital%20marketer%20in%20Dubai%20and%20would%20like%20to%20discuss%20my%20business." target="_blank" rel="noopener">{{waicon}}WhatsApp</a><a class="btn btn-line" href="@about">My Journey</a></div>
   </div>
 </section>
 {{stats}}
@@ -519,6 +586,7 @@
     <div class="xcell">{{i:cake}}<h3>Food &amp; beauty</h3><p>Unicorn Bakes (cakes and pastries) and Ruyah by Naas (salon and designer lounge).</p></div>
     <div class="xcell">{{i:team}}<h3>Agencies &amp; workspaces</h3><p>Modus D3 (advertising and design), Brandvo Digital and The District co-working.</p></div>
   </div>
+  <div class="also">{{i:building}}<span><b>Dubai guides by industry:</b> <a class="v link" href="@ind-real-estate">real estate</a> · <a class="v link" href="@ind-restaurants">restaurants and cafés</a> · <a class="v link" href="@ind-salons">beauty salons</a> · <a class="v link" href="@ind-ecommerce">e-commerce</a> · <a class="v link" href="@ind-sme">small businesses</a></span></div>
 </section>
 
 <div class="gap"></div>
@@ -918,8 +986,8 @@
     <h1>Thank you. <span class="ghost">I’ll be in touch within 24 hours.</span></h1>
   </div>
   <div class="right">
-    <p>Your message has reached my inbox. While you wait, take a look at my journey or the brands I’ve worked with.</p>
-    <div class="btn-row"><a class="btn btn-hot" href="@about">My Journey</a><a class="btn btn-line" href="@clients">My Clients</a></div>
+    <p>Your message has reached my inbox. While you wait, take a look at my work or download my CV.</p>
+    <div class="btn-row"><a class="btn btn-hot" href="@case-studies">See my work</a><a class="btn btn-line" {{cv}}>Download my CV</a></div>
   </div>
 </section>
 <!--/PAGE-->
@@ -941,13 +1009,14 @@
 <form name="chatbot" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="name"><input name="contact"><textarea name="message"></textarea><input name="page"></form>
 <section class="block cta">
   <div class="cta-copy">
-    <span class="eyebrow">Contact &amp; collaboration</span>
-    <h2 style="margin-top:20px">Have a brand to grow? <em>Let’s talk about it.</em></h2>
-    <p>Tell me what you sell and who buys it. I’ll reply within 24 hours with honest thoughts on what I’d do first. Or write directly to <a href="mailto:abhisheksayyy@gmail.com">abhisheksayyy@gmail.com</a>.</p>
+    <span class="eyebrow">Next step</span>
+    <h2 style="margin-top:20px">Hiring, or growing a business? <em>Let’s talk.</em></h2>
+    <p>Tell me about the role or the project and I’ll reply within 24 hours. Or write directly to <a href="mailto:abhisheksayyy@gmail.com">abhisheksayyy@gmail.com</a>.</p>
   </div>
   <div class="cta-side">
     <div class="cta-me"><span class="me-pic sm">{{photo:abhishek-headshot-sm|lazy}}</span><span><b>Abhishek Prakash</b>Replies within 24 hours</span></div>
-    <div class="btn-row"><a class="btn btn-hot" href="@contact">Contact me</a><a class="btn btn-wa" href="https://wa.me/971588615423?text=Hi%20Abhishek%2C%20I%20found%20your%20website%20and%20would%20like%20to%20discuss%20digital%20marketing%20for%20my%20business." target="_blank" rel="noopener">{{waicon}}WhatsApp</a></div>
+    <div class="btn-row"><a class="btn btn-hot" href="@contact#career">I’m hiring</a><a class="btn btn-line" href="@contact#project">I have a project</a></div>
+    <a class="arrow-link" href="https://wa.me/971588615423?text=Hi%20Abhishek%2C%20I%20found%20your%20website%20and%20would%20like%20to%20discuss%20digital%20marketing%20for%20my%20business." target="_blank" rel="noopener">Or message me on WhatsApp</a>
   </div>
 </section>
 </div></div>
@@ -959,12 +1028,12 @@
         <p>Dubai-based digital marketing specialist with 7+ years across India and the UAE: Meta Ads, performance marketing, content strategy and lead generation.</p>
         <a class="btn btn-hot" href="@contact">Contact Me</a>
       </div>
-      <div><h2 class="foot-h">Pages</h2><ul><li><a href="@home">Home</a></li><li><a href="@case-studies">Work</a></li><li><a href="@about">About</a></li><li><a href="@services">Services</a></li><li><a href="@clients">Clients</a></li><li><a href="@blog">Blog</a></li><li><a href="@contact">Contact</a></li></ul></div>
-      <div><h2 class="foot-h">Services</h2><ul><li><a href="@svc-meta-ads">Meta Ads</a></li><li><a href="@svc-performance">Performance Marketing</a></li><li><a href="@svc-lead-generation">Lead Generation</a></li><li><a href="@svc-social-media">Social Media Marketing</a></li><li><a href="@svc-google-ads">Google Ads</a></li><li><a href="@svc-seo">SEO</a></li><li><a href="@svc-content">Content Strategy</a></li><li><a href="@svc-consulting">Consulting</a></li></ul></div>
+      <div><h2 class="foot-h">Pages</h2><ul><li><a href="@home">Home</a></li><li><a href="@hire">Hire Me</a></li><li><a href="@case-studies">Work</a></li><li><a href="@about">About</a></li><li><a href="@services">Services</a></li><li><a href="@clients">Clients</a></li><li><a href="@blog">Blog</a></li><li><a href="@contact">Contact</a></li><li><a {{cv}}>Download CV</a></li></ul></div>
+      <div><h2 class="foot-h">Services</h2><ul><li><a href="@svc-meta-ads">Meta Ads</a></li><li><a href="@svc-performance">Performance Marketing</a></li><li><a href="@svc-lead-generation">Lead Generation</a></li><li><a href="@svc-social-media">Social Media Marketing</a></li><li><a href="@svc-google-ads">Google Ads</a></li><li><a href="@svc-seo">SEO</a></li><li><a href="@svc-web">Website Optimisation</a></li><li><a href="@svc-content">Content Strategy</a></li><li><a href="@svc-consulting">Consulting</a></li></ul></div>
+      <div><h2 class="foot-h">Industries</h2><ul><li><a href="@ind-real-estate">Real Estate</a></li><li><a href="@ind-restaurants">Restaurants &amp; Cafés</a></li><li><a href="@ind-salons">Beauty Salons</a></li><li><a href="@ind-ecommerce">E-commerce</a></li><li><a href="@ind-sme">Small Businesses</a></li></ul></div>
       <div><h2 class="foot-h">Locations</h2><ul><li><a href="@freelance-dubai">Freelance Digital Marketer in Dubai</a></li><li><a href="@kerala">Across Kerala</a></li><li><a href="@kannur">Kannur</a></li><li><a href="@kn-seo">SEO in Kannur</a></li><li><a href="@kn-meta-ads">Meta Ads in Kannur</a></li><li><a href="@payyanur">Payyanur</a></li><li><a href="@kozhikode">Kozhikode (Calicut)</a></li></ul></div>
-      <div><h2 class="foot-h">Social</h2><ul><li><a href="https://www.instagram.com/abhishekdigitalasia/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/prakashabhishek" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
     </div>
-    <div class="foot-contact"><a href="mailto:abhisheksayyy@gmail.com">Email <b>abhisheksayyy@gmail.com</b></a><a href="tel:+971588615423">Phone <b>+971 58 861 5423</b></a><span>Based in <b>Dubai, UAE</b></span></div>
+    <div class="foot-contact"><a href="mailto:abhisheksayyy@gmail.com">Email <b>abhisheksayyy@gmail.com</b></a><a href="tel:+971588615423">Phone <b>+971 58 861 5423</b></a><a href="https://www.linkedin.com/in/prakashabhishek" target="_blank" rel="noopener"><b>LinkedIn</b></a><a href="https://www.instagram.com/abhishekdigitalasia/" target="_blank" rel="noopener"><b>Instagram</b></a><span>Based in <b>Dubai, UAE</b></span></div>
     <p class="giant" aria-hidden="true" data-text="Abhishek"></p>
     <div class="foot-bottom"><span>© <span data-year>2026</span> Abhishek Prakash. All rights reserved.</span><span>Digital Marketing Specialist in Dubai, UAE · Meta Ads · Social Media Marketing · Lead Generation</span></div>
   </div>
@@ -1133,7 +1202,7 @@
       <details><summary><span class="q">Q7</span>Do you work with businesses outside Dubai?<span class="pm"></span></summary><div class="ans">Yes. I work with businesses in Dubai and across the UAE, and I take on work from anywhere in Kerala. Campaigns are managed remotely, with calls, video meetings and WhatsApp updates.</div></details>
       <details><summary><span class="q">Q8</span>How can I hire you as a freelance digital marketer?<span class="pm"></span></summary><div class="ans">I take on freelance work by project, by month or as a consultant. Send a message through the contact page or email abhisheksayyy@gmail.com, and I’ll respond within 24 hours, 7 days a week.</div></details>
       <details><summary><span class="q">Q9</span>How much does it cost to hire a freelance digital marketer in Dubai?<span class="pm"></span></summary><div class="ans">It depends on the channels, the amount of content and the number of campaigns. I quote by project, by month or for consulting once I understand the scope, before any work starts. Ad spend is separate and is paid directly to Meta or Google from your own account.</div></details>
-      <details><summary><span class="q">Q10</span>Are you a freelancer or an agency?<span class="pm"></span></summary><div class="ans">A freelancer. You work directly with me, the person planning and running your campaigns. For larger productions I coordinate designers, videographers and editors.</div></details>
+      <details><summary><span class="q">Q10</span>Are you a freelancer or an agency?<span class="pm"></span></summary><div class="ans">A freelancer, and also open to a full-time role in Dubai. On freelance projects you work directly with me, the person planning and running your campaigns. For larger productions I coordinate designers, videographers and editors.</div></details>
     </div>
   </div>
 <!--/PART-->
@@ -1159,4 +1228,80 @@
   <span class="cap">followers on 26 July 2017, archived by the Wayback Machine ↗</span>
   <dl><div><dt>Tweets</dt><dd>60.3K</dd></div><div><dt>Following</dt><dd>13.7K</dd></div><div><dt>Followers</dt><dd>3.21M</dd></div></dl>
 </a>
+<!--/PART-->
+
+<!--PART:career-form-->
+<div class="contact">
+    <div>
+      <div class="form-head"><span class="eyebrow">Career enquiry</span><h2>Let’s Discuss Career Opportunities</h2><p>Hiring for a role in Dubai or the UAE? Share a few details and I’ll reply within 24 hours.</p></div>
+      <form class="form" data-form="career-enquiry" novalidate>
+        <div class="field"><label for="c-name">Name <i>*</i></label><input id="c-name" name="name" autocomplete="name" required aria-describedby="c-name-err"><span class="err" id="c-name-err" aria-live="polite"></span></div>
+        <div class="field"><label for="c-company">Company <i>*</i></label><input id="c-company" name="company" autocomplete="organization" required aria-describedby="c-company-err"><span class="err" id="c-company-err" aria-live="polite"></span></div>
+        <div class="field"><label for="c-email">Email <i>*</i></label><input id="c-email" name="email" type="email" autocomplete="email" required aria-describedby="c-email-err"><span class="err" id="c-email-err" aria-live="polite"></span></div>
+        <div class="field"><label for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel" autocomplete="tel" placeholder="Optional" aria-describedby="c-phone-err"><span class="err" id="c-phone-err" aria-live="polite"></span></div>
+        <div class="field full"><label for="c-position">Position or opportunity <i>*</i></label><input id="c-position" name="position" placeholder="e.g. Performance Marketing Executive" required aria-describedby="c-position-err"><span class="err" id="c-position-err" aria-live="polite"></span></div>
+        <div class="field full"><label for="c-message">Message <i>*</i></label><textarea id="c-message" name="message" required aria-describedby="c-message-err" placeholder="The role, the team and when you’d like to talk"></textarea><span class="err" id="c-message-err" aria-live="polite"></span></div>
+        <button class="btn btn-hot" type="submit">Send career enquiry</button>
+        <div class="sent" data-sent role="status" tabindex="-1" hidden></div>
+      </form>
+    </div>
+    <div class="c-side">
+      <div class="c-item c-me"><span class="me-pic">{{photo:abhishek-headshot-sm|lazy}}</span><div><b>Abhishek Prakash</b><span class="muted small">Digital Marketing Specialist · Dubai</span></div></div>
+      <div class="c-item"><span class="label">CV</span><div class="row"><span class="v">PDF, 2 pages</span><a class="btn btn-dark btn-sm" {{cv}}>Download my CV</a></div></div>
+      <div class="c-item"><span class="label">LinkedIn</span><a class="v link" href="https://www.linkedin.com/in/prakashabhishek" target="_blank" rel="noopener">linkedin.com/in/prakashabhishek</a></div>
+      <div class="c-item"><span class="label">Email</span><div class="row"><a class="v link" href="mailto:abhisheksayyy@gmail.com?subject=Career%20opportunity">abhisheksayyy@gmail.com</a><button class="copy" type="button" data-copy="abhisheksayyy@gmail.com">Copy</button></div></div>
+      <div class="c-item"><span class="label">Phone and WhatsApp</span><div class="row"><a class="v link" href="tel:+971588615423">+971 58 861 5423</a><a class="btn btn-wa btn-sm" href="https://wa.me/971588615423?text=Hi%20Abhishek%2C%20I%20saw%20your%20website%20and%20would%20like%20to%20talk%20about%20a%20job%20opportunity." target="_blank" rel="noopener">{{waicon}}WhatsApp</a></div></div>
+      <div class="c-item"><span class="label">Interviews</span><span class="v">Dubai, in person or online</span></div>
+    </div>
+  </div>
+<!--/PART-->
+
+<!--PART:project-form-->
+<div class="contact">
+    <div>
+      <div class="form-head"><span class="eyebrow">Freelance enquiry</span><h2>Let’s Grow Your Business</h2><p>Tell me what you sell and what you’d like more of. I’ll reply within 24 hours with what I’d do first.</p></div>
+      <form class="form" data-form="freelance-enquiry" novalidate>
+        <div class="field"><label for="p-name">Name <i>*</i></label><input id="p-name" name="name" autocomplete="name" required aria-describedby="p-name-err"><span class="err" id="p-name-err" aria-live="polite"></span></div>
+        <div class="field"><label for="p-business">Business name <i>*</i></label><input id="p-business" name="business" autocomplete="organization" required aria-describedby="p-business-err"><span class="err" id="p-business-err" aria-live="polite"></span></div>
+        <div class="field"><label for="p-industry">Industry</label><select id="p-industry" name="industry"><option value="">Choose one</option><option>Real estate</option><option>Restaurant or café</option><option>Beauty salon</option><option>E-commerce</option><option>Small or medium-sized business</option><option>Healthcare or clinic</option><option>Education or training</option><option>Professional services</option><option>Other</option></select></div>
+        <div class="field"><label for="p-email">Email <i>*</i></label><input id="p-email" name="email" type="email" autocomplete="email" required aria-describedby="p-email-err"><span class="err" id="p-email-err" aria-live="polite"></span></div>
+        <div class="field"><label for="p-whatsapp">WhatsApp number <i>*</i></label><input id="p-whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="e.g. +971 50 123 4567" required aria-describedby="p-whatsapp-err"><span class="err" id="p-whatsapp-err" aria-live="polite"></span></div>
+        <div class="field"><label for="p-budget">Monthly marketing budget</label><select id="p-budget" name="budget"><option value="">Prefer not to say</option><option>Under AED 5,000</option><option>AED 5,000 – 15,000</option><option>AED 15,000 – 50,000</option><option>Over AED 50,000</option><option>Kerala project (INR budget)</option><option>Not sure yet</option></select></div>
+        <fieldset class="field full picks" data-need="1"><legend>Services required <i>*</i></legend><div><label><input type="checkbox" name="services[]" value="Meta Ads"><span>Meta Ads</span></label><label><input type="checkbox" name="services[]" value="Google Ads"><span>Google Ads</span></label><label><input type="checkbox" name="services[]" value="SEO"><span>SEO</span></label><label><input type="checkbox" name="services[]" value="Social media marketing"><span>Social media marketing</span></label><label><input type="checkbox" name="services[]" value="Lead generation"><span>Lead generation</span></label><label><input type="checkbox" name="services[]" value="Website or landing page"><span>Website or landing page</span></label><label><input type="checkbox" name="services[]" value="Content strategy"><span>Content strategy</span></label><label><input type="checkbox" name="services[]" value="Consulting"><span>Consulting</span></label></div><span class="err" id="p-services-err" aria-live="polite"></span></fieldset>
+        <div class="field full"><label for="p-details">Project details <i>*</i></label><textarea id="p-details" name="message" required aria-describedby="p-details-err" placeholder="What you sell, who buys it, and what you’ve tried so far"></textarea><span class="err" id="p-details-err" aria-live="polite"></span></div>
+        <button class="btn btn-hot" type="submit">Send project enquiry</button>
+        <div class="sent" data-sent role="status" tabindex="-1" hidden></div>
+      </form>
+    </div>
+    <div class="c-side">
+      <div class="c-item c-me"><span class="me-pic">{{photo:abhishek-headshot-sm|lazy}}</span><div><b>Abhishek Prakash</b><span class="muted small">Replies within 24 hours, 7 days a week</span></div></div>
+      <div class="c-item"><span class="label">Fastest way</span><div class="row"><span class="v">+971 58 861 5423</span><a class="btn btn-wa btn-sm" href="https://wa.me/971588615423?text=Hi%20Abhishek%2C%20I%20found%20your%20website%20and%20would%20like%20to%20discuss%20digital%20marketing%20for%20my%20business." target="_blank" rel="noopener">{{waicon}}WhatsApp me</a></div></div>
+      <div class="c-item"><span class="label">Email</span><div class="row"><a class="v link" href="mailto:abhisheksayyy@gmail.com?subject=Project%20enquiry">abhisheksayyy@gmail.com</a><button class="copy" type="button" data-copy="abhisheksayyy@gmail.com">Copy</button></div></div>
+      <div class="c-item"><span class="label">Instagram</span><a class="v link" href="https://www.instagram.com/abhishekdigitalasia/" target="_blank" rel="noopener">@abhishekdigitalasia</a></div>
+      <div class="c-item"><span class="label">What happens next</span><ul class="checks"><li>I read your message and look at your current marketing</li><li>We talk for a few minutes, by call or WhatsApp</li><li>You get a plan and a quote before any work starts</li></ul></div>
+    </div>
+  </div>
+<!--/PART-->
+
+<!--PART:paths-->
+<div class="paths">
+  <a class="path" href="@hire"><span class="label">For recruiters and HR</span><b>Hiring for your marketing team?</b><span>My experience, skills, CV and how to arrange an interview in Dubai.</span><i>See my career profile {{i:arrow}}</i></a>
+  <a class="path alt" href="@contact#project"><span class="label">For business owners</span><b>Need more customers in Dubai?</b><span>Meta Ads, Google Ads, SEO, social media and lead generation, as a freelancer.</span><i>Request a consultation {{i:arrow}}</i></a>
+</div>
+<!--/PART-->
+
+<!--PART:recruiter-->
+<section class="block" id="recruiters">
+  <div class="story-grid rec">
+    <div class="side">
+      <span class="eyebrow">For recruiters</span>
+      <h2 style="margin-top:20px">Looking for a Digital Marketing Professional?</h2>
+      <p>I plan campaigns, run them, and explain the results in plain language. I’ve led marketing for a Dubai real estate group, grown a local brand for four years, and built an audience of millions alone.</p>
+      <p class="hero-open">Based in Dubai and available for interviews.</p>
+      <div class="btn-row"><a class="btn btn-hot" href="@contact#career">Arrange an interview</a><a class="btn btn-line" {{cv}}>Download my CV</a></div>
+      <p><a class="arrow-link" href="https://www.linkedin.com/in/prakashabhishek" target="_blank" rel="noopener">LinkedIn profile {{i:arrowur}}</a></p>
+    </div>
+    <div>{{rec-table}}</div>
+  </div>
+</section>
 <!--/PART-->

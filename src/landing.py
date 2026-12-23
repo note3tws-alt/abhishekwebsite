@@ -143,10 +143,10 @@ SERVICE_PAGES = [
 {
  'id': 'svc-social-media', 'slug': 'services/social-media-marketing', 'crumb': 'Social Media Marketing',
  'name': 'Social Media Marketing',
- 'seo_title': 'Social Media Marketing Expert in Dubai | Abhishek Prakash',
- 'desc': 'Social media marketing expert in Dubai who grew a page to 3.2M+ followers: Instagram strategy, content calendars, Reels, influencer collaborations and growth.',
+ 'seo_title': 'Social Media Manager in Dubai | Freelance, Abhishek Prakash',
+ 'desc': 'Freelance social media manager in Dubai who grew a page to 3.2M+ followers: Instagram strategy, content calendars, Reels, influencer collaborations and growth.',
  'pill': 'Service · Social media marketing',
- 'h1': 'Social media marketing expert in Dubai <span class="ghost">who built an audience of millions.</span>',
+ 'h1': 'Social media manager in Dubai <span class="ghost">who built an audience of millions.</span>',
  'lead': 'I grew @TheWorldStories to 3.2M+ followers before I ever ran an ad. Today I use what that taught me to manage brands’ social media: strategy, content, community and influencer collaborations.',
  'problems': [
    ('Posting without a plan', 'Random posts when someone remembers. A monthly calendar built on content pillars fixes that.'),
@@ -299,10 +299,10 @@ SERVICE_PAGES = [
 {
  'id': 'svc-seo', 'slug': 'services/seo', 'crumb': 'SEO',
  'name': 'SEO Services',
- 'seo_title': 'SEO Consultant in Dubai | Freelance SEO by Abhishek Prakash',
- 'desc': 'Freelance SEO consultant in Dubai: technical SEO, local SEO, on-page content and AI search readiness for UAE businesses. Honest reporting, no ranking guarantees.',
+ 'seo_title': 'SEO Specialist in Dubai | Freelance SEO, Abhishek Prakash',
+ 'desc': 'Freelance SEO specialist in Dubai: technical SEO, local SEO, on-page content and AI search readiness for UAE businesses. Honest reporting, no ranking guarantees.',
  'pill': 'Service · SEO',
- 'h1': 'SEO consultant in Dubai <span class="ghost">for businesses that want to be found.</span>',
+ 'h1': 'SEO specialist in Dubai <span class="ghost">for businesses that want to be found.</span>',
  'lead': 'When a customer in Dubai searches for what you sell, your business should be in the results they trust. I handle the technical work, the pages and your local presence, and report in plain language on what changed.',
  'problems': [
    ('A website Google can’t read well', 'Slow pages, missing titles, broken links or no sitemap hold back everything else. I fix the foundations first.'),
@@ -340,6 +340,47 @@ SERVICE_PAGES = [
    ('How much does SEO cost?', 'It depends on the size of your site and how competitive your category is. After a first conversation I recommend a starting scope and explain what it can realistically achieve.'),
  ],
 },
+{
+ 'id': 'svc-web', 'slug': 'services/website-optimisation', 'crumb': 'Website Optimisation',
+ 'name': 'Website & Landing Page Optimisation',
+ 'seo_title': 'Landing Page & Website Optimisation in Dubai | Abhishek',
+ 'desc': 'Website and landing page optimisation in Dubai: clearer pages, faster mobile sites, better forms and WhatsApp paths that turn ad clicks into enquiries.',
+ 'pill': 'Service · Website optimisation',
+ 'h1': 'Website and landing page optimisation in Dubai <span class="ghost">so clicks become enquiries.</span>',
+ 'lead': 'If your ads bring visitors but the phone stays quiet, the page is usually the problem. I rebuild the message, the layout and the path to contact, then track whether it worked.',
+ 'problems': [
+   ('Traffic without enquiries', 'You pay for every click, and most leave without a word. Improving the page makes every channel cheaper.'),
+   ('Slow on a phone', 'Ad visitors arrive on mobile data. If the page takes too long, they never see your offer.'),
+   ('No single next step', 'Five buttons, three menus and a long form. People do nothing when they aren’t sure what to do.'),
+   ('Changes made on opinion', 'Without conversion tracking, a redesign is a matter of taste. I measure before and after.'),
+ ],
+ 'local_h': 'Landing pages <span class="ghost">for UAE visitors.</span>',
+ 'local': ['Visitors in Dubai compare quickly and prefer to message. A page here needs the price or a starting point, the location, proof, and a WhatsApp button they can reach with a thumb.',
+           'I design and build websites as well as run ads, so I see both halves of the problem. Three sites I designed and built are live and written up as case studies, and this website is my own work too: self-hosted fonts, light pages and event tracking on every enquiry path.'],
+ 'incl_h': 'What’s included <span class="ghost">in website optimisation.</span>',
+ 'incl_p': 'One landing page, or the pages that matter most on your current site.',
+ 'incl': [
+   ('search', 'Page and funnel review', 'Where visitors drop off between the ad, the page and the enquiry.'),
+   ('pen', 'Message and copy', 'A headline that matches the ad, clear proof and plain answers to common doubts.'),
+   ('device', 'Mobile-first design', 'Layouts designed on a phone screen first, then widened for desktop.'),
+   ('funnel', 'Forms and WhatsApp', 'Short forms, qualifying questions and a one-tap message with context.'),
+   ('bolt', 'Speed', 'Lighter images, fewer scripts and better Core Web Vitals.'),
+   ('chart', 'Conversion tracking', 'Forms, calls and WhatsApp clicks recorded in Google Analytics.'),
+ ],
+ 'for': ['Businesses paying for ads that send people to a home page', 'Companies with an older website that looks fine but brings few enquiries', 'New campaigns or launches that need one focused page'],
+ 'steps': [('Measure', 'I check tracking, speed and where people leave.'),
+           ('Rebuild', 'New message, layout and enquiry path, designed for mobile first.'),
+           ('Compare', 'We look at enquiries before and after, and improve the weakest step.')],
+ 'proof': ['cs-theglodoc', 'cs-brandvo-website', 'cs-thudakkam-website'],
+ 'roas': False,
+ 'related': ['svc-meta-ads', 'svc-google-ads', 'svc-seo'],
+ 'faq': [
+   ('Do I need a new website or a better page?', 'Often just a better page. If your site is sound, one focused landing page per campaign is quicker and cheaper than a full redesign.'),
+   ('Do you work with WordPress?', 'Yes. I improve and manage WordPress websites. If your site uses another platform, tell me which one and I’ll say honestly whether I’m the right person.'),
+   ('Can you guarantee a conversion rate?', 'No. The offer, price and traffic all affect it. I can promise clear tracking, sensible changes and an honest comparison.'),
+   ('Can you write the copy too?', 'Yes. Copy is most of the work. I write in English, and your team or a translator can adapt it for Arabic.'),
+ ],
+},
 ]
 
 # ---------------------------------------------------------------- case studies
@@ -356,29 +397,24 @@ CASE_STUDIES = [
  'excerpt': 'A travel page on Twitter, started from scratch in 2011 and grown to 3.21M followers by 2017.',
  'h1': '@TheWorldStories: <span class="ghost">from zero to 3.2M followers on Twitter.</span>',
  'lead': 'Before I worked in marketing, I built a travel page on Twitter from scratch. It grew to over 3.2 million followers and taught me how audiences really grow.',
- 'body': '''
-<h2>The context</h2>
-<p>In 2011 I created @TheWorldStories, a travel page on Twitter built around beautiful destinations and photography. There was no brand, budget or team behind it. It was a personal project.</p>
-<h2>My role</h2>
-<p>I created the page and managed it myself: choosing the content, posting, and learning what made people follow and share. This is my own work, not a team result.</p>
-<h2>What I did</h2>
-<ul>
-<li>Built the page from scratch around one clear theme: travel destinations and photography</li>
-<li>Posted consistently and learned how the platform’s algorithm rewarded engagement</li>
-<li>Studied which posts people stopped for, shared and followed the page because of</li>
-<li>Grew the audience organically, without paid advertising</li>
-</ul>
-<h2>The result</h2>
-<p>The page grew to over <strong>3.2 million followers</strong>. The Internet Archive captured the profile, displayed as “Travel Scenes”, on 26 July 2017 with <strong>3.21M followers, 60.3K tweets and 13.7K following</strong>. You can <a href="https://web.archive.org/web/20170726141138/twitter.com/theworldstories" target="_blank" rel="noopener">view the archived profile on the Wayback Machine</a>.</p>
-<p>In 2016 it was the most-followed travel page in its category. The account was suspended in Twitter’s 2018 purge, so the archive is the record that remains.</p>
-<h2>What it taught me, and what it means for brands</h2>
-<ul>
-<li><strong>Audience before selling.</strong> People follow a page for what it gives them. Brands that lead with value earn the right to sell.</li>
-<li><strong>Consistency compounds.</strong> Growth came from showing up every day with the same clear theme.</li>
-<li><strong>Know what resonates.</strong> Watching what people share is the fastest way to learn what they want.</li>
-</ul>
-<p>These lessons shape how I plan <a href="@svc-social-media">social media marketing</a> and <a href="@svc-content">content strategy</a> for brands today.</p>
-''',
+ 'parts': [
+  ('Project overview', '''<p>In 2011 I created @TheWorldStories, a travel page on Twitter built around beautiful destinations and photography. I ran it on my own until 2018: choosing the content, posting, and answering the audience. This is my own work, not a team result.</p>'''),
+  ('The challenge', '''<p>There was no brand, no budget and no team. A new page starts with nobody watching, on a platform where thousands of accounts share similar photos. The question was simple: why would someone follow this page, and stay?</p>'''),
+  ('Strategy', '''<ul>
+<li><strong>One theme, never diluted.</strong> Travel destinations and photography only, so a new visitor knew in seconds what they would get by following.</li>
+<li><strong>Organic growth only.</strong> No paid advertising. Every follower had to come from a post somebody shared or a profile they chose to visit.</li>
+<li><strong>Audience first.</strong> The page gave people something worth sharing before it ever asked them for anything.</li>
+</ul>'''),
+  ('Execution', '''<div class="cs-cols">
+<div><h3>Content strategy</h3><p>A steady stream of destinations and photography around one clear theme, posted every day.</p></div>
+<div><h3>Creative direction</h3><p>I chose every image and wrote every post, which kept the look and the voice consistent.</p></div>
+<div><h3>Audience engagement</h3><p>I studied which posts made people stop, share and follow, and did more of what worked.</p></div>
+<div><h3>Social media management</h3><p>I planned, published and managed the page myself, and learned how the algorithm rewarded engagement.</p></div>
+</div>'''),
+  ('Results', '''<div class="cs-nums"><div><b>3.21M</b><span>followers, archived 26 July 2017</span></div><div><b>60.3K</b><span>tweets published</span></div><div><b>AED 0</b><span>spent on advertising</span></div></div>
+<p>In 2016 it was the most-followed travel page on Twitter. The account was suspended in Twitter’s 2018 purge, so the archive is the record that remains.</p>
+<p><strong>What brands can take from it:</strong> audience comes before selling, consistency compounds, and what people share tells you what they want. These lessons shape how I plan <a href="@svc-social-media">social media marketing</a> and <a href="@svc-content">content strategy</a> today.</p>'''),
+ ],
 },
 {
  'id': 'cs-unicorn-bakes', 'slug': 'case-studies/unicorn-bakes', 'crumb': 'Unicorn Bakes',
@@ -392,32 +428,22 @@ CASE_STUDIES = [
  'excerpt': 'Meta Ads, content and influencer marketing for a customised cake and pastry shop in Payyanur.',
  'h1': 'Unicorn Bakes: <span class="ghost">growing a Payyanur cake shop online.</span>',
  'lead': 'From 2020 to 2024 I handled the complete digital marketing and social media growth for Unicorn Bakes, a customised cake and pastry business in Payyanur, Kannur.',
- 'body': '''
-<h2>The context</h2>
-<p>Unicorn Bakes is a customised cake and pastry business in Payyanur, in Kannur district. Customised cakes are a visual, local and occasion-driven product, so most customers discover a shop on Instagram and order over a message or a call.</p>
-<h2>My role</h2>
-<p>I was responsible for the brand’s complete digital marketing: Meta advertising, social media content strategy and influencer marketing. The baking, the product and the customer service were the business owners’ work.</p>
-<h2>What I did</h2>
-<ul>
-<li>Planned and executed Meta advertising campaigns on Facebook and Instagram</li>
-<li>Managed the complete social media content strategy</li>
-<li>Developed creative concepts and advertising campaigns</li>
-<li>Planned content calendars and coordinated shoots</li>
-<li>Identified, onboarded and collaborated with influencers</li>
-<li>Managed the brand’s overall online presence</li>
-<li>Drove customer acquisition and sales through paid advertising</li>
-</ul>
-<h2>The outcome</h2>
-<p>Over four years the marketing helped establish Unicorn Bakes as one of the leading customised cake shops in its town, and contributed significantly to business growth and increased sales.</p>
-<p><strong>A note on numbers:</strong> sales figures belong to the business and are not published here, so the outcome is described in words rather than with a statistic.</p>
-<h2>What other local businesses can take from it</h2>
-<ul>
-<li>For local, visual products, Instagram content and Meta Ads work best together.</li>
-<li>Local influencers put a small brand in front of the right people quickly.</li>
-<li>A steady content calendar keeps the brand in mind between occasions.</li>
-</ul>
-<p>Running a business in Kannur or elsewhere in Kerala? See <a href="@kannur">digital marketing in Kannur</a> or <a href="@kerala">my work across Kerala</a>.</p>
-''',
+ 'parts': [
+  ('Project overview', '''<p>Unicorn Bakes is a customised cake and pastry business in Payyanur, in Kannur district. From 2020 to 2024 I was responsible for its complete digital marketing: Meta advertising, social media content, creative campaigns and influencer marketing.</p>'''),
+  ('Business challenge', '''<p>A customised cake is a visual, local purchase tied to a date. Nobody can put it in a basket: customers need to see the work, trust the baker, then describe what they want in a message or a call. In a small town, the shop also had to stay in people’s minds between one birthday and the next.</p>'''),
+  ('Marketing strategy', '''<p>Show the cakes to people nearby, and make asking for one easy.</p>
+<ol class="flow"><li><b>Sees a cake</b><span>Reels, posts and Meta Ads on Facebook and Instagram</span></li><li><b>Sends a message</b><span>Asks about the design, size and date</span></li><li><b>Orders</b><span>The shop confirms and bakes</span></li><li><b>Remembers</b><span>Regular content until the next occasion</span></li></ol>'''),
+  ('Execution', '''<div class="cs-cols">
+<div><h3>Customised cake promotions</h3><p>Meta Ads campaigns for customer acquisition and sales, planned and run by me.</p></div>
+<div><h3>Creative campaigns</h3><p>Concepts for ads and posts that put the cake itself first, and coordinated product shoots.</p></div>
+<div><h3>Social media marketing</h3><p>The full content strategy and calendar across Instagram and Facebook.</p></div>
+<div><h3>Brand development</h3><p>Local influencers found, onboarded and managed, and one consistent online presence for the brand.</p></div>
+</div>'''),
+  ('Results', '''<p class="cs-quote">Over four years, the marketing helped make Unicorn Bakes one of the leading customised cake shops in its town, and contributed to business growth and increased sales.</p>
+<p>Sales figures belong to the business, so the result is described in words here.</p>
+<p><strong>What other local businesses can take from it:</strong> for visual products, Instagram content and Meta Ads work best together, local influencers put a small brand in front of the right people quickly, and a steady calendar keeps you in mind between occasions.</p>
+<p>Running a food business? See <a href="@ind-restaurants">restaurant and café marketing in Dubai</a> or <a href="@kannur">digital marketing in Kannur</a>.</p>'''),
+ ],
 },
 {
  'id': 'cs-zee-real-estate', 'slug': 'case-studies/zee-real-estate', 'crumb': 'Zee Real Estate & Modus D3',
@@ -430,31 +456,19 @@ CASE_STUDIES = [
  'excerpt': 'Head of Marketing for a Dubai real estate company and its in-house design agency.',
  'h1': 'Zee Real Estate &amp; Modus D3: <span class="ghost">leading marketing for multiple brands.</span>',
  'lead': 'From August to October 2026 I was Head of Marketing at Zee Real Estate in Dubai and its in-house design agency, Modus D3, managing marketing and content across several businesses.',
- 'body': '''
-<h2>The context</h2>
-<p>Zee Real Estate is a Dubai real estate company. Modus D3 (Modus D3 Advertising Agency L.L.C) is its in-house design agency for advertising, branding, videography and digital publication. Together they needed marketing that could run across several brands at once.</p>
-<h2>My role</h2>
-<p>As Head of Marketing I set the content and marketing direction and led the creative work. Production was a <strong>team effort</strong>: the Modus D3 team and video editors produced the work, and I planned, scripted, coordinated and oversaw it.</p>
-<h2>What I did</h2>
-<ul>
-<li>Managed digital marketing for multiple businesses</li>
-<li>Developed content strategies for different industries</li>
-<li>Wrote video scripts and developed creative concepts</li>
-<li>Planned social media content calendars</li>
-<li>Managed and coordinated video editors and oversaw content production</li>
-<li>Built strategies for brand awareness, engagement and lead generation</li>
-<li>Ran real estate marketing and property promotion campaigns</li>
-</ul>
-<h2>The outcome</h2>
-<p>The role was about running marketing at scale: several brands, one creative team and a steady flow of content and campaigns. It built my experience in managing multiple brands at once, leading creative teams and executing strategy across different industries.</p>
-<h2>What it means for your brand</h2>
-<ul>
-<li>I can direct a creative team as well as run campaigns myself.</li>
-<li>I understand Dubai real estate marketing and property launches.</li>
-<li>I can keep content consistent across several brands or projects.</li>
-</ul>
-<p>See how this feeds into my <a href="@svc-content">content strategy</a> and <a href="@svc-lead-generation">lead generation</a> work.</p>
-''',
+ 'parts': [
+  ('Project overview', '''<p>Zee Real Estate is a Dubai real estate company. Modus D3 (Modus D3 Advertising Agency L.L.C) is its in-house design agency for advertising, branding, videography and digital publication. From August to October 2026 I was Head of Marketing, setting the marketing and content direction for several businesses at once.</p>'''),
+  ('Business challenge', '''<p>Property, design and the group’s other businesses speak to different customers, but shared one creative team. Each brand needed its own voice and a regular flow of content, without the projects slowing each other down.</p>'''),
+  ('Marketing strategy', '''<p>One plan per brand, one production line for all of them.</p>
+<ol class="flow"><li><b>Direction</b><span>A content strategy for each brand and industry</span></li><li><b>Script</b><span>Video scripts and creative concepts</span></li><li><b>Production</b><span>Modus D3 team and video editors</span></li><li><b>Campaign</b><span>Real estate marketing and property promotion</span></li></ol>'''),
+  ('Execution', '''<div class="cs-cols">
+<div><h3>What I did</h3><ul><li>Managed digital marketing for multiple businesses</li><li>Developed content strategies for different industries</li><li>Wrote video scripts and creative concepts</li><li>Planned the social media content calendars</li><li>Built strategies for awareness, engagement and lead generation</li><li>Ran real estate marketing and property promotion campaigns</li></ul></div>
+<div><h3>What was team work</h3><p>The Modus D3 team and video editors produced the work. I planned, scripted, coordinated and oversaw it through to the final cut.</p></div>
+</div>'''),
+  ('Results', '''<p class="cs-quote">Several brands, one creative team, and a shared calendar and production process that kept content and campaigns moving.</p>
+<p><strong>What it means if you’re hiring or working with me:</strong> I can direct a creative team as well as run campaigns myself, I know how Dubai property is marketed from the inside, and I can keep several brands consistent at once.</p>
+<p>See <a href="@ind-real-estate">real estate marketing in Dubai</a>, <a href="@svc-content">content strategy</a> or <a href="@svc-lead-generation">lead generation</a>.</p>'''),
+ ],
 },
 ]
 
@@ -623,28 +637,20 @@ WEB_PROJECTS = [
  'excerpt': 'A personal website for a Kannur doctor and health creator, built to win brand collaborations and share health education.',
  'h1': 'THEGLODOC: <span class="ghost">a website for a doctor who creates content.</span>',
  'lead': 'I designed and built theglodoc.in for Dr. Athmika Prakash, a doctor and certified consultant medical cosmetologist in Kannur who makes health education videos on Instagram and YouTube.',
- 'body': '''
-<h2>The context</h2>
-<p>THEGLODOC is the health education and brand collaboration work of Dr. Athmika Prakash, a BHMS doctor in Kannur, Kerala. She posts short videos about women’s health, gut health, skin and hair as <strong>@the.glodoc</strong>. Brands that want to work with a creator need to see quickly who she is, what she talks about and how a collaboration works, and her audience needs a place to learn more.</p>
-<h2>What the website does</h2>
-<ul>
-<li><strong>Introduces her clearly:</strong> a home page that says who she is, her qualifications and where she posts, with a clear “Book a Paid Collab” button</li>
-<li><strong>Sells collaborations:</strong> a brand partnerships page with the formats she offers, how a collab works and an enquiry section</li>
-<li><strong>Media kit:</strong> a downloadable PDF media kit and an online version of it</li>
-<li><strong>Health education:</strong> four topic pages (women’s health, gut and everyday health, skin and hair, medical cosmetology) and a videos page with her YouTube Shorts</li>
-<li><strong>Trust pages a health site needs:</strong> an editorial policy, a medical disclaimer, a privacy policy and terms of use, and a paid-partnership label on sponsored work</li>
-<li><strong>Built to be found:</strong> a page for each topic, an XML sitemap, structured data and a social share card</li>
-</ul>
-<h2>My role</h2>
-<p>I designed and built the website. The health content, the videos and the brand collaborations are Dr. Athmika’s own work.</p>
-<h2>What other creators and professionals can take from it</h2>
-<ul>
-<li>A creator’s website should make the next step obvious for a brand: see the work, read the media kit, send a brief.</li>
-<li>In health, trust is the product. Clear qualifications, a disclaimer and an editorial policy belong on the site from day one.</li>
-<li>One page per topic gives search engines and people a clear place to land.</li>
-</ul>
-<p>See the live site at <a href="https://theglodoc.in/" target="_blank" rel="noopener">theglodoc.in</a>. Need a website that brings in enquiries? <a href="@contact">Tell me about your project</a>.</p>
-''',
+ 'parts': [
+  ('Project overview', '''<p>THEGLODOC is the health education and brand collaboration work of Dr. Athmika Prakash, a BHMS doctor in Kannur, Kerala. She posts short videos about women’s health, gut health, skin and hair as <strong>@the.glodoc</strong>. I designed and built the website. The health content, the videos and the brand collaborations are Dr. Athmika’s own work.</p>'''),
+  ('The challenge', '''<p>Two visitors arrive with different questions. A brand wants to see quickly who she is, what she talks about and how a collaboration works. A follower wants to learn more, and needs to know the advice comes from a qualified doctor.</p>'''),
+  ('Strategy', '''<ul><li>Make the next step obvious for a brand: see the work, read the media kit, send a brief.</li><li>Treat trust as the product: qualifications, a disclaimer and an editorial policy from day one.</li><li>Give each health topic its own page, so people and search engines have a clear place to land.</li></ul>'''),
+  ('Execution', '''<ul>
+<li><strong>Home page:</strong> who she is, her qualifications and where she posts, with a clear “Book a Paid Collab” button</li>
+<li><strong>Brand partnerships:</strong> the formats she offers, how a collab works and an enquiry section</li>
+<li><strong>Media kit:</strong> a downloadable PDF and an online version</li>
+<li><strong>Health education:</strong> four topic pages and a videos page with her YouTube Shorts</li>
+<li><strong>Trust pages:</strong> an editorial policy, a medical disclaimer, a privacy policy, terms of use, and a paid-partnership label on sponsored work</li>
+<li><strong>Search set-up:</strong> an XML sitemap, structured data and a social share card</li>
+</ul>'''),
+  ('Results', '''<p>The site is live and gives brands and followers separate, clear paths. See it at <a href="https://theglodoc.in/" target="_blank" rel="noopener">theglodoc.in</a>.</p>'''),
+ ],
 },
 {
  'id': 'cs-brandvo-website', 'slug': 'case-studies/brandvo-digital-website', 'crumb': 'Brandvo Digital website', 'kind': 'web',
@@ -657,28 +663,20 @@ WEB_PROJECTS = [
  'excerpt': 'An agency website for a Payyanur digital marketing company, with service, industry and Kerala location pages built to bring in enquiries.',
  'h1': 'Brandvo Digital Co.: <span class="ghost">an agency website built for local search.</span>',
  'lead': 'I designed and built brandvodigital.com for Brandvo Digital Co., a digital marketing and creative agency based in Payyanur, Kerala.',
- 'body': '''
-<h2>The context</h2>
-<p>Brandvo Digital Co. is a digital marketing and creative agency in Payyanur, Kannur, working with businesses across Kerala. An agency is judged by its own website first, so the site had to look premium, explain the services clearly and turn visitors into strategy calls.</p>
-<h2>What the website does</h2>
-<ul>
-<li><strong>A clear home page:</strong> what the agency does, the team behind it, a five-step process, client testimonials and a contact form that asks which service the visitor needs</li>
-<li><strong>Service pages:</strong> separate pages for social media marketing, Meta Ads, performance marketing, lead generation, SEO, local SEO, website design and branding</li>
+ 'parts': [
+  ('Project overview', '''<p>Brandvo Digital Co. is a digital marketing and creative agency in Payyanur, Kannur, working with businesses across Kerala. I designed and built its website. The agency’s client work, testimonials and figures shown on the site belong to Brandvo Digital Co. and its team.</p>'''),
+  ('The challenge', '''<p>An agency is judged by its own website first. This one had to look premium, explain a long list of services clearly, and turn visitors into strategy calls.</p>'''),
+  ('Strategy', '''<ul><li>One page per service, industry and town, because search engines match a page to a search, not a whole website.</li><li>People and process on the home page, because clients buy from people they can see.</li><li>Contact one tap away on mobile, especially WhatsApp.</li></ul>'''),
+  ('Execution', '''<ul>
+<li><strong>Home page:</strong> what the agency does, the team, a five-step process, client testimonials and a contact form that asks which service the visitor needs</li>
+<li><strong>Service pages:</strong> social media marketing, Meta Ads, performance marketing, lead generation, SEO, local SEO, website design and branding</li>
 <li><strong>Industry pages:</strong> real estate, healthcare, beauty and salons, and food and restaurants</li>
-<li><strong>Kerala location pages:</strong> 15 pages for places such as Kannur, Payyanur, Kozhikode, Kochi and Thiruvananthapuram, so local searches find a relevant page</li>
+<li><strong>Location pages:</strong> 15 pages for places such as Kannur, Payyanur, Kozhikode, Kochi and Thiruvananthapuram</li>
 <li><strong>Proof and content:</strong> a Unicorn Bakes case study and a blog</li>
-<li><strong>Easy to contact:</strong> phone, email and WhatsApp on every page, plus structured data for the business and an XML sitemap</li>
-</ul>
-<h2>My role</h2>
-<p>I designed and built the website. The agency’s client work, testimonials and figures shown on the site belong to Brandvo Digital Co. and its team.</p>
-<h2>What other agencies and local businesses can take from it</h2>
-<ul>
-<li>Give each service, industry and town its own page. Search engines match a page to a search, not a whole website.</li>
-<li>Put the people and the process on the home page. Clients buy from people they can see.</li>
-<li>Make contact one tap away on mobile, especially WhatsApp in Kerala.</li>
-</ul>
-<p>See the live site at <a href="https://brandvodigital.com/" target="_blank" rel="noopener">brandvodigital.com</a>, or read my <a href="@cs-unicorn-bakes">Unicorn Bakes case study</a>. Need a website that brings in enquiries? <a href="@contact">Tell me about your project</a>.</p>
-''',
+<li><strong>Contact and search set-up:</strong> phone, email and WhatsApp on every page, structured data and an XML sitemap</li>
+</ul>'''),
+  ('Results', '''<p>The site is live, with a dedicated page for each service, industry and location the agency covers. See it at <a href="https://brandvodigital.com/" target="_blank" rel="noopener">brandvodigital.com</a>, or read my <a href="@cs-unicorn-bakes">Unicorn Bakes case study</a>.</p>'''),
+ ],
 },
 {
  'id': 'cs-thudakkam-website', 'slug': 'case-studies/thudakkam-website', 'crumb': 'Thudakkam website', 'kind': 'web',
@@ -691,28 +689,19 @@ WEB_PROJECTS = [
  'excerpt': 'A website for a Kerala matrimony platform, with a match search on the first screen, built around privacy, trust and free sign-ups.',
  'h1': 'Thudakkam Matrimony: <span class="ghost">a matrimony website built on trust.</span>',
  'lead': 'I designed and built thudakkam.in, the website for Thudakkam Matrimony, a matrimony platform for Malayalis of every religion and community.',
- 'body': '''
-<h2>The context</h2>
-<p>Thudakkam means “beginning” in Malayalam. It is a matrimony platform for Malayalis of every religion and community, where the team checks every profile and no one can contact you until you both say yes. In Kerala, finding a partner is usually a family affair, and people are careful about who sees their details. The website had to earn that trust in a few seconds and make signing up feel safe and simple.</p>
-<h2>What the website does</h2>
-<ul>
-<li><strong>Feels like Kerala from the first second:</strong> a full-width photo of a couple in traditional Kerala dress by the backwaters, with the promise written over it</li>
-<li><strong>Search on the first screen:</strong> pick age, religion and city or town and press “Find matches”, with the three things that matter right below (checked profiles, contact only when both agree, free to register)</li>
-<li><strong>Explains how it works:</strong> four simple steps, from creating a profile to a private chat that opens only when an interest is accepted</li>
-<li><strong>Privacy and safety:</strong> a section on how the platform protects members, such as adults only, OTP-confirmed accounts and phone numbers and email never shown</li>
-<li><strong>Every faith and tradition:</strong> a section that makes clear the platform is for every religion and community, and that each family sets its own preferences</li>
-<li><strong>Built for families:</strong> separate paths for a person looking for a partner, for parents and guardians, and for approved marriage brokers</li>
-<li><strong>Answers questions early:</strong> an FAQ on who can join, profile checks and cost, plus help, terms and privacy pages</li>
-</ul>
-<h2>My role</h2>
-<p>I designed and built the website. The matrimony service itself and its member community belong to Thudakkam.</p>
-<h2>What other businesses can take from it</h2>
-<ul>
-<li>When people are nervous about signing up, lead with how you protect them, not with features.</li>
-<li>Let visitors try the product straight away. A search on the first screen turns curiosity into a sign-up.</li>
-<li>Give each kind of visitor (the person, their parents, a broker) their own clear next step.</li>
-</ul>
-<p>See the live site at <a href="https://thudakkam.in/" target="_blank" rel="noopener">thudakkam.in</a>. Need a website that brings in sign-ups or enquiries? <a href="@contact">Tell me about your project</a>.</p>
-''',
+ 'parts': [
+  ('Project overview', '''<p>Thudakkam means “beginning” in Malayalam. It is a matrimony platform for Malayalis of every religion and community, where the team checks every profile and no one can contact you until you both say yes. I designed and built the website. The matrimony service and its member community belong to Thudakkam.</p>'''),
+  ('The challenge', '''<p>In Kerala, finding a partner is usually a family affair, and people are careful about who sees their details. The website had to earn that trust in a few seconds and make signing up feel safe and simple.</p>'''),
+  ('Strategy', '''<ul><li>Lead with how members are protected, not with features.</li><li>Let visitors try the product straight away: a search on the first screen.</li><li>Give the person, their parents and a marriage broker their own clear next step.</li></ul>'''),
+  ('Execution', '''<ul>
+<li><strong>First screen:</strong> a full-width photo of a couple in traditional Kerala dress by the backwaters, with the promise written over it</li>
+<li><strong>Match search:</strong> age, religion and city or town, then “Find matches”, with checked profiles, mutual contact and free registration right below</li>
+<li><strong>How it works:</strong> four steps, from creating a profile to a private chat that opens only when an interest is accepted</li>
+<li><strong>Privacy and safety:</strong> adults only, OTP-confirmed accounts, and phone numbers and email never shown</li>
+<li><strong>Every faith and tradition:</strong> a section that makes clear each family sets its own preferences</li>
+<li><strong>Answers early:</strong> an FAQ on who can join, profile checks and cost, plus help, terms and privacy pages</li>
+</ul>'''),
+  ('Results', '''<p>The redesigned site is live, with search on the first screen and separate paths for individuals, parents and brokers. See it at <a href="https://thudakkam.in/" target="_blank" rel="noopener">thudakkam.in</a>.</p>'''),
+ ],
 },
 ]

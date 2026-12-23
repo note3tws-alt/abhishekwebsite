@@ -17,14 +17,16 @@
     where:"Abhishek is based in Dubai and works with brands across the UAE and India, including Kannur, Kozhikode and the rest of Kerala. Most work happens over WhatsApp, calls and video meetings.",
     who:"Abhishek Prakash is a Dubai-based Digital Marketing Specialist with 7+ years of experience across India and the UAE. Most recently, he was Head of Marketing at Zee Real Estate in Dubai (August – October 2026).",
     content:"Yes. Abhishek writes video scripts, plans content calendars, coordinates shoots, manages video editors and runs influencer collaborations.",
+    hire:"Yes, Abhishek is open to full-time digital marketing roles in Dubai and available for interviews, in person or online.",
     time:"Abhishek replies within 24 hours, 7 days a week.",
     fallback:"I’m not sure about that one. Would you like me to pass your question to Abhishek?"
   };
-  var CHIPS_MAIN=[['Services','services'],['Results','results'],['Pricing','price'],['Contact Abhishek','lead']];
+  var CHIPS_MAIN=[['Services','services'],['Results','results'],['Pricing','price'],['Hiring for a role?','hire'],['Contact Abhishek','lead']];
 
   function intent(t){
     t=t.toLowerCase();
     if(/\b(hi|hello|hey|salam|namaste)\b/.test(t))return 'greet';
+    if(/(\bcv\b|resume|résumé|recruit|vacanc|interview|full.?time|\bjobs?\b|career|position|employ|hiring)/.test(t))return 'hire';
     if(/(price|pricing|cost|charge|fee|budget|quote|rate|how much)/.test(t))return 'price';
     if(/(contact|talk|call|hire|whatsapp|email|reach|speak|meet|book|start|work with)/.test(t))return 'lead';
     if(/(roas|result|achiev|case|proof|follower|growth)/.test(t))return 'results';
@@ -79,7 +81,12 @@
       b.addEventListener('click',function(){handle(c[0],c[1]);});chips.appendChild(b);
     });
   }
-  function bot(key){typing(function(){add(A[key]);
+  function hireLinks(){
+    var cv=doc.querySelector('a[data-cv]');
+    add('','bot','Here is the quickest way to reach him:<div class="msg-actions">'+(cv?'<a class="msg-btn" href="'+cv.getAttribute('href')+'" download data-cv>Download CV</a>':'')+
+      '<a class="msg-btn" href="'+(SPA?'#hire':'/hire-me')+'">Career profile</a><a class="msg-btn" href="'+(SPA?'#contact':'/contact#career')+'">Career enquiry</a></div>');
+  }
+  function bot(key){typing(function(){add(A[key]);if(key==='hire')hireLinks();
     if(key==='price'||key==='fallback')setChips([['Yes, pass my details','lead'],['See services','services']]);
     else setChips(CHIPS_MAIN);});}
 
@@ -165,7 +172,9 @@
   }
   setTimeout(function(){
     if(started||seen()||!panel.hidden)return;
+    if(doc.querySelector('.form[data-form]')&&!SPA)return; /* never cover an enquiry form */
     markSeen();
+    if(window.innerWidth<=700){teaser.hidden=false;return;} /* phones: a small note instead of the full panel */
     open(true);
     root.classList.add('popped');
     chime();

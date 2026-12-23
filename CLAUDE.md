@@ -26,6 +26,10 @@ Preview locally: `python3 tools/serve.py` → http://localhost:8000. (Internal l
 |---|---|
 | `src/pages.html` | All page content. Each page is a `<!--PAGE:id-->…<!--/PAGE-->` block; shared pieces are `<!--PART:name-->…<!--/PART-->` blocks; plus `<!--HEADER-->` and `<!--FOOTER-->`. |
 | `src/landing.py` | The six service pages (`/services/...`) and four case studies (`/case-studies/...`) as data; build.py renders them, their FAQs and structured data. |
+| `src/industries.py` | The five Dubai industry pages (`/industries/...`) as data. |
+| `src/profile_data.py` | Career facts: roles, skills, tools, languages, education. **Editable placeholders** `CERTIFICATIONS`, `RECRUITER_FACTS` (visa, notice period) and `TESTIMONIALS` are empty lists; their blocks stay hidden until filled with real information. |
+| `src/cv/` | `cv.html` (source) and `Abhishek-Prakash-CV.pdf` (served at `/Abhishek-Prakash-CV.pdf`). Regenerate with `node tools/make_cv.js`. |
+| `docs/analytics.md` | GA4 events and set-up steps. |
 | `src/posts.py` | The six blog articles (title, SEO title, description, category, HTML body). `build.py` turns each into a page plus the blog index. |
 | `src/styles.css` | All styles. Design tokens are at the top in `:root`. Later rules intentionally override earlier ones (the file grew by appending), so check the end of the file before assuming a rule is final. |
 | `src/main.js` | Page behaviour: hash routing (preview only), reveal-on-scroll, hero name animation, counters, mobile menu, contact form, copy buttons. |
@@ -61,7 +65,7 @@ Current method: run `python3 build.py`, then in Netlify → the site → Deploys
 
 Better option: push this folder to a GitHub repo and connect it to the Netlify site. The root `netlify.toml` already tells Netlify to run `python3 build.py` and publish `out/abhishek-really-site`, so every push deploys automatically.
 
-**Netlify Forms** must be enabled (Site configuration → Forms → enable form detection) for the contact form (`contact`) and chat leads (`chatbot`) to arrive. Turn on email notifications there too.
+**Netlify Forms** must be enabled (Site configuration → Forms → enable form detection) for the enquiry forms (`career-enquiry`, `freelance-enquiry`) and chat leads (`chatbot`) to arrive. Turn on email notifications there too.
 
 ## Facts and content rules (confirmed by Abhishek)
 
@@ -104,7 +108,7 @@ Keep all copy consistent with these. Do not invent clients, numbers, testimonial
 - Per-page `<title>` and meta descriptions live in `TITLES` / `DESCS` in build.py (kept under ~60 / ~160 characters).
 - Each page has JSON-LD: WebSite on every page, plus Person, FAQPage (only where the FAQ is visible), Service list, ProfilePage, ContactPage, CollectionPage, BreadcrumbList, BlogPosting.
 - `SITE_UPDATED` in build.py drives sitemap `<lastmod>` and articles' `dateModified`. Bump it when content changes.
-- Open Graph / Twitter cards use `img/og-image.jpg` (1200×630, from `tools/make_og.js`). Articles get `og:type=article` with published/modified times.
+- Open Graph / Twitter cards use `/img/og-image-2026-12.jpg`, copied from `src/brand/og-image.jpg` (rename it in build.py when the picture changes, `/img` is cached for a year) (1200×630, from `tools/make_og.js`). Articles get `og:type=article` with published/modified times.
 - All `<img>` tags get width/height from the real file (prevents layout shift); the home hero is preloaded with `fetchpriority=high`; client logos are lazy-loaded and were palette-compressed (~75% smaller, visually identical).
 - Each article ends with "Related reading" links (`RELATED` in build.py) and "More articles" rotates, so every post and both location pages get internal links.
 - SEO audit done 16 Nov 2026 (internal links had been broken for hyphenated page ids such as `@google-first-page`; fixed).
@@ -116,6 +120,18 @@ Keep all copy consistent with these. Do not invent clients, numbers, testimonial
 - **SEO build (16 Nov 2026):** Abhishek confirmed he takes work from Dubai and anywhere in Kerala, and approved case studies. Added `/digital-marketing-expert-kerala`, `/freelance-digital-marketer-dubai`, six `/services/*` pages, `/case-studies` + 3 studies (Fairmont study removed 22 Nov 2026), a "Work" menu item, a Locations footer column, and qualifying fields on the contact form. Nested pages are `services/x.html` next to `services.html`; netlify.toml force-rewrites `/services` and `/case-studies` to the hub pages. Case studies publish no figures other than the archived 3.21M followers.
 
 - **Dubai SEO build (26 Nov 2026):** home now targets "Freelance Digital Marketer in Dubai" (title + H1 role line, services grid linking every service page). `/freelance-digital-marketer-dubai` became the hiring guide ("Hire a freelance digital marketer in Dubai": who, ways to work, freelancer vs agency, first 90 days, industries, pricing models without prices, how to choose, FAQ). Dubai service pages got `problems` + `local` sections (rendered for any service page that has them) and a service-specific WhatsApp button. New `/services/google-ads` and `/services/seo` (Dubai). Three posts with their own `date`: freelancer vs agency, Meta Ads budget, Google vs Meta Ads. Blog index and home show newest posts first. Hero image has a WebP `srcset` (`src/photos/abhishek-suit-480/720.webp`); Google Fonts load without blocking render. Keyword-to-URL map: /mnt/project-files/seo-dubai-2026-11-26/.
+
+## Jobs + clients upgrade (23 Dec 2026)
+
+The site serves two readers: recruiters in Dubai and business owners who want a freelancer.
+
+- **Home:** hero H1 "Digital Marketing Specialist in Dubai" with Hire me / View my portfolio / Download my CV; two doors after the stats (`{{paths}}`); recruiter section (`{{recruiter}}`); services; industries. This replaces the older home order and the "Freelance Digital Marketer in Dubai" home target above.
+- **`/hire-me`:** career profile, skills, experience, education, career form, recruiter FAQ.
+- **`/contact`:** a chooser with two forms, `#project` (freelance) and `#career`. Forms are `{{project-form}}` and `{{career-form}}`; the career form is on both pages and must keep identical fields, because Netlify merges forms by name. `netlify_forms()` in build.py adds the Netlify attributes. main.js validates, posts, and shows success or a failure message with email/WhatsApp fallback. Without JS the forms still post to `/thanks.html`.
+- **Case studies** use `parts` (overview, challenge, strategy, execution, results) in landing.py; the build adds "Visual evidence". To show real screenshots, add `src/photos/work-<case>-1.webp` (then -2, -3), e.g. `work-unicorn-bakes-1.webp`, with optional `captions`.
+- **Links:** `@page#fragment` works; `{{cv}}` writes the CV link attributes.
+- **Keyword map:** home = digital marketing specialist Dubai; `/hire-me` = digital marketing executive Dubai; `/freelance-digital-marketer-dubai` = freelance digital marketer Dubai; `/services/*` = performance marketing, Meta Ads, Google Ads, SEO specialist, social media manager; `/industries/*` = marketing by industry in Dubai.
+- Don't add certificates, visa status, testimonials or campaign figures unless Abhishek supplies them.
 
 ## Speed setup (Dec 2026)
 

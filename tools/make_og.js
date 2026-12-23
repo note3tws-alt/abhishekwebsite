@@ -5,25 +5,26 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
   const D = path.join(__dirname, '..', 'src');
   const face = 'data:image/webp;base64,' + fs.readFileSync(path.join(D, 'photos', 'abhishek-headshot.webp')).toString('base64');
   const mark = fs.readFileSync(path.join(D, 'brand', 'mark.svg'), 'utf8').replace('<svg ', '<svg width="64" height="64" ');
-  const html = `<!doctype html><html><head>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
-<style>
+  const font = f => 'data:font/woff2;base64,' + fs.readFileSync(path.join(D, 'fonts', f)).toString('base64');
+  const html = `<!doctype html><html><head><style>
+@font-face{font-family:J;src:url(${font('plus-jakarta-sans-latin.woff2')});font-weight:400 800}
+@font-face{font-family:N;src:url(${font('newsreader-latin.woff2')})}
+@font-face{font-family:N;font-style:italic;src:url(${font('newsreader-italic-latin.woff2')})}
 *{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;background:#0b0b0d;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;position:relative;overflow:hidden}
-.frame{position:absolute;inset:28px;border:1px solid rgba(255,255,255,.12);border-radius:4px}
-.txt{position:absolute;left:84px;top:80px;width:640px}
-.brand{display:flex;align-items:center;gap:16px;font-weight:700;font-size:22px;color:rgba(255,255,255,.75)}
-h1{font-size:76px;line-height:1;letter-spacing:-.045em;font-weight:800;margin-top:56px}
-p{font-size:28px;line-height:1.35;color:rgba(255,255,255,.72);margin-top:26px;font-weight:500}
-.pill{display:inline-block;margin-top:40px;background:#dfff4f;color:#0e0e10;font-weight:700;font-size:22px;padding:12px 22px;border-radius:999px}
-.arch{position:absolute;right:84px;bottom:28px;width:380px;height:470px;border-radius:190px 190px 0 0;background:#1a1a1d;overflow:hidden}
-.arch img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100%;height:auto}
-</style></head><body><div class="frame"></div>
-<div class="txt"><div class="brand">${mark}abhishekreally.com</div>
-<h1>Abhishek<br>Prakash</h1>
-<p>Digital Marketing Specialist in Dubai. Meta Ads, performance marketing &amp; content strategy.</p>
-<span class="pill">7+ years · UAE &amp; India</span></div>
-<div class="arch"><img src="${face}" alt=""></div></body></html>`;
+body{width:1200px;height:630px;background:#f6f3ed;color:#1c1b19;font-family:J,sans-serif;position:relative;overflow:hidden}
+.txt{position:absolute;left:72px;top:64px;width:700px}
+.brand{display:flex;align-items:center;gap:16px;font-weight:600;font-size:24px}
+h1{font:400 78px/1 N,serif;letter-spacing:-.025em;margin-top:58px}
+.sub{display:inline-block;font:italic 400 38px/1.15 N,serif;margin-top:22px;background:linear-gradient(transparent 72%,#dfff4f 72%)}
+.p{font-size:25px;line-height:1.4;color:#5f5b54;margin-top:34px;font-weight:500}
+.ph{position:absolute;right:0;bottom:0;top:0;width:400px;background:#e3ddd1;overflow:hidden}
+.ph img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:108%;height:auto}
+</style></head><body>
+<div class="txt"><div class="brand">${mark}Abhishek Prakash</div>
+<h1>Digital Marketing Specialist in Dubai</h1>
+<div><span class="sub">Performance Marketing, SEO &amp; Growth</span></div>
+<p class="p">Open to full-time opportunities and freelance projects<br>abhishekreally.com</p></div>
+<div class="ph"><img src="${face}" alt=""></div></body></html>`;
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
   await p.setContent(html, { waitUntil: 'networkidle' });
   await p.screenshot({ path: path.join(D, 'brand', 'og-image.jpg'), type: 'jpeg', quality: 86 });
