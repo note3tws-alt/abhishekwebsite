@@ -15,7 +15,7 @@
     seo:"Yes, Abhishek handles SEO, local SEO and Google Ads, and builds fast WordPress websites so businesses get found when customers search.",
     price:"Pricing depends on what you need and your ad budget, so Abhishek shares a custom quote after a short chat. Want me to pass your details to him?",
     where:"Abhishek is based in Dubai and works with brands across the UAE and India, including Kannur, Kozhikode and the rest of Kerala. Most work happens over WhatsApp, calls and video meetings.",
-    who:"Abhishek Prakash is a Dubai-based Digital Marketing Specialist with 7+ years of experience across India and the UAE. Most recently, he was Head of Marketing at Zee Real Estate in Dubai (August – October 2026).",
+    who:"Abhishek Prakash is a Dubai-based Digital Marketing Specialist with 5+ years of experience across India and the UAE. Most recently, he was Head of Marketing at Zee Real Estate in Dubai (August – October 2026).",
     content:"Yes. Abhishek writes video scripts, plans content calendars, coordinates shoots, manages video editors and runs influencer collaborations.",
     hire:"Yes, Abhishek is open to full-time digital marketing roles in Dubai and available for interviews, in person or online.",
     time:"Abhishek replies within 24 hours, 7 days a week.",

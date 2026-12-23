@@ -72,13 +72,13 @@ Better option: push this folder to a GitHub repo and connect it to the Netlify s
 Keep all copy consistent with these. Do not invent clients, numbers, testimonials or certifications.
 
 - **Name / title:** Abhishek Prakash — Digital Marketing Specialist · Performance Marketer · Content Strategist. Based in Dubai, UAE.
-- **Experience:** 7+ years across India and the UAE.
+- **Experience:** 5+ years across India and the UAE (Hola confirmed 23 Dec 2026; the site said 7+ before). Unicorn Bakes role is marketing lead, degree is BBM.
 - **Journey (in this order):**
   - **2011–18 · @TheWorldStories** — travel page on Twitter he created in 2011; grew to 3.2M+ followers; the most-followed travel page on Twitter in 2016; suspended in Twitter's 2018 purge. Proof: Wayback Machine capture https://web.archive.org/web/20170726141138/twitter.com/theworldstories (display name "Travel Scenes", 3.21M followers, 60.3K tweets, 13.7K following, 26 July 2017). Hero card wording he asked for: "Built @TheWorldStories, the most-followed travel page on Twitter, from scratch."
   - **2020–24 · Unicorn Bakes** (India, Payyanur) — complete digital marketing and social media growth.
   - **Aug–Oct 2026 · Zee Real Estate & Modus D3** (Dubai) — Head of Marketing. **Past tense.** Modus D3 (Modus D3 Advertising Agency L.L.C) is Zee's in-house design agency: advertising, branding, videography, digital publication. Never call it "Moduscube".
 - **Results:** say "an average 10–15X ROAS on Meta Ads across the brands I manage". **Do not attribute ROAS to a specific brand.** Never mention Fairmont anywhere on the site (removed at Abhishek's request, 22 Nov 2026; /case-studies/fairmont 301-redirects to /case-studies).
-- **Achievement band:** 3.2M+ followers grown · 10–15X average ROAS across brands · 12+ brands grown across the UAE & India (no "Pakistan" here) · 7+ years.
+- **Achievement band:** 3.2M+ followers grown · 10–15X average ROAS across brands · 12+ brands grown across the UAE & India (no "Pakistan" here) · 5+ years.
 - **Education:** Post Graduate Program in Digital Marketing, Digital Academy 360 (2023); Bachelor of Business Management (BBM), 2014–2017.
 - **Clients (12, all with logos):** Zee Real Estate, Modus D3, Brandvo Digital, Ethra (perfume, UAE), SAJ Realty, Ruyah by Naas (salon & designer lounge, Kozhikode), Unicorn Bakes (Payyanur), K1 Kitchen Gallery, WrapShap (screen protectors & accessories, Pakistan), Auto Jota (auto parts), The District (co-working, Lahore), Land4Sale Payyanur.
 - **Contact:** abhisheksayyy@gmail.com · +971 58 861 5423 (also used as the WhatsApp number — confirm with Abhishek if unsure) · LinkedIn linkedin.com/in/prakashabhishek · Instagram instagram.com/abhishekdigitalasia. X and Facebook were removed on request.

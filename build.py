@@ -355,7 +355,7 @@ def _dl(rows): return '<dl class="rec-table">' + ''.join(f'<div><dt>{k}</dt><dd>
 _edu_rows = '<br>'.join(f'{n}, {w} ({y})' for n, w, y in PROFILE.EDUCATION)
 _cert_rows = '<br>'.join(f'<a class="v link" href="{u}" target="_blank" rel="noopener">{n}</a>, {b} ({y})' for n, b, y, u in PROFILE.CERTIFICATIONS)
 _rec = _dl([
-    ('Experience', '7+ years across India and the UAE. Head of Marketing, performance campaigns, content and social media.'),
+    ('Experience', '5+ years across India and the UAE. Head of Marketing, performance campaigns, content and social media.'),
     ('In the UAE', 'Head of Marketing, <a class="v link" href="@cs-zee-real-estate">Zee Real Estate and Modus D3</a>, Dubai, August to October 2026. Freelance work for UAE brands.'),
     ('Expertise', '<span class="chips">' + ''.join(f'<span>{s[1]}</span>' for s in PROFILE.SKILLS) + '</span>'),
     ('Tools', ', '.join(PROFILE.TOOLS)),
@@ -571,7 +571,7 @@ def fingerprint(name, data):
     """assets/name.<hash>.ext: a new file name whenever the content changes, so browsers can cache it for a year."""
     stem, ext = os.path.splitext(name)
     return 'assets/%s.%s%s' % (stem, _hl.sha256(data.encode()).hexdigest()[:10], ext)
-DESC = 'Abhishek Prakash, Dubai-based digital marketing specialist with 7+ years across India and the UAE: Meta Ads, performance marketing and content.'
+DESC = 'Abhishek Prakash, Dubai-based digital marketing specialist with 5+ years across India and the UAE: Meta Ads, performance marketing and content.'
 os.makedirs(OUT, exist_ok=True)
 
 # ---- artifact: one file, hash-routed pages ----
@@ -594,7 +594,7 @@ DESCS = {
   'services': 'Digital marketing services in Dubai from a freelance specialist: Meta Ads, performance marketing, lead generation, Google Ads, SEO, social media and content.',
   'clients': 'Brands grown by Dubai digital marketer Abhishek Prakash: Zee Real Estate, Modus D3, Ethra, Unicorn Bakes, WrapShap, The District and more.',
   'kannur': 'Digital marketing specialist for Kannur businesses: Meta Ads, social media, SEO and lead generation. Payyanur brands grown since 2020. Case studies and FAQs.',
-  'kozhikode': 'Digital marketing strategist for Kozhikode (Calicut) businesses: Meta Ads, social media, content, SEO and lead generation, with 7+ years across Kerala and UAE.',
+  'kozhikode': 'Digital marketing strategist for Kozhikode (Calicut) businesses: Meta Ads, social media, content, SEO and lead generation, with 5+ years across Kerala and UAE.',
   'contact': 'Contact Abhishek Prakash in Dubai about a full-time marketing role or a freelance project. Separate forms for recruiters and businesses, plus WhatsApp.',
 }
 DESCS['blog'] = 'Practical digital marketing guides on Meta Ads, SEO, social media and local marketing for businesses in Dubai, Kannur, Kozhikode and across Kerala.'
@@ -659,7 +659,7 @@ import json as _json, html as _html
 _faq = re.findall(r'<summary><span class="q">Q\d+</span>(.*?)<span class="pm"></span></summary><div class="ans">(.*?)</div>', parts['faq'], re.S)
 _faq = [(_html.unescape(re.sub('<[^>]+>', '', q)).strip(), _html.unescape(re.sub('<[^>]+>', '', a)).strip()) for q, a in _faq]
 PERSON = {"@type": "Person", "@id": "https://abhishekreally.com/#person", "name": "Abhishek Prakash",
-  "jobTitle": "Digital Marketing Specialist", "description": "Dubai-based digital marketing specialist, performance marketer and content strategist with 7+ years of experience across India and the UAE.",
+  "jobTitle": "Digital Marketing Specialist", "description": "Dubai-based digital marketing specialist, performance marketer and content strategist with 5+ years of experience across India and the UAE.",
   "url": "https://abhishekreally.com/", "image": {"@type": "ImageObject", "url": "https://abhishekreally.com/img/abhishek-suit.jpg", "width": 1000, "height": 900},
   "alumniOf": [{"@type": "EducationalOrganization", "name": "Digital Academy 360"}, {"@type": "CollegeOrUniversity", "name": "Kannur University"}], "knowsLanguage": ["en", "ml", "hi"], "nationality": {"@type": "Country", "name": "India"}, "email": "mailto:abhisheksayyy@gmail.com", "telephone": "+971588615423",
   "address": {"@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE"},
@@ -669,7 +669,7 @@ PERSON = {"@type": "Person", "@id": "https://abhishekreally.com/#person", "name"
   "knowsAbout": ["Digital Marketing", "Performance Marketing", "Meta Ads", "Facebook Ads", "Instagram Ads", "Social Media Marketing", "Content Strategy", "Lead Generation", "Influencer Marketing", "Brand Positioning", "Video Content Direction", "Google Ads", "SEO", "Real Estate Marketing"]}
 LLMS_INTRO = """# Abhishek Prakash
 
-> Abhishek Prakash is a digital marketing specialist, performance marketer and content strategist with 7+ years of experience across India and the UAE. He is based in Dubai and works with businesses in Dubai, the UAE and across Kerala, India (including Payyanur, Kannur and Kozhikode). Website: https://abhishekreally.com
+> Abhishek Prakash is a digital marketing specialist, performance marketer and content strategist with 5+ years of experience across India and the UAE. He is based in Dubai and works with businesses in Dubai, the UAE and across Kerala, India (including Payyanur, Kannur and Kozhikode). Website: https://abhishekreally.com
 
 ## Key facts
 

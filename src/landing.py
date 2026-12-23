@@ -56,7 +56,7 @@ SERVICE_PAGES = [
  'id': 'svc-meta-ads', 'slug': 'services/meta-ads', 'crumb': 'Meta Ads',
  'name': 'Meta Ads (Facebook & Instagram Ads)',
  'seo_title': 'Meta Ads Specialist in Dubai | Facebook & Instagram Ads',
- 'desc': 'Meta Ads specialist in Dubai: Facebook and Instagram ads for sales, leads and WhatsApp enquiries, with creatives, tracking and honest reporting. 7+ years.',
+ 'desc': 'Meta Ads specialist in Dubai: Facebook and Instagram ads for sales, leads and WhatsApp enquiries, with creatives, tracking and honest reporting. 5+ years.',
  'pill': 'Service · Meta Ads',
  'h1': 'Meta Ads specialist in Dubai <span class="ghost">for Facebook and Instagram ads.</span>',
  'lead': 'Meta Ads are where most of my results come from. I plan the campaigns, write the ad concepts and scripts, set up the targeting, and optimise every week for sales, leads or WhatsApp enquiries.',
