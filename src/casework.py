@@ -119,7 +119,7 @@ CASE_STUDIES = [
  'next': ('Want people to follow, not just scroll past?', 'See how I use this in <a class="v link" href="@svc-social-media">social media marketing</a> and <a class="v link" href="@svc-content">content strategy</a>.'),
 },
 {
- # Published at Hola's request (decision card, 25 Dec 2026), with the 13X figure Hola supplied. Period and duties are from the
+ # Published at the site owner's request (25 Dec 2026), with the 13X figure they supplied. Period and duties are from the
  # case study that was live until 22 Nov 2026. New address, because the old one was removed from Google and redirected.
  'id': 'cs-fairmont', 'slug': 'case-studies/dubai-business-setup-lead-generation', 'crumb': 'Fairmont Project Management Services',
  'name': 'Fairmont Project Management Services', 'years': '2025 – 2026', 'where': 'Dubai, UAE', 'role': 'Meta Ads and lead generation',

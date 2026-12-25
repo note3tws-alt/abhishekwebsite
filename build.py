@@ -214,6 +214,8 @@ def _tws_chart(full=True):
     grid = ''.join(f'<div class="grid-y" style="top:{Y(v):.2f}%"><i>{l}</i></div>' for v, l in ((0, '0'), (1000000, '1M'), (2000000, '2M'), (3000000, '3M')))
     ticks = ''.join(f'<span class="tick-x" style="left:{X(_date(y, 1, 1).toordinal()):.2f}%">{y}</span>' for y in (2014, 2015, 2016, 2017))
     dots = ''.join(f'<button type="button" class="dot{" l" if X(d.toordinal()) > 70 else ""}" style="left:{X(d.toordinal()):.2f}%;top:{Y(n):.2f}%" aria-label="{num(n, ex)} followers on {d.day} {d:%B %Y}"><span><b>{num(n, ex)}</b>{d.day} {d:%B %Y}</span></button>' for d, _, n, ex in pts)
+    if not full:  # home: points are a hover extra only; the case study has the keyboard version and the table
+        dots = re.sub(r' aria-label="[^"]*"', ' aria-hidden="true"', dots.replace('<button type="button"', '<span').replace('</button>', '</span>'))
     first, last = pts[0], pts[-1]
     labels = (f'<span class="pt-label" style="left:{X(first[0].toordinal()):.2f}%;top:{Y(first[2]):.2f}%;transform:translate(-8px,14px)">478K</span>'
               f'<span class="pt-label end" style="left:{X(last[0].toordinal()):.2f}%;top:{Y(last[2]):.2f}%">3.21M</span>')
@@ -563,9 +565,9 @@ DESCS = {
   'home': 'Abhishek Prakash, digital marketing specialist in Dubai: performance marketing, SEO, content and lead generation. Open to full-time roles and freelance work.',
   'hire': 'Digital marketing specialist and executive in Dubai, open to full-time roles. See experience, skills and education, download the CV or arrange an interview.',
   'industries': 'How Abhishek Prakash markets Dubai real estate companies, restaurants and cafés, beauty salons, online stores and small businesses, with real examples.',
-  'about': 'Abhishek Prakash built a 3.2M-follower travel page and now leads performance marketing and content for brands in Dubai, the UAE and India.',
+  'about': 'Abhishek Prakash built a 3.2M-follower travel page, then learned to sell with it. His story from creator in Kerala to digital marketer in Dubai.',
   'services': 'Digital marketing services in Dubai from a freelance specialist: Meta Ads, performance marketing, lead generation, Google Ads, SEO, social media and content.',
-  'clients': 'Brands grown by Dubai digital marketer Abhishek Prakash: Zee Real Estate, Modus D3, Ethra, Unicorn Bakes, WrapShap, The District and more.',
+  'clients': 'The brands Abhishek Prakash has worked with in Dubai, Kerala and beyond, and his part in each: marketing he ran, in-house work, websites and content.',
   'kannur': 'Digital marketing specialist for Kannur businesses: Meta Ads, social media, SEO and lead generation. Payyanur brands grown since 2020. Case studies and FAQs.',
   'kozhikode': 'Digital marketing strategist for Kozhikode (Calicut) businesses: Meta Ads, social media, content, SEO and lead generation, with 5+ years across Kerala and UAE.',
   'contact': 'Contact Abhishek Prakash in Dubai about a full-time marketing role or a freelance project. Separate forms for recruiters and businesses, plus WhatsApp.',
@@ -581,7 +583,7 @@ DESCS['freelance-dubai'] = 'How hiring a freelance digital marketer in Dubai wor
 TITLES['payyanur'] = 'Digital Marketer in Payyanur, Kannur | Abhishek Prakash'
 DESCS['payyanur'] = 'Digital marketer for Payyanur businesses: Meta Ads, Instagram, content and lead generation. Worked with Unicorn Bakes, Brandvo Digital and Land4Sale Payyanur.'
 TITLES['case-studies'] = 'Digital Marketing Portfolio & Case Studies | Abhishek'
-DESCS['case-studies'] = 'Case studies from Abhishek Prakash: @TheWorldStories (3.2M followers), Unicorn Bakes, Zee Real Estate, and websites he designed and built.'
+DESCS['case-studies'] = 'Digital marketing case studies by Abhishek Prakash: Unicorn Bakes, @TheWorldStories, Fairmont, Zee Real Estate, Dr. Sara Hashemi and four websites.'
 
 body = ''.join(f'<div data-page="{p}" data-title="{TITLES.get(p, "Abhishek Prakash")}">{fill(grab("PAGE", p))}</div>' for p in pages)
 import base64 as _b64
@@ -821,7 +823,8 @@ for f in ['mark.svg', 'mark-lime.svg', 'logo-mark-1024.png', 'wa-glyph-white.svg
     shutil.copy(os.path.join(SRC, 'brand', f), os.path.join(H, 'img', 'brand', f))
 shutil.copy(os.path.join(SRC, 'cv', PROFILE.CV_FILE), os.path.join(H, PROFILE.CV_FILE))
 shutil.copy(os.path.join(SRC, 'brand', 'og-image.jpg'), os.path.join(H, 'img', 'og-image-2026-12b.jpg'))
-shutil.copy(os.path.join(SRC, 'brand', 'og-image.jpg'), os.path.join(H, 'img', 'og-image.jpg'))  # old address, still used by past shares
+for _old in ('og-image.jpg', 'og-image-2026-12.jpg'):  # old addresses, still used by past shares
+    shutil.copy(os.path.join(SRC, 'brand', 'og-image.jpg'), os.path.join(H, 'img', _old))
 open(os.path.join(H, 'site.webmanifest'), 'w', encoding='utf-8').write('{"name":"Abhishek Prakash","short_name":"Abhishek","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}],"theme_color":"#f7f7f4","background_color":"#f7f7f4","display":"standalone","start_url":"/"}')
 shutil.copy(os.path.join(SRC, 'brand', 'mark.svg'), os.path.join(H, 'favicon.svg'))
 open(os.path.join(H, 'netlify.toml'), 'w', encoding='utf-8').write('''[build]

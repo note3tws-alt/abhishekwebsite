@@ -576,7 +576,7 @@ KANNUR_PAGES = [
 ]
 
 # ---------------------------------------------------------------- website design work (12 Dec 2026)
-# Websites Abhishek designed and built (confirmed by Hola). Copy describes only what is visible on the live sites:
+# Websites Abhishek designed and built. Copy describes only what is visible on the live sites:
 # no traffic, ranking, lead or revenue figures, and none of the businesses' own stats are repeated as his results.
 WEB_PROJECTS = [
 {

@@ -183,7 +183,9 @@
       form.elements.page.value=location.pathname+(from?' (came from '+from+')':'');
     }
     form.addEventListener('focusout',function(e){var f=e.target.closest('.field.bad');if(f&&e.target.matches('.field>input,.field>textarea')){check(e.target);if(f.hasAttribute('data-either'))checkEither(form);}});
-    form.addEventListener('input',function(e){if(e.target.closest('[data-either]')&&e.target.value)form.querySelectorAll('[data-either].bad').forEach(function(f){if(!f.contains(e.target)){check(f.querySelector('input'));}});});
+    /* clear an error as soon as the answer is right, while typing. Waiting for focusout would move the button under the pointer and lose the click */
+    form.addEventListener('input',function(e){var b=e.target.closest('.field.bad');if(b&&e.target.matches('.field>input,.field>textarea')){var v=e.target.value.trim();if(v&&(e.target.type!=='email'||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))&&(e.target.type!=='tel'||v.replace(/\D/g,'').length>6))check(e.target);}
+      if(e.target.closest('[data-either]')&&e.target.value)form.querySelectorAll('[data-either].bad').forEach(function(f){if(!f.contains(e.target)){check(f.querySelector('input'));}});});
     form.addEventListener('change',function(e){var fs=e.target.closest('.picks.bad');if(fs)checkPicks(fs);});
     function say(cls,title,text,links){
       box.className='sent '+cls;box.textContent='';

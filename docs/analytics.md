@@ -4,9 +4,9 @@ Google Analytics 4 is already installed. The measurement ID is `GA_ID` in `build
 
 | Event | Fires when | Extra parameters |
 |---|---|---|
-| `cv_download` | A "Download my CV" link is clicked | `link_text` |
+| `cv_download` | A "Download CV" link is clicked | `link_text` |
 | `career_enquiry_submit` | The career form was accepted by Netlify | |
-| `freelance_enquiry_submit` | The freelance form was accepted by Netlify | |
+| `freelance_enquiry_submit` | The business (project) form was accepted by Netlify | |
 | `generate_lead` | Either form above, or a chat lead, was accepted | `method` |
 | `whatsapp_click` | A WhatsApp link is clicked | `link_text` |
 | `phone_click` | A phone link is clicked | |

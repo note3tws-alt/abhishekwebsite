@@ -8,7 +8,7 @@
   function waLink(text){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(text);}
 
   var A={
-    greet:"Hi! I’m AP Assistant 👋 I can tell you about his services and results, or pass your message straight to him. What would you like to know?",
+    greet:"Hi! I’m AP Assistant. I can tell you about his services and results, or pass your message straight to him. What would you like to know?",
     services:"Abhishek offers:\n• Meta Ads & performance marketing\n• Social media marketing & content strategy\n• Video scripts & content production\n• Influencer marketing\n• Lead generation\n• Google Ads, SEO & WordPress websites",
     results:"The Meta Ads campaigns Abhishek ran for Unicorn Bakes, a cake shop in Kerala, returned 10–15X the ad spend, and those for Fairmont, a consultancy in Dubai, returned 13X. Your own numbers will depend on your offer and budget. He also built his own travel page on Twitter, @TheWorldStories, to 3.2M followers without ads.",
     meta:"Meta Ads are Abhishek’s core skill. He plans Facebook and Instagram campaigns around leads and sales, tests creatives, and tracks every enquiry.",
@@ -60,7 +60,7 @@
   var launch=root.querySelector('.chat-launch'),panel=root.querySelector('.chat-panel'),log=root.querySelector('.chat-log'),
       chips=root.querySelector('.chat-chips'),form=root.querySelector('.chat-form'),input=root.querySelector('#chat-input');
   var face=doc.querySelector('.me-pic img');
-  if(face){var im=doc.createElement('img');im.src=face.src;im.alt='';root.querySelector('.chat-av').appendChild(im);}
+  if(face||!SPA){var im=doc.createElement('img');im.loading='lazy';im.alt='';im.src=face?face.src:'/img/abhishek-face.webp';root.querySelector('.chat-av').appendChild(im);}
 
   var lead=null; /* {step, name, need, contact} */
   var started=false;

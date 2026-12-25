@@ -25,19 +25,20 @@ Preview locally: `python3 tools/serve.py` → http://localhost:8000. (Internal l
 | File | Role |
 |---|---|
 | `src/pages.html` | All page content. Each page is a `<!--PAGE:id-->…<!--/PAGE-->` block; shared pieces are `<!--PART:name-->…<!--/PART-->` blocks; plus `<!--HEADER-->` and `<!--FOOTER-->`. |
-| `src/landing.py` | The six service pages (`/services/...`) and four case studies (`/case-studies/...`) as data; build.py renders them, their FAQs and structured data. |
+| `src/landing.py` | The ten service pages (`/services/...`), `SERVICE_INDEX` (what /services and the home list show) and the three website case studies (`WEB_PROJECTS`) as data. |
+| `src/casework.py` | The six main case studies (`/case-studies/...`) and the archived @TheWorldStories follower counts behind the chart. |
 | `src/industries.py` | The five Dubai industry pages (`/industries/...`) as data. |
 | `src/profile_data.py` | Career facts: roles, skills, tools, languages, education. **Editable placeholders** `CERTIFICATIONS`, `RECRUITER_FACTS` (visa, notice period) and `TESTIMONIALS` are empty lists; their blocks stay hidden until filled with real information. |
 | `src/cv/` | `cv.html` (source) and `Abhishek-Prakash-CV.pdf` (served at `/Abhishek-Prakash-CV.pdf`). Regenerate with `node tools/make_cv.js`. |
 | `docs/analytics.md` | GA4 events and set-up steps. |
 | `src/posts.py` | The six blog articles (title, SEO title, description, category, HTML body). `build.py` turns each into a page plus the blog index. |
-| `src/styles.css` | All styles. Design tokens are at the top in `:root`. Later rules intentionally override earlier ones (the file grew by appending), so check the end of the file before assuming a rule is final. |
-| `src/main.js` | Page behaviour: hash routing (preview only), reveal-on-scroll, hero name animation, counters, mobile menu, contact form, copy buttons. |
+| `src/styles.css` | All styles, rewritten 25 Dec 2026. Design tokens are at the top in `:root`; breakpoints (1180, 1020, 760, 460) are at the end. |
+| `src/main.js` | Page behaviour: hash routing (preview only), reveal-on-scroll, follower chart, image viewer, mobile menu, enquiry forms, GA4 events, copy buttons. |
 | `src/chat.js` | "AP Assistant" chat widget (concatenated after main.js at build time). |
 | `src/brand/` | Logo SVGs, favicon/app icons, official WhatsApp glyphs (from WhatsApp's brand pack; use unmodified). |
 | `src/logos/` | Client logos (supplied by Abhishek). |
-| `src/photos/` | `abhishek-portrait.jpg` + `-420/-620.webp` (home hero, a crop of `abhishek-suit.jpg`, which stays for JSON-LD), `abhishek-headshot.webp` (cut-out, About), `abhishek-headshot-sm.webp` (small round avatars: contact, quote sign-off, blog byline, chat), `tws-avatar.webp` (@TheWorldStories avatar). |
-| `src/fonts/` | Self-hosted Plus Jakarta Sans (variable woff2, latin + latin-ext, OFL) and Newsreader (regular + italic, 72pt optical size, latin, OFL). The hosted site no longer calls Google Fonts; the SPA preview still does. |
+| `src/photos/` | `abhishek-bw` (cut-out for home, About, Career), `abhishek-face` (small avatar), `abhishek-headshot` (JSON-LD), `unicorn-*` (posters from the shop's Instagram), `reel-*` (reel covers), `site-*` (website screenshots). Images are cached for a year: rename a file when replacing it. |
+| `src/fonts/` | Self-hosted, OFL: Archivo Display (condensed, headings), Archivo (body), Newsreader text regular + italic (intros, captions). |
 | `build.py` | Templating, per-page SEO titles/descriptions (`TITLES`, `DESCS`), JSON-LD structured data (`LD`), sitemap, robots, netlify.toml, 404/thanks pages, zip. |
 | `tools/make_icons.js` | Regenerates favicon PNGs from `src/brand/mark*.svg` (needs Playwright). |
 | `tools/make_og.js` | Regenerates the 1200×630 social share card `src/brand/og-image.jpg` (needs Playwright). |
@@ -51,7 +52,7 @@ Preview locally: `python3 tools/serve.py` → http://localhost:8000. (Internal l
 - `{{photo:name}}` → photo from `src/photos/`. `{{photo:name|lazy}}` adds `loading="lazy"` (use below the fold only).
 - `{{brandmark}}` → the AP logo (inline SVG from `src/brand/inline.svg`).
 - `{{waicon}}` → official white WhatsApp glyph.
-- `{{partname}}` → a `<!--PART:partname-->` block (e.g. `{{stats}}`, `{{faq}}`, `{{clients}}`, `{{logo-wall}}`, `{{tws-card}}`, `{{journey-full}}`, `{{philosophy}}`, `{{socials}}`; `{{home-cases}}`/`{{home-web}}`/`{{home-blog}}` are generated in build.py. `brands-marquee`, `journey-short` and `expertise` are no longer used).
+- `{{partname}}` → a `<!--PART:partname-->` block (`faq`, `socials`, `clients`, `logo-wall`, `project-form`, `career-form`). Generated in build.py: `home-list`, `svc-list`, `svc-full`, `cv-rows`, `jobs`, `glance`, `skills`, `edu-items`, `certs`, `testimonials`, `hire-cases`, `home-blog`, `ind-list`, `picks`, `tws-chart`, `tws-chart-short`, `zee-reels`, `wa-business`, `wa-career`, `cv`.
 
 ### Adding things
 
@@ -72,33 +73,37 @@ Better option: push this folder to a GitHub repo and connect it to the Netlify s
 Keep all copy consistent with these. Do not invent clients, numbers, testimonials or certifications.
 
 - **Name / title:** Abhishek Prakash — Digital Marketing Specialist · Performance Marketer · Content Strategist. Based in Dubai, UAE.
-- **Experience:** 5+ years across India and the UAE (Hola confirmed 23 Dec 2026; the site said 7+ before). Unicorn Bakes role is marketing lead, degree is BBM.
+- **Experience:** 5+ years across India and the UAE (confirmed 23 Dec 2026; the site said 7+ before). Unicorn Bakes role is marketing lead, degree is BBM.
 - **Journey (in this order):**
-  - **2011–18 · @TheWorldStories** — travel page on Twitter he created in 2011; grew to 3.2M+ followers; the most-followed travel page on Twitter in 2016; suspended in Twitter's 2018 purge. Proof: Wayback Machine capture https://web.archive.org/web/20170726141138/twitter.com/theworldstories (display name "Travel Scenes", 3.21M followers, 60.3K tweets, 13.7K following, 26 July 2017). Hero card wording he asked for: "Built @TheWorldStories, the most-followed travel page on Twitter, from scratch."
+  - **2011–18 · @TheWorldStories** — travel page on Twitter he created in 2011; grew to 3.2M+ followers; "among the most-followed travel pages in its category in 2016" (use exactly this softer wording); suspended in Twitter's 2018 purge. Proof: Wayback Machine capture https://web.archive.org/web/20170726141138/twitter.com/theworldstories (display name "Travel Scenes", 3.21M followers, 60.3K tweets, 13.7K following, 26 July 2017).
   - **2020–24 · Unicorn Bakes** (India, Payyanur) — complete digital marketing and social media growth.
-  - **Aug–Oct 2026 · Zee Real Estate & Modus D3** (Dubai) — Head of Marketing. **Past tense.** Modus D3 (Modus D3 Advertising Agency L.L.C) is Zee's in-house design agency: advertising, branding, videography, digital publication. Never call it "Moduscube".
-- **Results:** say "an average 10–15X ROAS on Meta Ads across the brands I manage". **Do not attribute ROAS to a specific brand.** Never mention Fairmont anywhere on the site (removed at Abhishek's request, 22 Nov 2026; /case-studies/fairmont 301-redirects to /case-studies).
-- **Achievement band:** 3.2M+ followers grown · 10–15X average ROAS across brands · 12+ brands grown across the UAE & India (no "Pakistan" here) · 5+ years.
+  - **2025–26 · Fairmont Project Management Services** (Dubai): Meta Ads and lead generation. Dates and duties come from the pre-November 2026 site and still need confirming.
+  - **Aug–Oct 2026 · Zee Real Estate & Modus D3** (Dubai): Head of Marketing. **Past tense.** Modus D3 (Modus D3 Advertising Agency L.L.C) is Zee's in-house design agency. Never call it "Moduscube". Show exactly three Zee reels plus a line saying there are more.
+- **Results:** always name the business. 10–15X ROAS = the Meta Ads campaigns for **Unicorn Bakes** only; 13X ROAS = **Fairmont Project Management Services** only (restored to the site 25 Dec 2026 at Abhishek's request; the old "never mention Fairmont" rule no longer applies). Never call either an average across brands, and say it isn't a forecast.
+- **Home proof list:** 3.2M+ followers on @TheWorldStories · 10–15X (Unicorn Bakes) · 13X (Fairmont) · 5+ years.
 - **Education:** Post Graduate Program in Digital Marketing, Digital Academy 360 (2023); Bachelor of Business Management (BBM), 2014–2017.
 - **Clients (12, all with logos):** Zee Real Estate, Modus D3, Brandvo Digital, Ethra (perfume, UAE), SAJ Realty, Ruyah by Naas (salon & designer lounge, Kozhikode), Unicorn Bakes (Payyanur), K1 Kitchen Gallery, WrapShap (screen protectors & accessories, Pakistan), Auto Jota (auto parts), The District (co-working, Lahore), Land4Sale Payyanur.
 - **Contact:** abhisheksayyy@gmail.com · +971 58 861 5423 (also used as the WhatsApp number — confirm with Abhishek if unsure) · LinkedIn linkedin.com/in/prakashabhishek · Instagram instagram.com/abhishekdigitalasia. X and Facebook were removed on request.
 - **Removed on request (don't bring back):** projects/work gallery, "Hi, Abhishek here" greeting, "Available" badges, the yellow ring graphic, blur animations, the lime full stop after "Abhishek" in the footer, "including the accounts I managed through Brandvo".
 
-## Design system (editorial redesign, 14 Dec 2026)
+## Design system (premium rebuild, 25 Dec 2026)
 
-- **Look:** warm off-white paper, charcoal type, one lime accent (from the AP logo) used sparingly: a dot on eyebrows and primary buttons, the marker under the hero's italic line, thin rules on result quotes. Tokens in `:root`: `--bg #f6f3ed`, `--paper #fbfaf7`, `--soft #efebe3`, `--ink #1c1b19`, `--muted #5f5b54`, `--ghost #77726a` (italic accents), `--line #e0dbd1`, `--lime #dfff4f`, `--night #171614`.
-- **Type:** headings in **Newsreader** (serif, regular + italic, self-hosted `src/fonts/newsreader*.woff2`); body in **Plus Jakarta Sans**. The `<span class="ghost">` / `<em>` part of a heading renders as grey italic serif. `h3` stays sans except where a section restyles it.
-- **Layout:** open 1280px column, no boxes. Sections are `.block`s separated by whitespace and a hairline top rule; `.gap` is hidden (kept so old markup still works). Section heads are `.sec-head` (eyebrow + h2 + note) or the older `.split-head`. Dark areas: the philosophy pull quote (full-bleed) and the footer.
-- **Home order:** hero (H1 = keyword kicker + headline, portrait `abhishek-portrait` crop of the suit photo) → typographic stats → Selected work (case rows built from `CASE_STUDIES` in landing.py via `_case_row`, plus the three website cards) → How I got here (story + timeline) → Services in 4 groups (links to all 8 service pages) → client logo wall (`{{logo-wall}}`) → philosophy → blog → FAQ (visible, matches FAQPage JSON-LD) with service-area links → closing CTA.
-- **Case study visuals** use only real material: the archived @TheWorldStories profile data (`{{tws-card}}`), client logos on tinted panels, website screenshots. Case rows need `industry`, `summary`, `result` in landing.py.
-- **Motion:** blocks fade and rise 18px into view (IntersectionObserver, `.bz`/`.is-in`); hero and page heroes rise in with CSS (`herorise`); a lime marker draws under the hero italic line once. No ticker, no marquee, no counters, no bouncing chat pop-up. All respect `prefers-reduced-motion`.
-- **Logo:** Abhishek's own AP mark, recreated as SVG in `src/brand/`. The original PNG is `src/brand/logo-mark-1024.png`.
-- **AP Assistant (chat.js):** rule-based assistant (no AI backend). Answers services/results/pricing/location/content/reply-time questions, collects name → need → email/phone, posts to Netlify Forms (`chatbot`) and offers WhatsApp/email hand-off. Pops up once per visit after 10 s (gentle rise) and a Web Audio chime. Its avatar is taken from the first `.me-pic img` on the page (the footer CTA has one on every page).
+- **Idea:** a marketer who builds attention and turns it into growth. Hero: "I build attention. I turn it into growth."
+- **Look:** near-white paper, near-black ink, the AP logo's lime used in full blocks (hero photo, method band, results, closing CTA) and nowhere as decoration. Square corners (`--r 3px`), hairline rules, no shadows, gradients, glass or stock/AI pictures. Tokens in `:root`: `--bg #f7f7f4`, `--paper #fff`, `--soft #ecede6`, `--ink #14150f`, `--muted #5b5d54`, `--line #d9dbd1`, `--lime #dfff4f`, `--night #14150f`.
+- **Type:** Archivo Display for headings and numbers, Archivo for text, Newsreader for intros, captions and quotes.
+- **Home order:** hero with two doors (business / hiring) → proof → selected work → story → method → services → clients → career → articles → closing CTA with two doors.
+- **Two journeys everywhere:** business = "Discuss a project" or WhatsApp; recruiter = "Arrange an interview" or "Download CV".
+- **Case studies:** facts, cover, result, challenge, goals, strategy, work, who did what, result, lessons, next step. "Who did what" must stay honest about the team. A project without pictures uses a number tile (`tile`).
+- **Clients page** groups brands by relationship: marketing I ran, as Head of Marketing, websites, content planning, other work.
+- **Motion:** one short rise per block, the chart line draws once, small image zoom on hover. All off under `prefers-reduced-motion`.
+- **Logo:** Abhishek's own AP mark, recreated as SVG in `src/brand/`.
+- **AP Assistant (chat.js):** rule-based (no AI backend); opens itself once per visit after 10 s on desktop, a small note on phones, never on pages with a form.
 
 ### Gotchas (learned the hard way)
 
 - The class `.in` is an old padding utility. The reveal animation uses `.bz` / `.is-in` — don't rename it back to `.in`.
 - `[hidden]{display:none!important}` must stay at the top of styles.css; panels and the contact "sent" box rely on it.
+- Clear a form error while the person types, never on focusout only: the button would move under the pointer and the click would be lost.
 - Logo tiles (`.lw`, `.plate`) position the image absolutely inside a fixed-ratio box; otherwise the logo's intrinsic size stretches the grid.
 - Grids use `repeat(n, minmax(0,1fr))`; plain `1fr` let wide images push the page sideways.
 - Only use real logo/brand files supplied by Abhishek (e.g. the WhatsApp glyph). Don't redraw third-party logos.
@@ -108,7 +113,7 @@ Keep all copy consistent with these. Do not invent clients, numbers, testimonial
 - Per-page `<title>` and meta descriptions live in `TITLES` / `DESCS` in build.py (kept under ~60 / ~160 characters).
 - Each page has JSON-LD: WebSite on every page, plus Person, FAQPage (only where the FAQ is visible), Service list, ProfilePage, ContactPage, CollectionPage, BreadcrumbList, BlogPosting.
 - `SITE_UPDATED` in build.py drives sitemap `<lastmod>` and articles' `dateModified`. Bump it when content changes.
-- Open Graph / Twitter cards use `/img/og-image-2026-12.jpg`, copied from `src/brand/og-image.jpg` (rename it in build.py when the picture changes, `/img` is cached for a year) (1200×630, from `tools/make_og.js`). Articles get `og:type=article` with published/modified times.
+- Open Graph / Twitter cards use `/img/og-image-2026-12b.jpg`, copied from `src/brand/og-image.jpg` (rename it in build.py when the picture changes, `/img` is cached for a year) (1200×630, from `tools/make_og.js`). Articles get `og:type=article` with published/modified times.
 - All `<img>` tags get width/height from the real file (prevents layout shift); the home hero is preloaded with `fetchpriority=high`; client logos are lazy-loaded and were palette-compressed (~75% smaller, visually identical).
 - Each article ends with "Related reading" links (`RELATED` in build.py) and "More articles" rotates, so every post and both location pages get internal links.
 - SEO audit done 16 Nov 2026 (internal links had been broken for hyphenated page ids such as `@google-first-page`; fixed).
@@ -121,16 +126,12 @@ Keep all copy consistent with these. Do not invent clients, numbers, testimonial
 
 - **Dubai SEO build (26 Nov 2026):** home now targets "Freelance Digital Marketer in Dubai" (title + H1 role line, services grid linking every service page). `/freelance-digital-marketer-dubai` became the hiring guide ("Hire a freelance digital marketer in Dubai": who, ways to work, freelancer vs agency, first 90 days, industries, pricing models without prices, how to choose, FAQ). Dubai service pages got `problems` + `local` sections (rendered for any service page that has them) and a service-specific WhatsApp button. New `/services/google-ads` and `/services/seo` (Dubai). Three posts with their own `date`: freelancer vs agency, Meta Ads budget, Google vs Meta Ads. Blog index and home show newest posts first. Hero image has a WebP `srcset` (`src/photos/abhishek-suit-480/720.webp`); Google Fonts load without blocking render. Keyword-to-URL map: /mnt/project-files/seo-dubai-2026-11-26/.
 
-## Jobs + clients upgrade (23 Dec 2026)
+## Jobs + clients (23 Dec 2026, updated 25 Dec)
 
-The site serves two readers: recruiters in Dubai and business owners who want a freelancer.
-
-- **Home:** hero H1 "Digital Marketing Specialist in Dubai" with Hire me / View my portfolio / Download my CV; two doors after the stats (`{{paths}}`); recruiter section (`{{recruiter}}`); services; industries. This replaces the older home order and the "Freelance Digital Marketer in Dubai" home target above.
-- **`/hire-me`:** career profile, skills, experience, education, career form, recruiter FAQ.
-- **`/contact`:** a chooser with two forms, `#project` (freelance) and `#career`. Forms are `{{project-form}}` and `{{career-form}}`; the career form is on both pages and must keep identical fields, because Netlify merges forms by name. `netlify_forms()` in build.py adds the Netlify attributes. main.js validates, posts, and shows success or a failure message with email/WhatsApp fallback. Without JS the forms still post to `/thanks.html`.
-- **Case studies** use `parts` (overview, challenge, strategy, execution, results) in landing.py; the build adds "Visual evidence". To show real screenshots, add `src/photos/work-<case>-1.webp` (then -2, -3), e.g. `work-unicorn-bakes-1.webp`, with optional `captions`.
+- **`/hire-me`:** career profile, experience, skills with where they were used, education, work, career form, recruiter FAQ. Creator years are listed separately from the 5+ professional years.
+- **`/contact`:** a chooser with two forms, `#project` (`freelance-enquiry`) and `#career` (`career-enquiry`). The career form is on two pages and must keep identical fields, because Netlify merges forms by name. The business form needs an email **or** a WhatsApp number. `netlify_forms()` in build.py adds the Netlify attributes. Without JS the forms post to `/thanks.html`.
 - **Links:** `@page#fragment` works; `{{cv}}` writes the CV link attributes.
-- **Keyword map:** home = digital marketing specialist Dubai; `/hire-me` = digital marketing executive Dubai; `/freelance-digital-marketer-dubai` = freelance digital marketer Dubai; `/services/*` = performance marketing, Meta Ads, Google Ads, SEO specialist, social media manager; `/industries/*` = marketing by industry in Dubai.
+- **Keyword map:** home = digital marketing specialist Dubai; `/hire-me` = digital marketing executive Dubai; `/services` = digital marketing services Dubai; `/freelance-digital-marketer-dubai` = freelance digital marketer Dubai; `/services/*` = one service each in Dubai; `/industries/*` = marketing by industry in Dubai; Kerala pages keep their own towns.
 - Don't add certificates, visa status, testimonials or campaign figures unless Abhishek supplies them.
 
 ## Speed setup (Dec 2026)
@@ -146,6 +147,7 @@ The site serves two readers: recruiters in Dubai and business owners who want a 
 
 - Confirm the WhatsApp number (+971 58 861 5423 assumed).
 - Current role after Zee Real Estate (Oct 2026) — the journey currently ends there.
+- Confirm the Fairmont dates and duties, and the Unicorn Bakes start (the shop's Instagram opens in March 2021; the site says 2020).
 - Real certifications (Google Ads, Meta Blueprint, etc.) and real client testimonials, if available.
 - Google Business Profile only with a genuine address.
 
