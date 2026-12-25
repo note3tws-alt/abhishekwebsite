@@ -119,19 +119,19 @@ CASE_STUDIES = [
  'next': ('Want people to follow, not just scroll past?', 'See how I use this in <a class="v link" href="@svc-social-media">social media marketing</a> and <a class="v link" href="@svc-content">content strategy</a>.'),
 },
 {
- # Published at the site owner's request (25 Dec 2026), with the 13X figure they supplied. Period and duties are from the
+ # Published at the site owner's request (25 Dec 2026), with the 13X figure they supplied. Never name the company. Period and duties are from the
  # case study that was live until 22 Nov 2026. New address, because the old one was removed from Google and redirected.
- 'id': 'cs-fairmont', 'slug': 'case-studies/dubai-business-setup-lead-generation', 'crumb': 'Fairmont Project Management Services',
- 'name': 'Fairmont Project Management Services', 'years': '2025 – 2026', 'where': 'Dubai, UAE', 'role': 'Meta Ads and lead generation',
+ 'id': 'cs-consultancy', 'slug': 'case-studies/dubai-business-setup-lead-generation', 'crumb': 'Business consultancy, Dubai',
+ 'name': 'Business consultancy, Dubai', 'years': '2025 – 2026', 'where': 'Dubai, UAE', 'role': 'Meta Ads and lead generation',
  'industry': 'Immigration and business setup', 'channels': 'Meta Ads, lead generation', 'logo': None, 'thumb': None,
  'kind_label': 'Marketing I ran', 'verdict': '13X', 'verdict_label': 'return on ad spend on the Meta Ads campaigns I ran',
  'tile': ('13X', 'return on ad spend, Dubai'),
  'seo_title': 'Case Study: Lead Generation for a Dubai Consultancy',
- 'desc': 'How Abhishek Prakash ran Meta Ads for Fairmont Project Management Services, an immigration and business setup consultancy in Dubai, at 13X ROAS.',
- 'excerpt': 'Meta Ads and lead generation for an immigration and business setup consultancy in Dubai.',
+ 'desc': 'How Abhishek Prakash ran Meta Ads for a business consultancy in Dubai that helps people move and set up companies, at 13X ROAS.',
+ 'excerpt': 'Meta Ads and lead generation for a business consultancy in Dubai.',
  'summary': 'Moving country or opening a company is a big, slow decision. I ran the Meta Ads that got people from “maybe one day” to a conversation with the consultancy.',
  'h1': 'Ads for a decision people take months to make.',
- 'lead': 'Fairmont Project Management Services is a Dubai consultancy for immigration and business setup. From 2025 to 2026 I ran its Meta Ads and lead generation.',
+ 'lead': 'This client is a business consultancy in Dubai that handles immigration and company setup. From 2025 to 2026 I ran its Meta Ads and lead generation.',
  'parts': [
   ('text', 'The challenge', '<p>Nobody sets up a company or moves their family because of one ad. They compare, they worry about being misled, and they ask a lot of questions. Meanwhile an ad that promises an easy visa will happily collect hundreds of names from people who have no plan and no budget.</p><p>So the job was never more leads. It was more of the right conversations.</p>'),
   ('text', 'What we wanted', ul('Enquiries from people with a real plan to move or to start a business', 'Less time spent by the team on calls that go nowhere', 'A return on ad spend that justified the next month’s budget')),

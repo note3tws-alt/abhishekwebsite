@@ -368,7 +368,7 @@ GENERATED = {
     'skills': '<div class="skill-list">' + ''.join(f'<div><h3>{n}</h3><p>{d}</p></div>' for _, n, d in PROFILE.SKILLS) + '</div>',
     'edu-items': '<div class="edu-items">' + ''.join(f'<div class="edu-item"><h3>{n}</h3><p class="muted">{w}, {y}</p></div>' for n, w, y in PROFILE.EDUCATION) + '</div>',
     'certs': f'<div class="areas"><span class="label">Certifications</span><p>{_cert_rows}</p></div>' if _cert_rows else '',
-    'hire-cases': ''.join(_cs_card(CS_BY[c]) for c in ('cs-zee-real-estate', 'cs-fairmont', 'cs-unicorn-bakes')),
+    'hire-cases': ''.join(_cs_card(CS_BY[c]) for c in ('cs-zee-real-estate', 'cs-consultancy', 'cs-unicorn-bakes')),
 }
 GENERATED['home-blog'] = _a_list(list(reversed(POSTS))[:3])   # three newest
 for _k, _v in GENERATED.items(): raw = raw.replace('{{%s}}' % _k, _v)
@@ -583,7 +583,7 @@ DESCS['freelance-dubai'] = 'How hiring a freelance digital marketer in Dubai wor
 TITLES['payyanur'] = 'Digital Marketer in Payyanur, Kannur | Abhishek Prakash'
 DESCS['payyanur'] = 'Digital marketer for Payyanur businesses: Meta Ads, Instagram, content and lead generation. Worked with Unicorn Bakes, Brandvo Digital and Land4Sale Payyanur.'
 TITLES['case-studies'] = 'Digital Marketing Portfolio & Case Studies | Abhishek'
-DESCS['case-studies'] = 'Digital marketing case studies by Abhishek Prakash: Unicorn Bakes, @TheWorldStories, Fairmont, Zee Real Estate, Dr. Sara Hashemi and four websites.'
+DESCS['case-studies'] = 'Digital marketing case studies by Abhishek Prakash: Unicorn Bakes, @TheWorldStories, a business consultancy, Zee Real Estate, Dr. Sara Hashemi and four websites.'
 
 body = ''.join(f'<div data-page="{p}" data-title="{TITLES.get(p, "Abhishek Prakash")}">{fill(grab("PAGE", p))}</div>' for p in pages)
 import base64 as _b64
@@ -651,9 +651,9 @@ LLMS_INTRO = """# Abhishek Prakash
 - Open to full-time digital marketing roles in Dubai and available for interviews there: https://abhishekreally.com/hire-me
 - Also works as a freelance digital marketer (by project, monthly or as a consultant) for businesses in Dubai, the wider UAE and Kerala.
 - Services: Meta Ads (Facebook and Instagram ads), performance marketing, Google Ads, SEO, social media marketing, content strategy and video scripts, influencer marketing, lead generation, website design and optimisation, Google Business Profile and local SEO, marketing consulting.
-- Results: 10-15X return on ad spend on the Meta Ads campaigns he ran for Unicorn Bakes, a cake shop in Payyanur, Kerala (2020-2024), and 13X for Fairmont Project Management Services, an immigration and business setup consultancy in Dubai (2025-2026). These are campaign results for two businesses, not an average or a forecast. Has worked with 12+ brands in the UAE, India and Pakistan.
+- Results: 10-15X return on ad spend on the Meta Ads campaigns he ran for Unicorn Bakes, a cake shop in Payyanur, Kerala (2020-2024), and 13X for a business consultancy in Dubai (2025-2026). These are campaign results for two businesses, not an average or a forecast. Has worked with 12+ brands in the UAE, India and Pakistan.
 - Built @TheWorldStories, a travel page on Twitter he created in 2011 that grew to 3.2M+ followers without ads and was among the most-followed travel pages in its category in 2016 (archived: https://web.archive.org/web/20170726141138/twitter.com/theworldstories).
-- Experience: Digital Marketing and Social Media Lead at Unicorn Bakes, Payyanur (2020-2024); digital marketing, Meta Ads and lead generation for Fairmont Project Management Services, Dubai (2025-2026); Head of Marketing at Zee Real Estate and Modus D3, Dubai (Aug-Oct 2026).
+- Experience: Digital Marketing and Social Media Lead at Unicorn Bakes, Payyanur (2020-2024); digital marketing, Meta Ads and lead generation for a business consultancy in Dubai (2025-2026); Head of Marketing at Zee Real Estate and Modus D3, Dubai (Aug-Oct 2026).
 - Clients include Zee Real Estate, Modus D3, Brandvo Digital, Ethra, SAJ Realty, Ruyah by Naas, Unicorn Bakes, K1 Kitchen Gallery, WrapShap, Auto Jota, The District and Land4Sale Payyanur.
 - Education: Post Graduate Program in Digital Marketing, Digital Academy 360 (2023); Diploma in Digital Marketing, Practix, Kozhikode (2018); Bachelor of Business Management (BBM), Kannur University, 2014-2017.
 - Google Business Profile: Abhishek Prakash | Digital Marketer in Payyanur (Edat, Payyanur, Kerala 670327): https://g.page/r/Ccn8e79FhoryEBM
@@ -856,14 +856,14 @@ open(os.path.join(H, 'netlify.toml'), 'w', encoding='utf-8').write('''[build]
   to = "/industries.html"
   status = 200
   force = true
-# Fairmont case study: removed Nov 2026, republished Dec 2026 at a new address
+# old case study address, retired
 [[redirects]]
   from = "/case-studies/fairmont"
-  to = "/case-studies/dubai-business-setup-lead-generation"
+  to = "/case-studies"
   status = 301
 [[redirects]]
   from = "/case-studies/fairmont.html"
-  to = "/case-studies/dubai-business-setup-lead-generation"
+  to = "/case-studies"
   status = 301
 [[redirects]]
   from = "/work"

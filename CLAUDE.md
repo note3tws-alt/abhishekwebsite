@@ -77,10 +77,10 @@ Keep all copy consistent with these. Do not invent clients, numbers, testimonial
 - **Journey (in this order):**
   - **2011–18 · @TheWorldStories** — travel page on Twitter he created in 2011; grew to 3.2M+ followers; "among the most-followed travel pages in its category in 2016" (use exactly this softer wording); suspended in Twitter's 2018 purge. Proof: Wayback Machine capture https://web.archive.org/web/20170726141138/twitter.com/theworldstories (display name "Travel Scenes", 3.21M followers, 60.3K tweets, 13.7K following, 26 July 2017).
   - **2020–24 · Unicorn Bakes** (India, Payyanur) — complete digital marketing and social media growth.
-  - **2025–26 · Fairmont Project Management Services** (Dubai): Meta Ads and lead generation. Dates and duties come from the pre-November 2026 site and still need confirming.
+  - **2025–26 · "a business consultancy in Dubai"**: Meta Ads and lead generation. **Never name this company** on the site, CV, chat or structured data (Abhishek, 25 Dec 2026). Page id `cs-consultancy`. Dates and duties still need confirming.
   - **Aug–Oct 2026 · Zee Real Estate & Modus D3** (Dubai): Head of Marketing. **Past tense.** Modus D3 (Modus D3 Advertising Agency L.L.C) is Zee's in-house design agency. Never call it "Moduscube". Show exactly three Zee reels plus a line saying there are more.
-- **Results:** always name the business. 10–15X ROAS = the Meta Ads campaigns for **Unicorn Bakes** only; 13X ROAS = **Fairmont Project Management Services** only (restored to the site 25 Dec 2026 at Abhishek's request; the old "never mention Fairmont" rule no longer applies). Never call either an average across brands, and say it isn't a forecast.
-- **Home proof list:** 3.2M+ followers on @TheWorldStories · 10–15X (Unicorn Bakes) · 13X (Fairmont) · 5+ years.
+- **Results:** always say which business. 10–15X ROAS = the Meta Ads campaigns for **Unicorn Bakes** only; 13X ROAS = **a business consultancy in Dubai** only (unnamed at Abhishek's request). Never call either an average across brands, and say it isn't a forecast.
+- **Home proof list:** 3.2M+ followers on @TheWorldStories · 10–15X (Unicorn Bakes) · 13X (a business consultancy in Dubai) · 5+ years.
 - **Education:** Post Graduate Program in Digital Marketing, Digital Academy 360 (2023); Bachelor of Business Management (BBM), 2014–2017.
 - **Clients (12, all with logos):** Zee Real Estate, Modus D3, Brandvo Digital, Ethra (perfume, UAE), SAJ Realty, Ruyah by Naas (salon & designer lounge, Kozhikode), Unicorn Bakes (Payyanur), K1 Kitchen Gallery, WrapShap (screen protectors & accessories, Pakistan), Auto Jota (auto parts), The District (co-working, Lahore), Land4Sale Payyanur.
 - **Contact:** abhisheksayyy@gmail.com · +971 58 861 5423 (also used as the WhatsApp number — confirm with Abhishek if unsure) · LinkedIn linkedin.com/in/prakashabhishek · Instagram instagram.com/abhishekdigitalasia. X and Facebook were removed on request.
@@ -122,7 +122,7 @@ Keep all copy consistent with these. Do not invent clients, numbers, testimonial
 - **Google Search Console:** domain property verified by DNS TXT record (keep that record if DNS moves); `https://abhishekreally.com/sitemap.xml` submitted. After big content changes, request indexing for the changed URLs.
 - Old WordPress URLs (/about/, /services/, /contact/) and /work.html redirect via netlify.toml.
 
-- **SEO build (16 Nov 2026):** Abhishek confirmed he takes work from Dubai and anywhere in Kerala, and approved case studies. Added `/digital-marketing-expert-kerala`, `/freelance-digital-marketer-dubai`, six `/services/*` pages, `/case-studies` + 3 studies (Fairmont study removed 22 Nov 2026), a "Work" menu item, a Locations footer column, and qualifying fields on the contact form. Nested pages are `services/x.html` next to `services.html`; netlify.toml force-rewrites `/services` and `/case-studies` to the hub pages. Case studies publish no figures other than the archived 3.21M followers.
+- **SEO build (16 Nov 2026):** Abhishek confirmed he takes work from Dubai and anywhere in Kerala, and approved case studies. Added `/digital-marketing-expert-kerala`, `/freelance-digital-marketer-dubai`, six `/services/*` pages, `/case-studies` + 3 studies (one was removed 22 Nov 2026), a "Work" menu item, a Locations footer column, and qualifying fields on the contact form. Nested pages are `services/x.html` next to `services.html`; netlify.toml force-rewrites `/services` and `/case-studies` to the hub pages. Case studies publish no figures other than the archived 3.21M followers.
 
 - **Dubai SEO build (26 Nov 2026):** home now targets "Freelance Digital Marketer in Dubai" (title + H1 role line, services grid linking every service page). `/freelance-digital-marketer-dubai` became the hiring guide ("Hire a freelance digital marketer in Dubai": who, ways to work, freelancer vs agency, first 90 days, industries, pricing models without prices, how to choose, FAQ). Dubai service pages got `problems` + `local` sections (rendered for any service page that has them) and a service-specific WhatsApp button. New `/services/google-ads` and `/services/seo` (Dubai). Three posts with their own `date`: freelancer vs agency, Meta Ads budget, Google vs Meta Ads. Blog index and home show newest posts first. Hero image has a WebP `srcset` (`src/photos/abhishek-suit-480/720.webp`); Google Fonts load without blocking render. Keyword-to-URL map: /mnt/project-files/seo-dubai-2026-11-26/.
 
@@ -147,7 +147,7 @@ Keep all copy consistent with these. Do not invent clients, numbers, testimonial
 
 - Confirm the WhatsApp number (+971 58 861 5423 assumed).
 - Current role after Zee Real Estate (Oct 2026) — the journey currently ends there.
-- Confirm the Fairmont dates and duties, and the Unicorn Bakes start (the shop's Instagram opens in March 2021; the site says 2020).
+- Confirm the business consultancy's dates and duties, and the Unicorn Bakes start (the shop's Instagram opens in March 2021; the site says 2020).
 - Real certifications (Google Ads, Meta Blueprint, etc.) and real client testimonials, if available.
 - Google Business Profile only with a genuine address.
 

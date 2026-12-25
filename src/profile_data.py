@@ -37,7 +37,7 @@ EXPERIENCE = [
      ['Set content strategy for several brands and industries', 'Wrote video scripts and creative concepts', 'Planned the social media calendars',
       'Briefed and coordinated video editors', 'Ran property promotion campaigns', 'Oversaw content production from script to final cut'],
      'Modus D3 is Zee’s in-house agency for advertising, branding, video and digital publishing.'),
-    ('2025 – 2026', '2025 – 2026', 'Digital Marketing, Meta Ads and Lead Generation', 'Fairmont Project Management Services, Dubai', 'cs-fairmont',
+    ('2025 – 2026', '2025 – 2026', 'Digital Marketing, Meta Ads and Lead Generation', 'A business consultancy, Dubai', 'cs-consultancy',
      'Meta Ads and lead generation for immigration and business setup services.',
      ['Planned and ran Meta Ads campaigns', 'Built the lead generation strategy', 'Created ad concepts and creatives', 'Improved lead quality and conversions', 'Tracked return on ad spend'],
      '13X return on ad spend on the Meta Ads campaigns.'),
@@ -59,13 +59,13 @@ CREATOR = ('2011 – 2018', '2011 – 2018', 'Creator', '@TheWorldStories, my ow
 
 # (icon, skill, what it means in practice and where it was used)
 SKILLS = [
-    ('megaphone', 'Meta Ads', 'Planning, targeting, creative testing and weekly changes. 10–15X ROAS on my campaigns for Unicorn Bakes, 13X for Fairmont in Dubai.'),
+    ('megaphone', 'Meta Ads', 'Planning, targeting, creative testing and weekly changes. 10–15X ROAS on my campaigns for Unicorn Bakes, 13X for a business consultancy in Dubai.'),
     ('search', 'Google Ads', 'Search and call campaigns, keyword and negative-keyword lists, ad copy and conversion tracking.'),
     ('globe', 'SEO', 'Technical, on-page and local SEO. I built and maintain the SEO of this website myself.'),
     ('share', 'Social media management', 'Calendars, posting and community. I ran @TheWorldStories alone to 3.2M+ followers.'),
     ('pen', 'Content marketing', 'Video scripts, creative concepts, shoot planning and editor briefs, for real estate, food and beauty brands.'),
     ('users', 'Influencer marketing', 'Finding, onboarding and briefing creators. I managed local influencers at Unicorn Bakes for four years.'),
-    ('funnel', 'Lead generation', 'Lead forms, click-to-WhatsApp campaigns and qualifying questions, judged on lead quality. Used for Fairmont and Zee Real Estate.'),
+    ('funnel', 'Lead generation', 'Lead forms, click-to-WhatsApp campaigns and qualifying questions, judged on lead quality. Used for a business consultancy and Zee Real Estate.'),
     ('chart', 'Google Analytics', 'GA4 set-up, events and conversions, so enquiries can be traced back to a campaign.'),
     ('target', 'Google Search Console', 'Indexing, sitemaps, search terms and page performance, used on this website and in SEO work.'),
     ('code', 'WordPress', 'Website set-up, content updates, on-page SEO and landing pages.'),

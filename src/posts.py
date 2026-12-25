@@ -268,7 +268,7 @@ POSTS = [
 <h2>Keep ad spend separate from the marketer’s fee</h2>
 <p>Ad spend should be billed by Meta to your own ad account, and the fee for managing it should be shown separately. That way you always know what went to the platform and what went to the person running it.</p>
 <h2>A note on results</h2>
-<p>The Meta Ads campaigns I ran for <a href="@cs-unicorn-bakes">Unicorn Bakes</a>, a cake shop in Kerala, returned 10 to 15 times the ad spend. For <a href="@cs-fairmont">Fairmont</a>, a consultancy in Dubai, it was 13 times. Neither is a promise for a new account. Lead-generation campaigns are judged on cost per qualified lead instead. If you want help setting a budget for your business, <a href="@svc-meta-ads">see how I run Meta Ads in Dubai</a> or send me your numbers and I will give you an honest starting point.</p>
+<p>The Meta Ads campaigns I ran for <a href="@cs-unicorn-bakes">Unicorn Bakes</a>, a cake shop in Kerala, returned 10 to 15 times the ad spend. For <a href="@cs-consultancy">a business consultancy</a> in Dubai, it was 13 times. Neither is a promise for a new account. Lead-generation campaigns are judged on cost per qualified lead instead. If you want help setting a budget for your business, <a href="@svc-meta-ads">see how I run Meta Ads in Dubai</a> or send me your numbers and I will give you an honest starting point.</p>
 '''},
 {
  'id': 'google-vs-meta-uae', 'slug': 'google-ads-vs-meta-ads-uae', 'category': 'Paid ads',

@@ -3,7 +3,7 @@
 # Content rules: no invented numbers, clients, results or credentials. Case studies separate
 # Abhishek's own work from team work, and say plainly when figures are not published.
 
-ROAS_NOTE = ('The Meta Ads campaigns I ran for <a class="v link" href="@cs-unicorn-bakes">Unicorn Bakes</a>, a cake shop in Kerala, returned 10–15X what was spent. For <a class="v link" href="@cs-fairmont">Fairmont</a>, a consultancy in Dubai, it was 13X. '
+ROAS_NOTE = ('The Meta Ads campaigns I ran for <a class="v link" href="@cs-unicorn-bakes">Unicorn Bakes</a>, a cake shop in Kerala, returned 10–15X what was spent. For <a class="v link" href="@cs-consultancy">a business consultancy</a> in Dubai, it was 13X. '
              'Those are two businesses with their own prices and margins, so treat them as examples, not a forecast. '
              'Lead-generation campaigns are judged on cost per qualified lead instead.')
 
@@ -40,7 +40,7 @@ SERVICE_PAGES = [
  'steps': [('Audit and plan', 'I look at what you’ve run before, your offer and your numbers, then write the plan.'),
            ('Launch and test', 'Campaigns go live with several creatives and audiences to learn fast.'),
            ('Optimise and report', 'Budget moves to what works, and you get a clear report on results.')],
- 'proof': ['cs-fairmont', 'cs-unicorn-bakes', 'cs-zee-real-estate'],
+ 'proof': ['cs-consultancy', 'cs-unicorn-bakes', 'cs-zee-real-estate'],
  'roas': True,
  'related': ['svc-meta-ads', 'svc-lead-generation', 'svc-consulting'],
  'faq': [
@@ -84,13 +84,13 @@ SERVICE_PAGES = [
  'steps': [('Review', 'I review your account, offer and audience, and agree on one clear goal.'),
            ('Create and launch', 'I write the concepts and scripts and launch campaigns with several creatives.'),
            ('Scale what works', 'Winning ads and audiences get more budget, and the rest are cut.')],
- 'proof': ['cs-unicorn-bakes', 'cs-fairmont', 'cs-zee-real-estate'],
+ 'proof': ['cs-unicorn-bakes', 'cs-consultancy', 'cs-zee-real-estate'],
  'roas': True,
  'related': ['svc-performance', 'svc-lead-generation', 'svc-content'],
  'faq': [
    ('Are Facebook ads and Instagram ads managed separately?', 'No. Both run from Meta Ads Manager, so I plan them together and let the results decide how much goes to each placement.'),
    ('Do you make the ad creatives?', 'I develop the creative concepts and write the video scripts. Filming and editing are done by your team, a videographer or editors I coordinate, depending on the project.'),
-   ('What ROAS can I expect?', 'It depends on your margin, offer, budget and market, so I won’t promise a number before I’ve seen yours. As one example, the campaigns I ran for Unicorn Bakes, a cake shop in Kerala, returned 10–15X, and those for Fairmont, a consultancy in Dubai, returned 13X.'),
+   ('What ROAS can I expect?', 'It depends on your margin, offer, budget and market, so I won’t promise a number before I’ve seen yours. As one example, the campaigns I ran for Unicorn Bakes, a cake shop in Kerala, returned 10–15X, and those for a business consultancy in Dubai returned 13X.'),
    ('Can you take over an existing ad account?', 'Yes. I start with a review of what has run so far, keep what works and fix tracking or structure problems before scaling.'),
    ('Do you run Meta Ads for real estate in Dubai?', 'Yes. I ran real estate marketing and property promotion campaigns as Head of Marketing at Zee Real Estate in Dubai.'),
    ('How much should I spend on Meta Ads in Dubai?', 'Work backwards from your goal: how many leads or sales you need and what each one is worth to you. Start with a test budget for a few weeks, then scale what proves itself. <a class="v link" href="@meta-budget-uae">This guide explains the method step by step.</a>'),
@@ -128,7 +128,7 @@ SERVICE_PAGES = [
  'steps': [('Define a good lead', 'We agree on what a qualified lead looks like for your sales team.'),
            ('Build the campaign', 'Ads, forms and WhatsApp flows are set up to attract and qualify.'),
            ('Close the loop', 'Your feedback on lead quality shapes every round of optimisation.')],
- 'proof': ['cs-fairmont', 'cs-zee-real-estate', 'cs-unicorn-bakes'],
+ 'proof': ['cs-consultancy', 'cs-zee-real-estate', 'cs-unicorn-bakes'],
  'roas': False,
  'related': ['svc-meta-ads', 'svc-performance', 'svc-consulting'],
  'faq': [
@@ -243,7 +243,7 @@ SERVICE_PAGES = [
  'steps': [('Listen', 'We talk through your business, goals, numbers and current marketing.'),
            ('Review', 'I review your accounts, pages and funnel.'),
            ('Recommend', 'You get clear recommendations and a prioritised plan.')],
- 'proof': ['cs-zee-real-estate', 'cs-unicorn-bakes', 'cs-fairmont'],
+ 'proof': ['cs-zee-real-estate', 'cs-unicorn-bakes', 'cs-consultancy'],
  'roas': False,
  'related': ['svc-performance', 'svc-meta-ads', 'svc-lead-generation'],
  'faq': [
@@ -285,7 +285,7 @@ SERVICE_PAGES = [
  'steps': [('Check the demand', 'I look at what people search for and what it costs before any budget is spent.'),
            ('Build and track', 'Campaigns, ads, landing pages and tracking set up for one clear goal.'),
            ('Optimise and report', 'Budget moves to what brings enquiries, and you get a clear report.')],
- 'proof': ['cs-zee-real-estate', 'cs-fairmont', 'cs-theglodoc'],
+ 'proof': ['cs-zee-real-estate', 'cs-consultancy', 'cs-theglodoc'],
  'roas': False,
  'related': ['svc-meta-ads', 'svc-performance', 'svc-seo'],
  'faq': [
@@ -531,7 +531,7 @@ KANNUR_PAGES = [
  'related': ['kn-social', 'kn-seo', 'kn-google-ads'],
  'faq': [
    ('What budget do Meta Ads need in Kannur?', 'It depends on your offer and goal. Local campaigns can start small; after a first conversation I recommend a starting budget and explain what it can realistically achieve.'),
-   ('What ROAS can I expect?', 'It depends on your margin, offer, budget and market, so I won’t promise a number before I’ve seen yours. As one example, the campaigns I ran for Unicorn Bakes, a cake shop in Kerala, returned 10–15X, and those for Fairmont, a consultancy in Dubai, returned 13X.'),
+   ('What ROAS can I expect?', 'It depends on your margin, offer, budget and market, so I won’t promise a number before I’ve seen yours. As one example, the campaigns I ran for Unicorn Bakes, a cake shop in Kerala, returned 10–15X, and those for a business consultancy in Dubai returned 13X.'),
    ('Can ads reach Kerala families in the UAE?', 'Yes. One campaign can target Kannur and Malayali audiences in the UAE and other Gulf countries, which helps property, wedding and gifting businesses.'),
    ('Do you make the ad creatives?', 'I develop the creative concepts and write the video scripts. Filming and editing are done by your team, a videographer or editors I coordinate.'),
    ('Can you take over an existing ad account?', 'Yes. I start with a review of what has run so far, keep what works and fix tracking or structure problems before scaling.'),
