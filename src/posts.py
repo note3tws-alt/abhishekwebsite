@@ -24,7 +24,7 @@ POSTS = [
 </ul>
 <h2>What a digital marketing strategist should do for you</h2>
 <p>A good strategist does more than run ads. They plan the content, write the scripts, set up tracking, and report results in terms you care about: enquiries, bookings and sales. Ask any strategist you speak to how they measure success. If the answer is only likes and reach, keep looking.</p>
-<p>Across the brands I manage, Meta Ads average a 10–15X return on ad spend. That comes from tight targeting, testing several creatives at once, and moving budget every week to what works.</p>
+<p>The Meta Ads campaigns I ran for <a href="@cs-unicorn-bakes">Unicorn Bakes</a>, a cake shop in Kerala, returned 10 to 15 times the ad spend. That came from tight targeting, testing several creatives at once, and moving budget every week to what works.</p>
 <h2>Working with a strategist remotely</h2>
 <p>I’m based in Dubai and work with businesses across Kerala, including Kochi. Campaigns run online, and we stay in touch over WhatsApp, calls and video meetings, with regular reports. For most local businesses, this works as well as having someone in the same city, and you get experience from one of the world’s most competitive advertising markets.</p>
 <h2>Quick checklist for Kochi businesses</h2>
@@ -84,7 +84,7 @@ POSTS = [
 <h2>Measure every season</h2>
 <p>After each festival, compare spend, enquiries and sales. Note which creatives and audiences worked, and start the next season from there instead of from zero. Over a year, this is how campaigns get steadily more profitable.</p>
 <h2>Need help planning your next season?</h2>
-<p>I plan and run seasonal campaigns for businesses across Kerala, from strategy and scripts to Meta Ads and reporting. Across the brands I manage, Meta Ads average a 10–15X return on ad spend.</p>
+<p>I plan and run seasonal campaigns for businesses across Kerala, from strategy and scripts to Meta Ads and reporting. The Meta Ads campaigns I ran for <a href="@cs-unicorn-bakes">Unicorn Bakes</a>, a cake shop in Kerala, returned 10 to 15 times the ad spend.</p>
 '''},
 {
  'id': 'google-first-page', 'slug': 'how-to-get-on-first-page-of-google', 'category': 'SEO',
@@ -222,7 +222,7 @@ POSTS = [
 <li>Results that can’t be explained or checked.</li>
 </ul>
 <h2>What this looks like in practice</h2>
-<p>When I take on a Dubai client, the first weeks go to checking tracking, reviewing what ran before and launching several ad concepts at once. Budget then moves every week to what works. Across the brands I manage, Meta Ads average a 10–15X return on ad spend. That is an average, not a promise; lead-generation work is judged on cost per qualified lead instead.</p>
+<p>When I take on a Dubai client, the first weeks go to checking tracking, reviewing what ran before and launching several ad concepts at once. Budget then moves every week to what works. The Meta Ads campaigns I ran for <a href="@cs-unicorn-bakes">Unicorn Bakes</a>, a cake shop in Kerala, returned 10 to 15 times the ad spend. That is an average, not a promise; lead-generation work is judged on cost per qualified lead instead.</p>
 <p>If you are weighing a freelancer against an agency, I am happy to give you an honest view of which fits your business, even if the answer is not me. <a href="@freelance-dubai">Here is how working with me as a freelance digital marketer in Dubai works.</a></p>
 '''},
 {
@@ -268,7 +268,7 @@ POSTS = [
 <h2>Keep ad spend separate from the marketer’s fee</h2>
 <p>Ad spend should be billed by Meta to your own ad account, and the fee for managing it should be shown separately. That way you always know what went to the platform and what went to the person running it.</p>
 <h2>A note on results</h2>
-<p>Across the brands I manage, Meta Ads average a 10–15X return on ad spend. That is an average across e-commerce and retail campaigns, not a promise for a new account. Lead-generation campaigns are judged on cost per qualified lead instead. If you want help setting a budget for your business, <a href="@svc-meta-ads">see how I run Meta Ads in Dubai</a> or send me your numbers and I will give you an honest starting point.</p>
+<p>The Meta Ads campaigns I ran for <a href="@cs-unicorn-bakes">Unicorn Bakes</a>, a cake shop in Kerala, returned 10 to 15 times the ad spend. For <a href="@cs-fairmont">Fairmont</a>, a consultancy in Dubai, it was 13 times. Neither is a promise for a new account. Lead-generation campaigns are judged on cost per qualified lead instead. If you want help setting a budget for your business, <a href="@svc-meta-ads">see how I run Meta Ads in Dubai</a> or send me your numbers and I will give you an honest starting point.</p>
 '''},
 {
  'id': 'google-vs-meta-uae', 'slug': 'google-ads-vs-meta-ads-uae', 'category': 'Paid ads',
@@ -315,6 +315,6 @@ POSTS = [
 <li><strong>A page that matches the ad:</strong> the visitor should see exactly what the ad promised.</li>
 <li><strong>Fast follow-up:</strong> enquiries answered within minutes, not hours.</li>
 </ul>
-<p>Most of my experience is in Meta Ads, where I average a 10–15X return on ad spend across the brands I manage, and I add Google Ads where search demand makes sense. If you are not sure where to start, <a href="@svc-google-ads">see how I run Google Ads</a> or <a href="@svc-meta-ads">Meta Ads in Dubai</a>, or ask me and I will tell you honestly which one fits.</p>
+<p>Most of my experience is in Meta Ads, and I add Google Ads where search demand makes sense. If you are not sure where to start, <a href="@svc-google-ads">see how I run Google Ads</a> or <a href="@svc-meta-ads">Meta Ads in Dubai</a>, or ask me and I will tell you honestly which one fits.</p>
 '''},
 ]

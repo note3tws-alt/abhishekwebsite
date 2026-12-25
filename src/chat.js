@@ -10,8 +10,8 @@
   var A={
     greet:"Hi! I’m AP Assistant 👋 I can tell you about his services and results, or pass your message straight to him. What would you like to know?",
     services:"Abhishek offers:\n• Meta Ads & performance marketing\n• Social media marketing & content strategy\n• Video scripts & content production\n• Influencer marketing\n• Lead generation\n• Google Ads, SEO & WordPress websites",
-    results:"Across the brands he manages, Abhishek’s Meta Ads average a 10–15X return on ad spend. He also built @TheWorldStories into a 3.2M-follower travel page on Twitter.",
-    meta:"Meta Ads are Abhishek’s core skill. He plans Facebook and Instagram campaigns around leads and sales, tests creatives, and tracks every enquiry, averaging 10–15X ROAS across the brands he manages.",
+    results:"The Meta Ads campaigns Abhishek ran for Unicorn Bakes, a cake shop in Kerala, returned 10–15X the ad spend, and those for Fairmont, a consultancy in Dubai, returned 13X. Your own numbers will depend on your offer and budget. He also built his own travel page on Twitter, @TheWorldStories, to 3.2M followers without ads.",
+    meta:"Meta Ads are Abhishek’s core skill. He plans Facebook and Instagram campaigns around leads and sales, tests creatives, and tracks every enquiry.",
     seo:"Yes, Abhishek handles SEO, local SEO and Google Ads, and builds fast WordPress websites so businesses get found when customers search.",
     price:"Pricing depends on what you need and your ad budget, so Abhishek shares a custom quote after a short chat. Want me to pass your details to him?",
     where:"Abhishek is based in Dubai and works with brands across the UAE and India, including Kannur, Kozhikode and the rest of Kerala. Most work happens over WhatsApp, calls and video meetings.",

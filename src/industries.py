@@ -32,8 +32,8 @@ INDUSTRIES = [
 <div class="good"><span class="label">What I set up</span><ul class="checks"><li>Name and WhatsApp number, typed rather than auto-filled</li><li>Budget range in AED</li><li>Ready or off-plan, and preferred areas</li><li>Living in it or investing</li><li>When they want to buy</li></ul></div></div>
 <p class="fine">Longer forms bring fewer leads. That is the point: we agree what a qualified lead costs, and judge the campaign on that.</p>''',
  'services': [('svc-lead-generation', 'Buyer and seller enquiries with qualifying questions built in.'), ('svc-meta-ads', 'Project, area and retargeting campaigns on Facebook and Instagram.'), ('svc-content', 'Property video scripts, agent content and launch calendars.'), ('svc-google-ads', 'Search campaigns for people already looking by area or project name.')],
- 'proof_p': 'Zee Real Estate is a full case study. I have also worked with SAJ Realty and Land4Sale Payyanur, a land and property business in Kerala.',
- 'proof': ['cs-zee-real-estate'], 'logos': [('zee-real-estate', 1), ('saj-realty', 1), ('land4sale-payyanur', 0)],
+ 'proof_p': 'Zee Real Estate is a full case study. Fairmont was a consultancy rather than a property company, but the lead generation problem is close. I have also worked with SAJ Realty and Land4Sale Payyanur, a land and property business in Kerala.',
+ 'proof': ['cs-zee-real-estate', 'cs-fairmont'], 'logos': [('zee-real-estate', 1), ('saj-realty', 1), ('land4sale-payyanur', 0)],
  'note': '<b>Permits come first.</b> Property advertising in Dubai needs a permit issued through the Dubai Land Department’s Trakheesi system. I plan ads around your permit numbers and approved details, and nothing goes live without them. <a class="v link" href="https://dubailand.gov.ae/en/eservices/request-a-real-estate-permit" target="_blank" rel="noopener">See the DLD permit service</a>.',
  'faq': [
    ('Can you market off-plan projects?', 'Yes, for registered brokers and developers with the right advertising permits. Off-plan campaigns lean on the payment plan, the developer’s track record and the area, because there is no finished home to show yet.'),
@@ -149,7 +149,7 @@ INDUSTRIES = [
  'services': [('svc-performance', 'Meta and Google planned as one budget with one profit target.'), ('svc-meta-ads', 'Creative testing, catalogue ads and retargeting.'), ('svc-google-ads', 'Search campaigns for people already looking for the product.'), ('svc-web', 'Faster, clearer product and landing pages.')],
  'proof_p': 'Product and retail brands I have worked with include WrapShap (screen protectors and accessories), Ethra (perfume, UAE), Auto Jota (auto parts) and K1 Kitchen Gallery. Their sales figures are theirs, so I don’t publish them.',
  'proof': ['cs-unicorn-bakes', 'cs-thudakkam-website'], 'logos': [('wrapshap', 0), ('ethra', 0), ('auto-jota', 1), ('k1-kitchen-gallery', 1)],
- 'note': '<b>About ROAS:</b> across the brands I manage, Meta Ads average 10–15X. It is an average, not a promise, and your break-even matters more than anyone’s average.',
+ 'note': '<b>About ROAS:</b> my campaigns for Unicorn Bakes, a cake shop, returned 10–15X. That is one business with its own margins. Your break-even matters more than anyone else’s ROAS.',
  'faq': [
    ('What ROAS should a UAE online store aim for?', 'It depends on your margin. Divide the selling price by what is left after product, delivery and fees; that is break-even. Your target should sit comfortably above it.'),
    ('Meta Ads or Google Ads for e-commerce?', 'Meta is usually stronger for products people discover, such as perfume, fashion and gifts. Google is stronger for products people search by name or need, such as parts and accessories.'),
@@ -187,7 +187,7 @@ INDUSTRIES = [
 <div><h3>Hand it over</h3><p>You’d rather run the business. I manage ads and content each month and report in enquiries and sales.</p><a class="arrow-link" href="@freelance-dubai">How hiring me works {{i:arrow}}</a></div></div>''',
  'services': [('svc-consulting', 'An independent look at what you have, and what to do next.'), ('svc-lead-generation', 'A steady flow of enquiries that doesn’t depend on referrals.'), ('svc-web', 'A site that explains what you do and gets people to message.'), ('svc-seo', 'Being found without paying for every click.')],
  'proof_p': 'Most of the businesses I’ve worked with are owner-run. These three are written up in detail.',
- 'proof': ['cs-unicorn-bakes', 'cs-brandvo-website', 'cs-theglodoc'], 'logos': [],
+ 'proof': ['cs-unicorn-bakes', 'cs-fairmont', 'cs-theglodoc'], 'logos': [],
  'note': '<b>Not sure you need a freelancer?</b> I wrote an honest comparison: <a class="v link" href="@freelancer-vs-agency-dubai">freelance digital marketer or agency in Dubai</a>.',
  'faq': [
    ('How much should a small business in Dubai spend on marketing?', 'Start from what a customer is worth to you and how many you can serve, then set a test budget you can afford to learn with. I suggest a figure after a first conversation, and ad spend goes straight to Meta or Google from your own account.'),

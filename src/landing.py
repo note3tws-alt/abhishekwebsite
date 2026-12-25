@@ -3,9 +3,9 @@
 # Content rules: no invented numbers, clients, results or credentials. Case studies separate
 # Abhishek's own work from team work, and say plainly when figures are not published.
 
-ROAS_NOTE = ('The 10–15X figure is an average return on ad spend on Meta Ads across the brands I manage. '
-             'It is an average, not a promise: results depend on the product, offer, budget and market. '
-             'Lead-generation campaigns are judged on cost per qualified lead, not ROAS.')
+ROAS_NOTE = ('The Meta Ads campaigns I ran for <a class="v link" href="@cs-unicorn-bakes">Unicorn Bakes</a>, a cake shop in Kerala, returned 10–15X what was spent. For <a class="v link" href="@cs-fairmont">Fairmont</a>, a consultancy in Dubai, it was 13X. '
+             'Those are two businesses with their own prices and margins, so treat them as examples, not a forecast. '
+             'Lead-generation campaigns are judged on cost per qualified lead instead.')
 
 # ---------------------------------------------------------------- services
 SERVICE_PAGES = [
@@ -40,7 +40,7 @@ SERVICE_PAGES = [
  'steps': [('Audit and plan', 'I look at what you’ve run before, your offer and your numbers, then write the plan.'),
            ('Launch and test', 'Campaigns go live with several creatives and audiences to learn fast.'),
            ('Optimise and report', 'Budget moves to what works, and you get a clear report on results.')],
- 'proof': ['cs-unicorn-bakes', 'cs-zee-real-estate'],
+ 'proof': ['cs-fairmont', 'cs-unicorn-bakes', 'cs-zee-real-estate'],
  'roas': True,
  'related': ['svc-meta-ads', 'svc-lead-generation', 'svc-consulting'],
  'faq': [
@@ -59,7 +59,7 @@ SERVICE_PAGES = [
  'desc': 'Meta Ads specialist in Dubai: Facebook and Instagram ads for sales, leads and WhatsApp enquiries, with creatives, tracking and honest reporting. 5+ years.',
  'pill': 'Service · Meta Ads',
  'h1': 'Meta Ads specialist in Dubai <span class="ghost">for Facebook and Instagram ads.</span>',
- 'lead': 'Meta Ads are where most of my results come from. I plan the campaigns, write the ad concepts and scripts, set up the targeting, and optimise every week for sales, leads or WhatsApp enquiries.',
+ 'lead': 'Meta Ads are the work I know best. I plan the campaigns, write the ad concepts and scripts, set up the targeting, and optimise every week for sales, leads or WhatsApp enquiries.',
  'problems': [
    ('Clicks, but no sales', 'Usually a tracking, offer or audience problem, not a budget problem. I find which one before you spend more.'),
    ('Boosted posts instead of campaigns', 'Boosting is an expensive way to buy attention. Campaigns with one objective and tested creatives cost less per result.'),
@@ -84,13 +84,13 @@ SERVICE_PAGES = [
  'steps': [('Review', 'I review your account, offer and audience, and agree on one clear goal.'),
            ('Create and launch', 'I write the concepts and scripts and launch campaigns with several creatives.'),
            ('Scale what works', 'Winning ads and audiences get more budget, and the rest are cut.')],
- 'proof': ['cs-unicorn-bakes', 'cs-zee-real-estate'],
+ 'proof': ['cs-unicorn-bakes', 'cs-fairmont', 'cs-zee-real-estate'],
  'roas': True,
  'related': ['svc-performance', 'svc-lead-generation', 'svc-content'],
  'faq': [
    ('Are Facebook ads and Instagram ads managed separately?', 'No. Both run from Meta Ads Manager, so I plan them together and let the results decide how much goes to each placement.'),
    ('Do you make the ad creatives?', 'I develop the creative concepts and write the video scripts. Filming and editing are done by your team, a videographer or editors I coordinate, depending on the project.'),
-   ('What ROAS can I expect?', 'Across the brands I manage, Meta Ads average a 10–15X return on ad spend. That is an average, not a promise; your result depends on your product, offer, budget and market.'),
+   ('What ROAS can I expect?', 'It depends on your margin, offer, budget and market, so I won’t promise a number before I’ve seen yours. As one example, the campaigns I ran for Unicorn Bakes, a cake shop in Kerala, returned 10–15X, and those for Fairmont, a consultancy in Dubai, returned 13X.'),
    ('Can you take over an existing ad account?', 'Yes. I start with a review of what has run so far, keep what works and fix tracking or structure problems before scaling.'),
    ('Do you run Meta Ads for real estate in Dubai?', 'Yes. I ran real estate marketing and property promotion campaigns as Head of Marketing at Zee Real Estate in Dubai.'),
    ('How much should I spend on Meta Ads in Dubai?', 'Work backwards from your goal: how many leads or sales you need and what each one is worth to you. Start with a test budget for a few weeks, then scale what proves itself. <a class="v link" href="@meta-budget-uae">This guide explains the method step by step.</a>'),
@@ -128,7 +128,7 @@ SERVICE_PAGES = [
  'steps': [('Define a good lead', 'We agree on what a qualified lead looks like for your sales team.'),
            ('Build the campaign', 'Ads, forms and WhatsApp flows are set up to attract and qualify.'),
            ('Close the loop', 'Your feedback on lead quality shapes every round of optimisation.')],
- 'proof': ['cs-zee-real-estate'],
+ 'proof': ['cs-fairmont', 'cs-zee-real-estate', 'cs-unicorn-bakes'],
  'roas': False,
  'related': ['svc-meta-ads', 'svc-performance', 'svc-consulting'],
  'faq': [
@@ -172,7 +172,7 @@ SERVICE_PAGES = [
  'steps': [('Strategy', 'We agree on your audience, voice and the content pillars to post around.'),
            ('Create', 'I plan the calendar, write the scripts and coordinate shoots or creators.'),
            ('Grow', 'We track what works and do more of it each month.')],
- 'proof': ['cs-theworldstories', 'cs-unicorn-bakes'],
+ 'proof': ['cs-theworldstories', 'cs-unicorn-bakes', 'cs-content-planning'],
  'roas': False,
  'related': ['svc-content', 'svc-meta-ads', 'svc-consulting'],
  'faq': [
@@ -208,7 +208,7 @@ SERVICE_PAGES = [
  'steps': [('Plan', 'Strategy, pillars and a calendar agreed for the month.'),
            ('Script and shoot', 'Scripts written, shoots coordinated, editors briefed.'),
            ('Publish and learn', 'Content goes live, and results shape the next month’s plan.')],
- 'proof': ['cs-zee-real-estate', 'cs-theworldstories'],
+ 'proof': ['cs-content-planning', 'cs-zee-real-estate', 'cs-dr-sara'],
  'roas': False,
  'related': ['svc-social-media', 'svc-meta-ads', 'svc-performance'],
  'faq': [
@@ -243,7 +243,7 @@ SERVICE_PAGES = [
  'steps': [('Listen', 'We talk through your business, goals, numbers and current marketing.'),
            ('Review', 'I review your accounts, pages and funnel.'),
            ('Recommend', 'You get clear recommendations and a prioritised plan.')],
- 'proof': ['cs-zee-real-estate'],
+ 'proof': ['cs-zee-real-estate', 'cs-unicorn-bakes', 'cs-fairmont'],
  'roas': False,
  'related': ['svc-performance', 'svc-meta-ads', 'svc-lead-generation'],
  'faq': [
@@ -285,7 +285,7 @@ SERVICE_PAGES = [
  'steps': [('Check the demand', 'I look at what people search for and what it costs before any budget is spent.'),
            ('Build and track', 'Campaigns, ads, landing pages and tracking set up for one clear goal.'),
            ('Optimise and report', 'Budget moves to what brings enquiries, and you get a clear report.')],
- 'proof': ['cs-zee-real-estate', 'cs-unicorn-bakes'],
+ 'proof': ['cs-zee-real-estate', 'cs-fairmont', 'cs-theglodoc'],
  'roas': False,
  'related': ['svc-meta-ads', 'svc-performance', 'svc-seo'],
  'faq': [
@@ -328,7 +328,7 @@ SERVICE_PAGES = [
  'steps': [('Audit', 'I check your site, your Google presence and the searches that matter, and list what to fix first.'),
            ('Fix and build', 'Technical fixes and page improvements first, then new pages and content.'),
            ('Grow and report', 'Steady monthly work and a clear report on what moved and what comes next.')],
- 'proof': ['cs-theworldstories', 'cs-unicorn-bakes'],
+ 'proof': ['cs-brandvo-website', 'cs-theworldstories', 'cs-theglodoc'],
  'roas': False,
  'related': ['svc-google-ads', 'svc-content', 'svc-consulting'],
  'faq': [
@@ -338,6 +338,48 @@ SERVICE_PAGES = [
    ('Do you do WordPress SEO?', 'Yes. Most SEO work applies directly to WordPress, and I also manage WordPress websites.'),
    ('Do you build links?', 'Only genuine ones: directories, partners, suppliers and press. I don’t buy links or use link networks, because they put your site at risk.'),
    ('How much does SEO cost?', 'It depends on the size of your site and how competitive your category is. After a first conversation I recommend a starting scope and explain what it can realistically achieve.'),
+ ],
+},
+{
+ 'id': 'svc-influencer', 'slug': 'services/influencer-marketing', 'crumb': 'Influencer Marketing',
+ 'name': 'Influencer Marketing',
+ 'seo_title': 'Influencer Marketing in Dubai | Abhishek Prakash',
+ 'desc': 'Influencer marketing in Dubai run by someone who was a creator first: finding the right people, clear briefs, permits checked and results you can count.',
+ 'pill': 'Service · Influencer marketing',
+ 'h1': 'Influencer marketing in Dubai, <span class="ghost">run by a former creator.</span>',
+ 'lead': 'I spent seven years on the creator’s side, growing a travel page to 3.2 million followers. So I know what a good collaboration looks like from there, and why so many paid posts feel like paid posts.',
+ 'problems': [
+   ('Chosen by follower count', 'A big number says little about whether those people live near you or buy what you sell.'),
+   ('A script nobody would say', 'Followers notice when a creator reads out brand copy. The brief should give facts and leave the voice to them.'),
+   ('One post, then silence', 'A single mention fades in a day. A few posts, plus the right to run the best one as an ad, goes further.'),
+   ('No way to tell what it did', 'Without a code, a link or a WhatsApp message to count, all you have is a screenshot of views.'),
+ ],
+ 'local_h': 'Working with creators <span class="ghost">in the UAE.</span>',
+ 'local': ['The UAE has far more creators than your business has use for. I look at where their audience lives, who replies in the comments and what they have promoted lately, before I look at price.',
+           'Promotional posts in the UAE also come with rules, and creators need an advertiser permit. I ask for the permit number before anything is agreed. <a class="v link" href="https://www.pinsentmasons.com/out-law/news/uae-influencer-licence-deadline-looms" target="_blank" rel="noopener">Here is how the permit works.</a>',
+           'At Unicorn Bakes in Kerala I found, onboarded and managed the local influencers myself, alongside the ads and the content calendar. The market is different here, but the job is the same: the right few people, briefed properly.'],
+ 'incl_h': 'What you get.',
+ 'incl_p': 'From a shortlist to a report, with one person to talk to.',
+ 'incl': [
+   ('users', 'A shortlist with reasons', 'Creators matched to your customers, area and budget, and why each one is on the list.'),
+   ('chat', 'Outreach and terms', 'First contact, fees, dates, usage rights and permit numbers agreed in writing.'),
+   ('pen', 'A brief creators can use', 'What to show, what must be said, what to avoid. One page.'),
+   ('cal', 'A posting plan', 'Dates that fit your launch, your stock and your other content.'),
+   ('megaphone', 'The best posts as ads', 'With the creator’s agreement, strong posts become Meta Ads.'),
+   ('chart', 'A plain report', 'Reach, messages, code use and cost per enquiry, side by side.'),
+ ],
+ 'for': ['Restaurants, salons, clinics and shops that need people nearby', 'Brands launching a product in the UAE', 'Businesses that tried influencers once and weren’t sure it worked'],
+ 'steps': [('Decide what it’s for', 'Footfall, orders, content you can reuse, or awareness. Each needs different creators.'),
+           ('Pick and brief', 'You approve the shortlist, I handle the messages, terms and briefs.'),
+           ('Post and count', 'I check every post against the brief and report what came back.')],
+ 'proof': ['cs-unicorn-bakes', 'cs-theworldstories', 'cs-content-planning'],
+ 'roas': False,
+ 'related': ['svc-social-media', 'svc-content', 'svc-meta-ads'],
+ 'faq': [
+   ('Do small creators work better than famous ones?', 'For a local business, often. A few thousand followers who live in your city can bring more visits than a million spread around the world. For a national launch the answer may be different.'),
+   ('What does an influencer cost in Dubai?', 'Fees vary a lot with audience, format and how long you can use the content. I collect quotes for your shortlist, so you see real prices before deciding.'),
+   ('Do creators need a licence in the UAE?', 'People who post promotional content need an advertiser permit, and that includes posts made in exchange for free products or meals. I check it before we confirm anyone.'),
+   ('Can you guarantee sales?', 'No. I can promise a careful choice, a clear brief and honest numbers afterwards.'),
  ],
 },
 {
@@ -356,7 +398,7 @@ SERVICE_PAGES = [
  ],
  'local_h': 'Landing pages <span class="ghost">for UAE visitors.</span>',
  'local': ['Visitors in Dubai compare quickly and prefer to message. A page here needs the price or a starting point, the location, proof, and a WhatsApp button they can reach with a thumb.',
-           'I design and build websites as well as run ads, so I see both halves of the problem. Three sites I designed and built are live and written up as case studies, and this website is my own work too: self-hosted fonts, light pages and event tracking on every enquiry path.'],
+           'I design and build websites as well as run ads, so I see both halves of the problem. The sites I’ve made are live and written up as case studies, and this website is my own work too: self-hosted fonts, light pages and event tracking on every enquiry path.'],
  'incl_h': 'What’s included <span class="ghost">in website optimisation.</span>',
  'incl_p': 'One landing page, or the pages that matter most on your current site.',
  'incl': [
@@ -371,7 +413,7 @@ SERVICE_PAGES = [
  'steps': [('Measure', 'I check tracking, speed and where people leave.'),
            ('Rebuild', 'New message, layout and enquiry path, designed for mobile first.'),
            ('Compare', 'We look at enquiries before and after, and improve the weakest step.')],
- 'proof': ['cs-theglodoc', 'cs-brandvo-website', 'cs-thudakkam-website'],
+ 'proof': ['cs-dr-sara', 'cs-theglodoc', 'cs-thudakkam-website'],
  'roas': False,
  'related': ['svc-meta-ads', 'svc-google-ads', 'svc-seo'],
  'faq': [
@@ -379,95 +421,6 @@ SERVICE_PAGES = [
    ('Do you work with WordPress?', 'Yes. I improve and manage WordPress websites. If your site uses another platform, tell me which one and I’ll say honestly whether I’m the right person.'),
    ('Can you guarantee a conversion rate?', 'No. The offer, price and traffic all affect it. I can promise clear tracking, sensible changes and an honest comparison.'),
    ('Can you write the copy too?', 'Yes. Copy is most of the work. I write in English, and your team or a translator can adapt it for Arabic.'),
- ],
-},
-]
-
-# ---------------------------------------------------------------- case studies
-CASE_STUDIES = [
-{
- 'id': 'cs-theworldstories', 'slug': 'case-studies/theworldstories', 'crumb': '@TheWorldStories',
- 'industry': 'Travel media · Twitter',
- 'summary': 'I started the page in 2011 with no budget or team, posted every day around destinations and travel photography, and grew it organically, without paid ads.',
- 'result': '3.21M followers and 60.3K tweets, recorded by the Internet Archive on 26 July 2017. The most-followed travel page on Twitter in 2016.',
- 'name': '@TheWorldStories', 'years': '2011 – 2018', 'where': 'Twitter · worldwide audience', 'role': 'Creator and sole manager',
- 'channels': 'Twitter, organic content', 'logo': None,
- 'seo_title': 'Case Study: Growing @TheWorldStories to 3.2M Followers',
- 'desc': 'How Abhishek Prakash built @TheWorldStories, a travel page on Twitter, from scratch to 3.21M followers, with the archived proof and the lessons for brands.',
- 'excerpt': 'A travel page on Twitter, started from scratch in 2011 and grown to 3.21M followers by 2017.',
- 'h1': '@TheWorldStories: <span class="ghost">from zero to 3.2M followers on Twitter.</span>',
- 'lead': 'Before I worked in marketing, I built a travel page on Twitter from scratch. It grew to over 3.2 million followers and taught me how audiences really grow.',
- 'parts': [
-  ('Project overview', '''<p>In 2011 I created @TheWorldStories, a travel page on Twitter built around beautiful destinations and photography. I ran it on my own until 2018: choosing the content, posting, and answering the audience. This is my own work, not a team result.</p>'''),
-  ('The challenge', '''<p>There was no brand, no budget and no team. A new page starts with nobody watching, on a platform where thousands of accounts share similar photos. The question was simple: why would someone follow this page, and stay?</p>'''),
-  ('Strategy', '''<ul>
-<li><strong>One theme, never diluted.</strong> Travel destinations and photography only, so a new visitor knew in seconds what they would get by following.</li>
-<li><strong>Organic growth only.</strong> No paid advertising. Every follower had to come from a post somebody shared or a profile they chose to visit.</li>
-<li><strong>Audience first.</strong> The page gave people something worth sharing before it ever asked them for anything.</li>
-</ul>'''),
-  ('Execution', '''<div class="cs-cols">
-<div><h3>Content strategy</h3><p>A steady stream of destinations and photography around one clear theme, posted every day.</p></div>
-<div><h3>Creative direction</h3><p>I chose every image and wrote every post, which kept the look and the voice consistent.</p></div>
-<div><h3>Audience engagement</h3><p>I studied which posts made people stop, share and follow, and did more of what worked.</p></div>
-<div><h3>Social media management</h3><p>I planned, published and managed the page myself, and learned how the algorithm rewarded engagement.</p></div>
-</div>'''),
-  ('Results', '''<div class="cs-nums"><div><b>3.21M</b><span>followers, archived 26 July 2017</span></div><div><b>60.3K</b><span>tweets published</span></div><div><b>AED 0</b><span>spent on advertising</span></div></div>
-<p>In 2016 it was the most-followed travel page on Twitter. The account was suspended in Twitter’s 2018 purge, so the archive is the record that remains.</p>
-<p><strong>What brands can take from it:</strong> audience comes before selling, consistency compounds, and what people share tells you what they want. These lessons shape how I plan <a href="@svc-social-media">social media marketing</a> and <a href="@svc-content">content strategy</a> today.</p>'''),
- ],
-},
-{
- 'id': 'cs-unicorn-bakes', 'slug': 'case-studies/unicorn-bakes', 'crumb': 'Unicorn Bakes',
- 'industry': 'Customised cakes &amp; pastries',
- 'summary': 'Four years running everything online for a cake shop in Payyanur: Meta Ads, content strategy and the content calendar, product shoots, and collaborations with local influencers.',
- 'result': 'Helped make Unicorn Bakes one of the leading customised cake shops in its town. Sales figures stay with the business.',
- 'name': 'Unicorn Bakes', 'years': '2020 – 2024', 'where': 'Payyanur, Kannur, Kerala', 'role': 'Digital marketing and social media lead',
- 'channels': 'Meta Ads, Instagram, Facebook, influencers', 'logo': 'unicorn-bakes',
- 'seo_title': 'Case Study: Unicorn Bakes, Payyanur | Abhishek Prakash',
- 'desc': 'How Abhishek Prakash ran Meta Ads, social media and influencer marketing for Unicorn Bakes, a customised cake shop in Payyanur, Kerala, from 2020 to 2024.',
- 'excerpt': 'Meta Ads, content and influencer marketing for a customised cake and pastry shop in Payyanur.',
- 'h1': 'Unicorn Bakes: <span class="ghost">growing a Payyanur cake shop online.</span>',
- 'lead': 'From 2020 to 2024 I handled the complete digital marketing and social media growth for Unicorn Bakes, a customised cake and pastry business in Payyanur, Kannur.',
- 'parts': [
-  ('Project overview', '''<p>Unicorn Bakes is a customised cake and pastry business in Payyanur, in Kannur district. From 2020 to 2024 I was responsible for its complete digital marketing: Meta advertising, social media content, creative campaigns and influencer marketing.</p>'''),
-  ('Business challenge', '''<p>A customised cake is a visual, local purchase tied to a date. Nobody can put it in a basket: customers need to see the work, trust the baker, then describe what they want in a message or a call. In a small town, the shop also had to stay in people’s minds between one birthday and the next.</p>'''),
-  ('Marketing strategy', '''<p>Show the cakes to people nearby, and make asking for one easy.</p>
-<ol class="flow"><li><b>Sees a cake</b><span>Reels, posts and Meta Ads on Facebook and Instagram</span></li><li><b>Sends a message</b><span>Asks about the design, size and date</span></li><li><b>Orders</b><span>The shop confirms and bakes</span></li><li><b>Remembers</b><span>Regular content until the next occasion</span></li></ol>'''),
-  ('Execution', '''<div class="cs-cols">
-<div><h3>Customised cake promotions</h3><p>Meta Ads campaigns for customer acquisition and sales, planned and run by me.</p></div>
-<div><h3>Creative campaigns</h3><p>Concepts for ads and posts that put the cake itself first, and coordinated product shoots.</p></div>
-<div><h3>Social media marketing</h3><p>The full content strategy and calendar across Instagram and Facebook.</p></div>
-<div><h3>Brand development</h3><p>Local influencers found, onboarded and managed, and one consistent online presence for the brand.</p></div>
-</div>'''),
-  ('Results', '''<p class="cs-quote">Over four years, the marketing helped make Unicorn Bakes one of the leading customised cake shops in its town, and contributed to business growth and increased sales.</p>
-<p>Sales figures belong to the business, so the result is described in words here.</p>
-<p><strong>What other local businesses can take from it:</strong> for visual products, Instagram content and Meta Ads work best together, local influencers put a small brand in front of the right people quickly, and a steady calendar keeps you in mind between occasions.</p>
-<p>Running a food business? See <a href="@ind-restaurants">restaurant and café marketing in Dubai</a> or <a href="@kannur">digital marketing in Kannur</a>.</p>'''),
- ],
-},
-{
- 'id': 'cs-zee-real-estate', 'slug': 'case-studies/zee-real-estate', 'crumb': 'Zee Real Estate & Modus D3',
- 'industry': 'Real estate · design agency',
- 'summary': 'Set the marketing direction for a Dubai real estate company and its in-house design agency, Modus D3: strategy for several brands, real estate campaigns, video scripts, content calendars and a team of video editors.',
- 'name': 'Zee Real Estate & Modus D3', 'years': 'Aug – Oct 2026', 'where': 'Dubai, UAE', 'role': 'Head of Marketing',
- 'channels': 'Content, video, Meta Ads, real estate campaigns', 'logo': 'zee-real-estate',
- 'seo_title': 'Case Study: Zee Real Estate & Modus D3, Dubai',
- 'desc': 'Abhishek Prakash’s work as Head of Marketing at Zee Real Estate and its in-house design agency Modus D3 in Dubai: content, video and real estate campaigns.',
- 'excerpt': 'Head of Marketing for a Dubai real estate company and its in-house design agency.',
- 'h1': 'Zee Real Estate &amp; Modus D3: <span class="ghost">leading marketing for multiple brands.</span>',
- 'lead': 'From August to October 2026 I was Head of Marketing at Zee Real Estate in Dubai and its in-house design agency, Modus D3, managing marketing and content across several businesses.',
- 'parts': [
-  ('Project overview', '''<p>Zee Real Estate is a Dubai real estate company. Modus D3 (Modus D3 Advertising Agency L.L.C) is its in-house design agency for advertising, branding, videography and digital publication. From August to October 2026 I was Head of Marketing, setting the marketing and content direction for several businesses at once.</p>'''),
-  ('Business challenge', '''<p>Property, design and the group’s other businesses speak to different customers, but shared one creative team. Each brand needed its own voice and a regular flow of content, without the projects slowing each other down.</p>'''),
-  ('Marketing strategy', '''<p>One plan per brand, one production line for all of them.</p>
-<ol class="flow"><li><b>Direction</b><span>A content strategy for each brand and industry</span></li><li><b>Script</b><span>Video scripts and creative concepts</span></li><li><b>Production</b><span>Modus D3 team and video editors</span></li><li><b>Campaign</b><span>Real estate marketing and property promotion</span></li></ol>'''),
-  ('Execution', '''<div class="cs-cols">
-<div><h3>What I did</h3><ul><li>Managed digital marketing for multiple businesses</li><li>Developed content strategies for different industries</li><li>Wrote video scripts and creative concepts</li><li>Planned the social media content calendars</li><li>Built strategies for awareness, engagement and lead generation</li><li>Ran real estate marketing and property promotion campaigns</li></ul></div>
-<div><h3>What was team work</h3><p>The Modus D3 team and video editors produced the work. I planned, scripted, coordinated and oversaw it through to the final cut.</p></div>
-</div>'''),
-  ('Results', '''<p class="cs-quote">Several brands, one creative team, and a shared calendar and production process that kept content and campaigns moving.</p>
-<p><strong>What it means if you’re hiring or working with me:</strong> I can direct a creative team as well as run campaigns myself, I know how Dubai property is marketed from the inside, and I can keep several brands consistent at once.</p>
-<p>See <a href="@ind-real-estate">real estate marketing in Dubai</a>, <a href="@svc-content">content strategy</a> or <a href="@svc-lead-generation">lead generation</a>.</p>'''),
  ],
 },
 ]
@@ -552,10 +505,10 @@ KANNUR_PAGES = [
  'id': 'kn-meta-ads', 'slug': 'meta-ads-expert-kannur', 'crumb': 'Meta Ads in Kannur', 'kannur': True,
  'name': 'Meta Ads in Kannur',
  'seo_title': 'Meta Ads Expert in Kannur | Facebook & Instagram Ads',
- 'desc': 'Meta Ads for Kannur businesses: Facebook and Instagram ads for leads, sales and WhatsApp enquiries. An average 10–15X ROAS across the brands I manage.',
+ 'desc': 'Meta Ads for Kannur businesses: Facebook and Instagram ads for leads, sales and WhatsApp enquiries, from the marketer behind Unicorn Bakes in Payyanur.',
  'pill': 'Kannur · Meta Ads',
  'h1': 'Meta Ads expert in Kannur <span class="ghost">for Facebook and Instagram.</span>',
- 'lead': 'Meta Ads are where most of my results come from. For Kannur businesses I run Facebook and Instagram campaigns that bring local enquiries, WhatsApp messages and sales, and I optimise them every week.',
+ 'lead': 'Meta Ads are the work I know best. For Kannur businesses I run Facebook and Instagram campaigns that bring local enquiries, WhatsApp messages and sales, and I optimise them every week.',
  'local_h': 'Meta Ads for Kannur, <span class="ghost">and for the Gulf.</span>',
  'local': ['A Kannur campaign can target people within a few kilometres of your shop, across the district, or Malayalis in the UAE and other Gulf countries, all from one account. For property, weddings and gifting, that Gulf audience is often where the buying decision is made.',
            'Click-to-WhatsApp ads suit Kannur businesses well because customers already prefer to message. I set up the campaigns, the ad concepts and the tracking, so you can see which ads bring real enquiries.'],
@@ -578,7 +531,7 @@ KANNUR_PAGES = [
  'related': ['kn-social', 'kn-seo', 'kn-google-ads'],
  'faq': [
    ('What budget do Meta Ads need in Kannur?', 'It depends on your offer and goal. Local campaigns can start small; after a first conversation I recommend a starting budget and explain what it can realistically achieve.'),
-   ('What ROAS can I expect?', 'Across the brands I manage, Meta Ads average a 10–15X return on ad spend. That is an average, not a promise; your result depends on your product, offer, budget and market.'),
+   ('What ROAS can I expect?', 'It depends on your margin, offer, budget and market, so I won’t promise a number before I’ve seen yours. As one example, the campaigns I ran for Unicorn Bakes, a cake shop in Kerala, returned 10–15X, and those for Fairmont, a consultancy in Dubai, returned 13X.'),
    ('Can ads reach Kerala families in the UAE?', 'Yes. One campaign can target Kannur and Malayali audiences in the UAE and other Gulf countries, which helps property, wedding and gifting businesses.'),
    ('Do you make the ad creatives?', 'I develop the creative concepts and write the video scripts. Filming and editing are done by your team, a videographer or editors I coordinate.'),
    ('Can you take over an existing ad account?', 'Yes. I start with a review of what has run so far, keep what works and fix tracking or structure problems before scaling.'),
@@ -628,20 +581,19 @@ KANNUR_PAGES = [
 WEB_PROJECTS = [
 {
  'id': 'cs-theglodoc', 'slug': 'case-studies/theglodoc-website', 'crumb': 'THEGLODOC website', 'kind': 'web',
- 'name': 'THEGLODOC website', 'years': '2026', 'where': 'Kannur, Kerala', 'role': 'Website design and build',
+ 'name': 'THEGLODOC website', 'years': '2026', 'where': 'Kannur, Kerala', 'role': 'Design and build', 'kind_label': 'Website I designed and built', 'industry': 'Website',
  'channels': 'Brand partnerships, health education, YouTube and Instagram', 'facts_label': 'Built for',
- 'url': 'https://theglodoc.in/', 'domain': 'theglodoc.in', 'shot': 'site-theglodoc',
- 'shot_alt': 'Home page of theglodoc.in, the website for Dr. Athmika Prakash',
+ 'url': 'https://theglodoc.in/', 'domain': 'theglodoc.in', 'shot': 'site-theglodoc-3', 'thumb': 'site-theglodoc-3', 'wide': True,
  'seo_title': 'Website Case Study: THEGLODOC (theglodoc.in)',
  'desc': 'Abhishek Prakash designed and built theglodoc.in for Dr. Athmika Prakash, a doctor and health creator in Kannur: a site for brand collabs and health education.',
  'excerpt': 'A personal website for a Kannur doctor and health creator, built to win brand collaborations and share health education.',
  'h1': 'THEGLODOC: <span class="ghost">a website for a doctor who creates content.</span>',
  'lead': 'I designed and built theglodoc.in for Dr. Athmika Prakash, a doctor and certified consultant medical cosmetologist in Kannur who makes health education videos on Instagram and YouTube.',
  'parts': [
-  ('Project overview', '''<p>THEGLODOC is the health education and brand collaboration work of Dr. Athmika Prakash, a BHMS doctor in Kannur, Kerala. She posts short videos about women’s health, gut health, skin and hair as <strong>@the.glodoc</strong>. I designed and built the website. The health content, the videos and the brand collaborations are Dr. Athmika’s own work.</p>'''),
-  ('The challenge', '''<p>Two visitors arrive with different questions. A brand wants to see quickly who she is, what she talks about and how a collaboration works. A follower wants to learn more, and needs to know the advice comes from a qualified doctor.</p>'''),
-  ('Strategy', '''<ul><li>Make the next step obvious for a brand: see the work, read the media kit, send a brief.</li><li>Treat trust as the product: qualifications, a disclaimer and an editorial policy from day one.</li><li>Give each health topic its own page, so people and search engines have a clear place to land.</li></ul>'''),
-  ('Execution', '''<ul>
+  ('text', 'The project', '''<p>THEGLODOC is the health education and brand collaboration work of Dr. Athmika Prakash, a BHMS doctor in Kannur, Kerala. She posts short videos about women’s health, gut health, skin and hair as <strong>@the.glodoc</strong>. I designed and built the website. The health content, the videos and the brand collaborations are Dr. Athmika’s own work.</p>'''),
+  ('text', 'The challenge', '''<p>Two visitors arrive with different questions. A brand wants to see quickly who she is, what she talks about and how a collaboration works. A follower wants to learn more, and needs to know the advice comes from a qualified doctor.</p>'''),
+  ('text', 'What I aimed for', '''<ul><li>Make the next step obvious for a brand: see the work, read the media kit, send a brief.</li><li>Treat trust as the product: qualifications, a disclaimer and an editorial policy from day one.</li><li>Give each health topic its own page, so people and search engines have a clear place to land.</li></ul>'''),
+  ('text', 'What I built', '''<ul>
 <li><strong>Home page:</strong> who she is, her qualifications and where she posts, with a clear “Book a Paid Collab” button</li>
 <li><strong>Brand partnerships:</strong> the formats she offers, how a collab works and an enquiry section</li>
 <li><strong>Media kit:</strong> a downloadable PDF and an online version</li>
@@ -649,25 +601,25 @@ WEB_PROJECTS = [
 <li><strong>Trust pages:</strong> an editorial policy, a medical disclaimer, a privacy policy, terms of use, and a paid-partnership label on sponsored work</li>
 <li><strong>Search set-up:</strong> an XML sitemap, structured data and a social share card</li>
 </ul>'''),
-  ('Results', '''<p>The site is live and gives brands and followers separate, clear paths. See it at <a href="https://theglodoc.in/" target="_blank" rel="noopener">theglodoc.in</a>.</p>'''),
+  ('text', 'Where it stands', '''<p>The site is live and gives brands and followers separate, clear paths. See it at <a href="https://theglodoc.in/" target="_blank" rel="noopener">theglodoc.in</a>.</p>'''),
+  ('text', 'What I took from it', '''<p>Two audiences can share one site if the first screen sends each of them somewhere. And for health content, the editorial policy does more for trust than any design choice.</p>'''),
  ],
 },
 {
  'id': 'cs-brandvo-website', 'slug': 'case-studies/brandvo-digital-website', 'crumb': 'Brandvo Digital website', 'kind': 'web',
- 'name': 'Brandvo Digital Co. website', 'years': '2026', 'where': 'Payyanur, Kannur, Kerala', 'role': 'Website design and build',
+ 'name': 'Brandvo Digital Co. website', 'years': '2026', 'where': 'Payyanur, Kannur, Kerala', 'role': 'Design and build', 'kind_label': 'Website I designed and built', 'industry': 'Website',
  'channels': 'Agency services, local SEO pages, lead enquiries', 'facts_label': 'Built for',
- 'url': 'https://brandvodigital.com/', 'domain': 'brandvodigital.com', 'shot': 'site-brandvo-digital',
- 'shot_alt': 'Home page of brandvodigital.com, the website for Brandvo Digital Co.',
+ 'url': 'https://brandvodigital.com/', 'domain': 'brandvodigital.com', 'shot': 'site-brandvo-digital-3', 'thumb': 'site-brandvo-digital-3', 'wide': True,
  'seo_title': 'Website Case Study: Brandvo Digital Co. (Payyanur)',
  'desc': 'Abhishek Prakash designed and built brandvodigital.com for Brandvo Digital Co., a Payyanur agency: service, industry and Kerala location pages built for enquiries.',
  'excerpt': 'An agency website for a Payyanur digital marketing company, with service, industry and Kerala location pages built to bring in enquiries.',
  'h1': 'Brandvo Digital Co.: <span class="ghost">an agency website built for local search.</span>',
  'lead': 'I designed and built brandvodigital.com for Brandvo Digital Co., a digital marketing and creative agency based in Payyanur, Kerala.',
  'parts': [
-  ('Project overview', '''<p>Brandvo Digital Co. is a digital marketing and creative agency in Payyanur, Kannur, working with businesses across Kerala. I designed and built its website. The agency’s client work, testimonials and figures shown on the site belong to Brandvo Digital Co. and its team.</p>'''),
-  ('The challenge', '''<p>An agency is judged by its own website first. This one had to look premium, explain a long list of services clearly, and turn visitors into strategy calls.</p>'''),
-  ('Strategy', '''<ul><li>One page per service, industry and town, because search engines match a page to a search, not a whole website.</li><li>People and process on the home page, because clients buy from people they can see.</li><li>Contact one tap away on mobile, especially WhatsApp.</li></ul>'''),
-  ('Execution', '''<ul>
+  ('text', 'The project', '''<p>Brandvo Digital Co. is a digital marketing and creative agency in Payyanur, Kannur, working with businesses across Kerala. I designed and built its website. The agency’s client work, testimonials and figures shown on the site belong to Brandvo Digital Co. and its team.</p>'''),
+  ('text', 'The challenge', '''<p>An agency is judged by its own website first. This one had to look premium, explain a long list of services clearly, and turn visitors into strategy calls.</p>'''),
+  ('text', 'What I aimed for', '''<ul><li>One page per service, industry and town, because search engines match a page to a search, not a whole website.</li><li>People and process on the home page, because clients buy from people they can see.</li><li>Contact one tap away on mobile, especially WhatsApp.</li></ul>'''),
+  ('text', 'What I built', '''<ul>
 <li><strong>Home page:</strong> what the agency does, the team, a five-step process, client testimonials and a contact form that asks which service the visitor needs</li>
 <li><strong>Service pages:</strong> social media marketing, Meta Ads, performance marketing, lead generation, SEO, local SEO, website design and branding</li>
 <li><strong>Industry pages:</strong> real estate, healthcare, beauty and salons, and food and restaurants</li>
@@ -675,25 +627,25 @@ WEB_PROJECTS = [
 <li><strong>Proof and content:</strong> a Unicorn Bakes case study and a blog</li>
 <li><strong>Contact and search set-up:</strong> phone, email and WhatsApp on every page, structured data and an XML sitemap</li>
 </ul>'''),
-  ('Results', '''<p>The site is live, with a dedicated page for each service, industry and location the agency covers. See it at <a href="https://brandvodigital.com/" target="_blank" rel="noopener">brandvodigital.com</a>, or read my <a href="@cs-unicorn-bakes">Unicorn Bakes case study</a>.</p>'''),
+  ('text', 'Where it stands', '''<p>The site is live, with a dedicated page for each service, industry and location the agency covers. See it at <a href="https://brandvodigital.com/" target="_blank" rel="noopener">brandvodigital.com</a>, or read my <a href="@cs-unicorn-bakes">Unicorn Bakes case study</a>.</p>'''),
+  ('text', 'What I took from it', '''<p>A page for each service and town only helps if it says something the other pages don’t. Each one needs its own facts, not the same paragraph with the town changed.</p>'''),
  ],
 },
 {
  'id': 'cs-thudakkam-website', 'slug': 'case-studies/thudakkam-website', 'crumb': 'Thudakkam website', 'kind': 'web',
- 'name': 'Thudakkam Matrimony website', 'years': '2026', 'where': 'Kerala', 'role': 'Website design and build',
+ 'name': 'Thudakkam Matrimony website', 'years': '2026', 'where': 'Kerala', 'role': 'Design and build', 'kind_label': 'Website I designed and built', 'industry': 'Website',
  'channels': 'Free sign-ups from Malayalis, families and marriage brokers', 'facts_label': 'Built for',
- 'url': 'https://thudakkam.in/', 'domain': 'thudakkam.in', 'shot': 'site-thudakkam-2',
- 'shot_alt': 'Home page of thudakkam.in, the website for Thudakkam Matrimony',
+ 'url': 'https://thudakkam.in/', 'domain': 'thudakkam.in', 'shot': 'site-thudakkam-3', 'thumb': 'site-thudakkam-3', 'wide': True,
  'seo_title': 'Website Case Study: Thudakkam Matrimony (thudakkam.in)',
  'desc': 'Abhishek Prakash designed and built thudakkam.in for Thudakkam Matrimony, a Kerala matrimony site with match search, built around privacy and trust.',
  'excerpt': 'A website for a Kerala matrimony platform, with a match search on the first screen, built around privacy, trust and free sign-ups.',
  'h1': 'Thudakkam Matrimony: <span class="ghost">a matrimony website built on trust.</span>',
  'lead': 'I designed and built thudakkam.in, the website for Thudakkam Matrimony, a matrimony platform for Malayalis of every religion and community.',
  'parts': [
-  ('Project overview', '''<p>Thudakkam means “beginning” in Malayalam. It is a matrimony platform for Malayalis of every religion and community, where the team checks every profile and no one can contact you until you both say yes. I designed and built the website. The matrimony service and its member community belong to Thudakkam.</p>'''),
-  ('The challenge', '''<p>In Kerala, finding a partner is usually a family affair, and people are careful about who sees their details. The website had to earn that trust in a few seconds and make signing up feel safe and simple.</p>'''),
-  ('Strategy', '''<ul><li>Lead with how members are protected, not with features.</li><li>Let visitors try the product straight away: a search on the first screen.</li><li>Give the person, their parents and a marriage broker their own clear next step.</li></ul>'''),
-  ('Execution', '''<ul>
+  ('text', 'The project', '''<p>Thudakkam means “beginning” in Malayalam. It is a matrimony platform for Malayalis of every religion and community, where the team checks every profile and no one can contact you until you both say yes. I designed and built the website. The matrimony service and its member community belong to Thudakkam.</p>'''),
+  ('text', 'The challenge', '''<p>In Kerala, finding a partner is usually a family affair, and people are careful about who sees their details. The website had to earn that trust in a few seconds and make signing up feel safe and simple.</p>'''),
+  ('text', 'What I aimed for', '''<ul><li>Lead with how members are protected, not with features.</li><li>Let visitors try the product straight away: a search on the first screen.</li><li>Give the person, their parents and a marriage broker their own clear next step.</li></ul>'''),
+  ('text', 'What I built', '''<ul>
 <li><strong>First screen:</strong> a full-width photo of a couple in traditional Kerala dress by the backwaters, with the promise written over it</li>
 <li><strong>Match search:</strong> age, religion and city or town, then “Find matches”, with checked profiles, mutual contact and free registration right below</li>
 <li><strong>How it works:</strong> four steps, from creating a profile to a private chat that opens only when an interest is accepted</li>
@@ -701,7 +653,54 @@ WEB_PROJECTS = [
 <li><strong>Every faith and tradition:</strong> a section that makes clear each family sets its own preferences</li>
 <li><strong>Answers early:</strong> an FAQ on who can join, profile checks and cost, plus help, terms and privacy pages</li>
 </ul>'''),
-  ('Results', '''<p>The redesigned site is live, with search on the first screen and separate paths for individuals, parents and brokers. See it at <a href="https://thudakkam.in/" target="_blank" rel="noopener">thudakkam.in</a>.</p>'''),
+  ('text', 'Where it stands', '''<p>The redesigned site is live, with search on the first screen and separate paths for individuals, parents and brokers. See it at <a href="https://thudakkam.in/" target="_blank" rel="noopener">thudakkam.in</a>.</p>'''),
+  ('text', 'What I took from it', '''<p>When people are nervous, explain the safeguards before the features. Letting them try a search first did the rest.</p>'''),
  ],
 },
+]
+
+
+# ---------------------------------------------------------------- /services page and home page: one entry per service
+# (id, name, what it does for the business, the problem, my approach, what you get, what we measure)
+SERVICE_INDEX = [
+ ('svc-meta-ads', 'Meta Ads', 'Reach people before they start searching.',
+  'You boost posts, the likes go up, and the phone stays quiet.',
+  'One goal, a tight audience, and several different ideas tested against each other. I write the ads as well as run them.',
+  ['Campaign plan and set-up', 'Ad concepts and video scripts', 'Weekly changes and a short report'], 'Cost per enquiry or sale, and return on ad spend'),
+ ('svc-google-ads', 'Google Ads', 'Be there when someone is ready to call.',
+  'You pay for clicks from people who were never going to buy.',
+  'Search campaigns for the words buyers use, a growing list of words to refuse, and a page that answers the search.',
+  ['Keyword and competitor research', 'Search and call campaigns', 'Call, form and WhatsApp tracking'], 'Cost per call, form and WhatsApp message'),
+ ('svc-performance', 'Performance marketing', 'One budget, moved to whatever works.',
+  'Meta, Google and the website are run by different people who each report good news.',
+  'I plan the channels as one path from first look to sale, and move money every week to the step that needs it.',
+  ['One plan across channels', 'Tracking you can trust', 'A budget reviewed weekly'], 'Cost per customer, not cost per click'),
+ ('svc-lead-generation', 'Lead generation', 'Enquiries your team can close.',
+  'Plenty of names in the sheet, and nobody picks up.',
+  'We agree what a good lead is first. Then the ad, the form and the WhatsApp questions filter for it.',
+  ['Campaign, form and landing page', 'Qualifying questions', 'Leads sent to your team right away'], 'Cost per qualified lead, and how many become customers'),
+ ('svc-social-media', 'Social media marketing', 'A page people trust before they message.',
+  'You post when someone remembers to, and it shows.',
+  'A few themes, a monthly calendar and reels with a reason to exist. I learned this by growing a page to 3.2 million followers.',
+  ['Content themes and calendar', 'Reel ideas, scripts and captions', 'Posting, comments and messages'], 'Saves, shares, profile visits and messages'),
+ ('svc-content', 'Content strategy and scripts', 'Something worth stopping for.',
+  'Good-looking videos that say nothing in the first three seconds.',
+  'I start from what customers ask, turn each question into a script, and brief the people who film and edit it.',
+  ['Content plan', 'Video scripts and shot lists', 'Briefs for shoots and editors'], 'Watch time, shares and enquiries per piece'),
+ ('svc-influencer', 'Influencer marketing', 'The right few people, briefed properly.',
+  'You paid for a big follower count and got a screenshot of views.',
+  'I check where a creator’s audience lives and how they respond, agree terms and permits, then write a brief they can use.',
+  ['Shortlist with reasons', 'Outreach, terms and briefs', 'Best posts reused as ads'], 'Visits, code use, messages and cost per enquiry'),
+ ('svc-seo', 'SEO', 'Get found without paying for every click.',
+  'Your site exists, but only people who know your name can find it.',
+  'Fix what stops Google reading the site, then give each real search its own useful page. It takes months, and I’ll say so.',
+  ['Technical fixes', 'Keyword map and page copy', 'Local SEO where you’re eligible'], 'Search impressions, clicks and enquiries'),
+ ('svc-web', 'Website optimisation', 'More from the visitors you already have.',
+  'You send paid traffic to a page that makes people work to contact you.',
+  'A clear message, a fast page on a phone and one obvious next step. I design and build sites too, and four of them are in my work.',
+  ['Page review and rewrite', 'Landing pages', 'Speed and form fixes'], 'Share of visitors who enquire, before and after'),
+ ('svc-consulting', 'Marketing consulting', 'A plan, when you don’t need a manager.',
+  'You pay for marketing already and can’t tell what’s working.',
+  'I look through your accounts, pages and numbers, and tell you what to keep, fix and stop, including when the answer isn’t me.',
+  ['Ad account and page audit', 'Written plan in priority order', 'Check-ins with your team'], 'Whether the plan got done, and what it changed'),
 ]
