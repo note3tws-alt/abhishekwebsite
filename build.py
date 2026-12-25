@@ -11,18 +11,20 @@ from posts import POSTS, DATE, DATE_LABEL
 def _card(p):
     return (f'<a class="post-card" href="@{p["id"]}"><span class="pc-cat">{p["category"]}</span>'
             f'<h3>{p["title"]}</h3><p>{p["excerpt"]}</p><span class="pc-meta">{p["read"]} · Read article {{{{i:arrow}}}}</span></a>')
-_blog_cards = ''.join(_card(p) for p in reversed(POSTS))  # newest first
+def _a_list(posts):
+    """Articles as a list of rows: home page and blog index."""
+    return '<div class="a-list">' + ''.join(f'<a href="@{p["id"]}"><span>{p["category"]}<br>{p["read"]}</span><div><b>{p["title"]}</b><p>{p["excerpt"]}</p></div>{{{{i:arrow}}}}</a>' for p in posts) + '</div>'
+_blog_cards = _a_list(reversed(POSTS))  # newest first
 _gen = f"""
 <!--PAGE:blog-->
-<section class="block page-hero">
+<section class="page-hero long">
   <div class="left">
     <div class="crumbs"><a href="@home">Home</a><span>/</span><span>Blog</span></div>
-    <span class="pill">Blog</span>
-    <h1>Digital marketing insights <span class="ghost">from Dubai and Kerala.</span></h1>
+    <h1>Notes on marketing <span class="ghost">in Dubai and Kerala.</span></h1>
   </div>
-  <div class="right"><p>Practical guides on Meta Ads, SEO, social media and local marketing for businesses in Dubai, Kannur, Kozhikode and across Kerala.</p></div>
+  <div class="right"><p>What Meta Ads cost, how Google decides who shows up, and what works locally. Written for the person who has to pay for it.</p></div>
 </section>
-<section class="block" style="border-top:0"><div class="post-grid">{_blog_cards}</div></section>
+<section class="block flush">{_blog_cards}</section>
 <!--/PAGE-->
 """
 # Contextual internal links at the end of each article (helps the location and service pages rank)
@@ -49,23 +51,21 @@ for _p in POSTS:
     _i = POSTS.index(_p); _others = [POSTS[(_i + k) % len(POSTS)] for k in (1, 2, 3)]  # rotate so every article gets inbound links
     _gen += f"""
 <!--PAGE:{_p['id']}-->
-<section class="block page-hero">
+<section class="page-hero long">
   <div class="left">
     <div class="crumbs"><a href="@home">Home</a><span>/</span><a href="@blog">Blog</a><span>/</span><span>{_p['category']}</span></div>
-    <span class="pill">{_p['category']}</span>
     <h1>{_p['h1']}</h1>
   </div>
   <div class="right">
-    <div class="byline"><span class="me-pic sm">{{{{photo:abhishek-headshot-sm}}}}</span><div><b>Abhishek Prakash</b><span>{_p.get('date_label', DATE_LABEL)} · {_p['read']}</span></div></div>
+    <div class="byline"><span class="me-pic sm">{{{{photo:abhishek-face}}}}</span><div><b>Abhishek Prakash</b><span>{_p.get('date_label', DATE_LABEL)} · {_p['read']}</span></div></div>
     <p>{_p['excerpt']}</p>
   </div>
 </section>
-<section class="block" style="border-top:0">
+<section class="block flush">
   <article class="article">{_p['body']}{_related(_p['id'])}
-    <div class="post-cta"><div><b>Want help with your marketing?</b><span>I reply within 24 hours, 7 days a week.</span></div><a class="btn btn-hot" href="@contact">Contact Me {{{{i:arrow}}}}</a></div>
+    <div class="post-cta"><div><b>Want help with your marketing?</b><span>Tell me what you sell. I reply within 24 hours.</span></div><a class="btn btn-hot" href="@contact#project">Discuss a project</a></div>
   </article>
 </section>
-<div class="gap"></div>
 <section class="block">
   <div class="split-head"><h2>More articles <span class="ghost">you might like.</span></h2><p class="muted"><a class="v link" href="@blog">See all articles</a></p></div>
   <div class="post-grid">{''.join(_card(o) for o in _others)}</div>
@@ -74,186 +74,308 @@ for _p in POSTS:
 """
 # ---- service pages and case studies (data in src/landing.py) ----
 from urllib.parse import quote as _q
-from landing import SERVICE_PAGES, CASE_STUDIES, ROAS_NOTE, KANNUR_PAGES, WEB_PROJECTS
+from landing import SERVICE_PAGES, ROAS_NOTE, KANNUR_PAGES, WEB_PROJECTS, SERVICE_INDEX
+from casework import CASE_STUDIES, IMG, TWS_FOLLOWERS, TWS_ARCHIVE, reels as _reels
+from industries import INDUSTRIES
+import profile_data as PROFILE
 MARKETING_CS = CASE_STUDIES
 CASE_STUDIES = CASE_STUDIES + WEB_PROJECTS   # website design case studies share the case-study template and URLs
 SERVICE_PAGES = SERVICE_PAGES + KANNUR_PAGES
 SVC_BY = {s['id']: s for s in SERVICE_PAGES}
 CS_BY = {c['id']: c for c in CASE_STUDIES}
+IND_BY = {d['id']: d for d in INDUSTRIES}
+MEASURE = {s[0]: s[6] for s in SERVICE_INDEX}
 def _faq_html(items):
-    return ('<div class="faq" style="border-top:0;padding-top:0"><div class="faq-list" style="margin-top:0">' +
-            ''.join(f'<details{" open" if i == 0 else ""}><summary><span class="q">Q{i+1}</span>{q}<span class="pm"></span></summary><div class="ans">{a}</div></details>'
-                    for i, (q, a) in enumerate(items)) + '</div></div>')
+    return '<div class="faq">' + ''.join(f'<details{" open" if i == 0 else ""}><summary>{q}<span class="pm"></span></summary><div class="ans">{a}</div></details>' for i, (q, a) in enumerate(items)) + '</div>'
+def _tile_cls(c): return 'th-tws' if c['id'] == 'cs-theworldstories' else 'th-tws th-lime'
+def _tile(c):
+    """Typographic tile for a project without pictures of its own. @TheWorldStories also gets its growth line, drawn from the archive counts."""
+    line = ''
+    if c['id'] == 'cs-theworldstories':
+        n = [int(t[:4]) + (int(t[4:6]) - 1) / 12 for t, _, _ in TWS_FOLLOWERS]
+        pts = 'L'.join(f'{(x - n[0]) / (n[-1] - n[0]) * 100:.1f} {100 - f / 3210000 * 100:.1f}' for x, (_, f, _) in zip(n, TWS_FOLLOWERS))
+        line = f'<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M{pts}"/></svg>'
+    return f'{line}<b>{c["tile"][0]}</b><small>{c["tile"][1]}</small>'
+def _thumb(c):
+    """Case-study picture, made only from real material: campaign work, reel covers, website screenshots or the archived follower count."""
+    if c.get('tile'): return f'<span class="ph-in {_tile_cls(c)}">{_tile(c)}</span>'
+    return f'<span class="ph-in{" site" if c["thumb"].startswith("site-") else ""}">{{{{photo:{c["thumb"]}|lazy}}}}</span>'
 def _cs_card(c):
-    return (f'<a class="post-card" href="@{c["id"]}"><span class="pc-cat">{c["years"]} · {c["where"]}</span>'
-            f'<h3>{c["name"]}</h3><p>{c["excerpt"]}</p><span class="pc-meta">{c["role"]} · Read case study {{{{i:arrow}}}}</span></a>')
-def _web_card(c):
-    return (f'<a class="post-card web-card" href="@{c["id"]}"><span class="web-shot">{{{{photo:{c["shot"]}}}}}</span>'
-            f'<span class="pc-cat">Website · {c["domain"]}</span>'
-            f'<h3>{c["name"]}</h3><p>{c["excerpt"]}</p><span class="pc-meta">{c["role"]} · Read case study {{{{i:arrow}}}}</span></a>')
+    return (f'<a class="post-card web-card" href="@{c["id"]}">{_thumb(c)}<span class="pc-cat">{c["kind_label"]}, {c["years"]}</span>'
+            f'<h3>{c["name"]}</h3><p>{c["excerpt"]}</p></a>')
+def _wa_link(text): return 'https://wa.me/971588615423?text=' + _q(text)
 for _s in SERVICE_PAGES:
-    _cells = ''.join(f'<div class="xcell">{{{{i:{ic}}}}}<h3>{h}</h3><p>{d}</p></div>' for ic, h, d in _s['incl'])
-    _steps = ''.join(f'<div class="step"><span class="n">{i+1}</span><h3>{h}</h3><p>{d}</p></div>' for i, (h, d) in enumerate(_s['steps']))
+    _cells = ''.join(f'<div class="xcell"><h3>{h}</h3><p>{d}</p></div>' for ic, h, d in _s['incl'])
+    _steps = ''.join(f'<div class="step"><h3>{h}</h3><p>{d}</p></div>' for h, d in _s['steps'])
     _for = ''.join(f'<li>{x}</li>' for x in _s['for'])
-    _roas = f'<div class="also">{{{{i:chart}}}}<span><b>About the ROAS figure:</b> {ROAS_NOTE}</span></div>' if _s['roas'] else ''
+    _roas = f'<p class="fine"><b>About the ROAS figure:</b> {ROAS_NOTE}</p>' if _s['roas'] else ''
     _rel = ' · '.join(f'<a class="v link" href="@{r}">{SVC_BY[r]["name"]}</a>' for r in _s['related'])
     _kn = _s.get('kannur')
     _crumb_mid = '<a href="@kannur">Kannur</a>' if _kn else '<a href="@services">Services</a>'
-    _areas = ('<span class="pill plain">All of Kannur district</span><a class="pill plain" href="@payyanur">Payyanur</a><a class="pill plain" href="@kozhikode">Kozhikode</a><a class="pill plain" href="@kerala">Anywhere in Kerala</a>'
-              if _kn else '<span class="pill plain">Dubai &amp; the UAE</span><a class="pill plain" href="@kerala">Anywhere in Kerala</a><a class="pill plain" href="@freelance-dubai">Freelance &amp; project work</a>')
+    _areas = ('<span class="pill">All of Kannur district</span><a class="pill" href="@payyanur">Payyanur</a><a class="pill" href="@kozhikode">Kozhikode</a><a class="pill" href="@kerala">Anywhere in Kerala</a>'
+              if _kn else '<span class="pill">Dubai and the UAE</span><a class="pill" href="@kerala">Anywhere in Kerala</a><a class="pill" href="@freelance-dubai">Freelance and project work</a>')
     _loc_link = '<a class="v link" href="@kannur">Digital marketing in Kannur</a>' if _kn else '<a class="v link" href="@freelance-dubai">Hiring a freelance digital marketer in Dubai</a>'
     _probs = (f'''<section class="block">
-  <div class="split-head"><h2>Problems I solve <span class="ghost">for {"Kannur" if _kn else "UAE"} businesses.</span></h2><p class="muted">If one of these sounds familiar, we should talk.</p></div>
-  <div class="xgrid why">{''.join(f'<div class="xcell">{{{{i:check}}}}<h3>{h}</h3><p>{d}</p></div>' for h, d in _s['problems'])}</div>
+  <div class="rows">
+    <div class="side"><h2>Sounds familiar?</h2><p>The problems {"Kannur" if _kn else "UAE"} businesses usually come to me with.</p></div>
+    <dl>{''.join(f'<div><dt>{h}</dt><dd>{d}</dd></div>' for h, d in _s['problems'])}</dl>
+  </div>
 </section>
-
-<div class="gap"></div>
-
 ''' if _s.get('problems') else '')
     _local = (f'''<section class="block">
-  <div class="split-head"><h2>{_s['local_h']}</h2><p class="muted">{_loc_link}</p></div>
-  <div class="kintro" style="max-width:820px">{''.join(f'<p>{x}</p>' for x in _s['local'])}</div>
+  <div class="story"><h2>{_s['local_h']}</h2>
+  <div class="kintro">{''.join(f'<p>{x}</p>' for x in _s['local'])}<p>{_loc_link}</p></div></div>
 </section>
-
-<div class="gap"></div>
 ''' if _s.get('local') else '')
-    _wa = 'https://wa.me/971588615423?text=' + _q('Hi Abhishek, I found your ' + _s['name'] + ' page and would like to discuss my business.')
+    _measure = f'<section class="measure bleed"><span>What I measure</span><p>{MEASURE[_s["id"]]}</p></section>' if _s['id'] in MEASURE else ''
+    _wa = _wa_link('Hi Abhishek, I found your ' + _s['name'] + ' page and would like to discuss my business.')
     _gen += f"""
 <!--PAGE:{_s['id']}-->
-<section class="block page-hero">
+<section class="page-hero long">
   <div class="left">
     <div class="crumbs"><a href="@home">Home</a><span>/</span>{_crumb_mid}<span>/</span><span>{_s['crumb']}</span></div>
-    <span class="pill">{_s['pill']}</span>
     <h1>{_s['h1']}</h1>
   </div>
   <div class="right">
     <p>{_s['lead']}</p>
-    <div class="btn-row"><a class="btn btn-hot" href="@contact">Discuss your project</a><a class="btn btn-wa" href="{_wa}" target="_blank" rel="noopener">{{{{waicon}}}}WhatsApp</a><a class="btn btn-line" href="@case-studies">See case studies</a></div>
+    <div class="btn-row"><a class="btn btn-hot" href="@contact#project">Discuss a project</a><a class="btn btn-wa" href="{_wa}" target="_blank" rel="noopener">{{{{waicon}}}}WhatsApp</a></div>
   </div>
 </section>
-{{{{stats}}}}
-
-<div class="gap"></div>
-
-{_probs}{_local}<section class="block">
-  <div class="split-head"><h2>{_s['incl_h']}</h2><p class="muted">{_s['incl_p']}</p></div>
-  <div class="xgrid x3">{_cells}</div>
-  <div class="areas"><span class="label">Available for</span>{_areas}</div>
-</section>
-
-<div class="gap"></div>
-
-<section class="block">
-  <div class="split-head"><h2>Who it’s for <span class="ghost">and how we’ll work.</span></h2><p class="muted">Clear steps, honest communication and results you can measure.</p></div>
-  <div class="svc-detail" style="border-top:1px solid var(--line)"><span class="n">Fit</span><div><h3>A good fit if you are</h3><p>Not sure it fits? Send a message and I’ll tell you honestly.</p></div><div><ul class="checks">{_for}</ul></div></div>
+{_probs}<section class="block">
+  <div class="split-head"><h2>How I’d approach it</h2></div>
   <div class="steps">{_steps}</div>
 </section>
-
-<div class="gap"></div>
-
+{_local}<section class="block">
+  <div class="split-head"><h2>{_s['incl_h']}</h2><p>{_s['incl_p']}</p></div>
+  <div class="xgrid x3">{_cells}</div>
+</section>
+{_measure}
+<section class="block" style="border-top:0">
+  <div class="rows">
+    <div class="side"><h2>A good fit if you are</h2><p>Not sure? Send a message and I’ll tell you honestly.</p></div>
+    <div><ul class="checks">{_for}</ul><div class="areas"><span class="label">Available for</span>{_areas}</div></div>
+  </div>
+</section>
 <section class="block">
-  <div class="split-head"><h2>Proof, <span class="ghost">from real work.</span></h2><p class="muted"><a class="v link" href="@case-studies">All case studies</a></p></div>
+  <div class="split-head"><h2>Related work</h2><p><a class="v link" href="@case-studies">All case studies</a></p></div>
   <div class="post-grid">{''.join(_cs_card(CS_BY[c]) for c in _s['proof'])}</div>
   {_roas}
 </section>
-
-<div class="gap"></div>
-
 <section class="block">
-  <div class="split-head"><h2>{_s['name']}: <span class="ghost">common questions.</span></h2><p class="muted">I respond within 24 hours, 7 days a week.</p></div>
-  {_faq_html(_s['faq'])}
-  <div class="also">{{{{i:sliders}}}}<span><b>Related services:</b> {_rel}</span></div>
+  <div class="faq-wrap">
+    <div class="side"><h2>Questions people ask</h2><p>Related: {_rel}</p></div>
+    {_faq_html(_s['faq'])}
+  </div>
 </section>
 <!--/PAGE-->
 """
-def _case_vis(c, link=True, cls='case-vis'):
-    """Visual for a case study, made only from real material: archived profile data, client logos."""
-    if c['id'] == 'cs-theworldstories':
-        return f'<div class="{cls} vis-tws">{{{{tws-card}}}}</div>'
-    tag = 'a' if link else 'div'
-    href = f' href="@{c["id"]}" aria-label="{c["name"]} case study"' if link else ''
-    if c['id'] == 'cs-zee-real-estate':
-        return (f'<{tag} class="{cls} vis-logo dark"{href}><span class="vis-tag">Dubai · 2026</span>{{{{logo:zee-real-estate}}}}'
-                f'<span class="with">with<span class="chip">{{{{logo:modus-d3}}}}</span></span></{tag}>')
-    return f'<{tag} class="{cls} vis-logo warm"{href}><span class="vis-tag">{c["where"].split(",")[0]} · {c["years"].replace(" ", "")}</span>{{{{logo:{c["logo"]}}}}}</{tag}>'
-def _case_row(c, n, h='h3'):
-    return (f'<article class="case">{_case_vis(c)}<div class="case-body"><span class="case-n">{n:02d}</span>'
-            f'<{h} class="case-h"><a href="@{c["id"]}">{c["name"]}</a></{h}>'
-            f'<dl class="case-meta"><div><dt>Industry</dt><dd>{c["industry"]}</dd></div><div><dt>My role</dt><dd>{c["role"]}</dd></div><div><dt>When</dt><dd>{c["years"]}</dd></div></dl>'
-            f'<p>{c["summary"]}</p>' + (f'<p class="case-result">{c["result"]}</p>' if c.get("result") else '') +
-            f'<a class="arrow-link" href="@{c["id"]}">Read the case study {{{{i:arrow}}}}</a></div></article>')
-_cases_html = '<div class="cases">' + ''.join(_case_row(c, i + 1) for i, c in enumerate(MARKETING_CS)) + '</div>'
-_cases_hub = '<div class="cases">' + ''.join(_case_row(c, i + 1, 'h2') for i, c in enumerate(MARKETING_CS)) + '</div>'
-_cs_grid = ''.join(_cs_card(c) for c in MARKETING_CS)
-_web_grid = ''.join(_web_card(c) for c in WEB_PROJECTS)
+def _case_item(c, h='h2'):
+    """One case study on the index page: picture and copy, sides alternate in CSS."""
+    pic = f'<a href="@{c["id"]}" tabindex="-1" aria-hidden="true" class="ph-in{" " + _tile_cls(c) if c.get("tile") else ""}">'
+    if c.get('tile'): pic += _tile(c) + '</a>'
+    elif c['id'] == 'cs-zee-real-estate': pic = pic.replace('ph-in', 'ph-in trio') + ''.join('{{photo:%s|lazy}}' % n for n in ('reel-zee-20-70-plan', 'reel-zee-sharjah-villa', 'reel-zee-golden-visa')) + '</a>'
+    elif c['id'] == 'cs-content-planning': pic = pic.replace('ph-in', 'ph-in trio') + ''.join('{{photo:%s|lazy}}' % n for n in ('reel-district-kitchen', 'reel-district-desk', 'reel-wrapshap-exact-model')) + '</a>'
+    else: pic += '{{photo:%s|lazy}}</a>' % ('unicorn-shop-front' if c['id'] == 'cs-unicorn-bakes' else c['thumb'])
+    fig = f'<p class="feat-fig">{c["verdict"]} {c["verdict_label"]}</p>' if c.get('verdict') else ''
+    return (f'<article class="cs-item">{pic}<div class="feat-copy"><p class="feat-meta">{c["kind_label"]}, {c["years"]}</p><{h}><a href="@{c["id"]}">{c["name"]}</a></{h}>'
+            f'<p>{c["summary"]}</p>{fig}<a class="more" href="@{c["id"]}">Read the case study {{{{i:arrow}}}}</a></div></article>')
+_cs_hub = ''.join(_case_item(c) for c in MARKETING_CS)
+_web_grid = ''.join(_cs_card(c) for c in WEB_PROJECTS)
 _gen += f"""
 <!--PAGE:case-studies-->
-<section class="block page-hero">
+<section class="page-hero">
   <div class="left">
-    <div class="crumbs"><a href="@home">Home</a><span>/</span><span>Case studies</span></div>
-    <span class="pill">Work · Case studies</span>
-    <h1>Case studies <span class="ghost">from Dubai, Kerala and beyond.</span></h1>
+    <div class="crumbs"><a href="@home">Home</a><span>/</span><span>Work</span></div>
+    <h1>The work, <span class="ghost">and my part in it.</span></h1>
   </div>
   <div class="right">
-    <p>What I did, what changed and what I learned at each stage of my career. Each case study says clearly what was my own work and what was a team effort.</p>
-    <div class="btn-row"><a class="btn btn-hot" href="@contact">Start a project</a><a class="btn btn-line" href="@clients">All clients {{{{i:arrow}}}}</a></div>
+    <p>Digital marketing case studies from Dubai, Kerala and beyond. Each one says what I did, what other people did, and only gives a number when I can say exactly where it comes from.</p>
+    <div class="btn-row"><a class="btn btn-line" href="#websites">Jump to websites</a><a class="btn btn-line" href="@clients">All clients</a></div>
   </div>
 </section>
-<section class="block" style="border-top:0">{_cases_hub}
-  <div class="also">{{{{i:check}}}}<span><b>How these are written:</b> no invented numbers. Where a business’s figures aren’t published, the case study says so instead of guessing.</span></div>
-</section>
+<section class="block flush cs-index" id="marketing">{_cs_hub}</section>
 <section class="block" id="websites">
-  <div class="split-head"><h2>Websites <span class="ghost">I’ve designed and built.</span></h2><p class="muted">Ads work better when the page they land on is built to convert. Three live sites, each with a short case study.</p></div>
+  <div class="split-head"><h2>Websites I’ve designed and built</h2><p>Three live sites, each with a short case study. A fourth, for Dr. Sara Hashemi, is above.</p></div>
   <div class="post-grid web-grid">{_web_grid}</div>
 </section>
 <!--/PAGE-->
 """
-def _cs_banner(c):
-    if c.get('kind') == 'web': return ''
-    return f'\n<section class="block cs-vis" style="border-top:0">{_case_vis(c, link=False)}</section>'
-def _web_shot(c):
-    if not c.get('url'): return ''
-    return (f'\n<section class="block web-live" style="border-top:0"><a class="web-frame" href="{c["url"]}" target="_blank" rel="noopener">'
-            f'<span class="web-bar"><i></i><i></i><i></i><span>{c["domain"]}</span></span>{{{{photo:{c["shot"]}}}}}</a>'
-            f'<div class="btn-row"><a class="btn btn-dark" href="{c["url"]}" target="_blank" rel="noopener">Visit {c["domain"]} {{{{i:arrowur}}}}</a></div></section>')
+# ---- @TheWorldStories follower chart (numbers in src/casework.py, each linked to the capture it was read from) ----
+from datetime import date as _date
+def _tws_chart(full=True):
+    t0, t1, top = _date(2013, 7, 1).toordinal(), _date(2017, 10, 1).toordinal(), 3500000
+    X = lambda d: (d - t0) / (t1 - t0) * 100
+    Y = lambda v: 100 - v / top * 100
+    pts = [(_date(int(ts[:4]), int(ts[4:6]), int(ts[6:8])), ts, n, ex) for ts, n, ex in TWS_FOLLOWERS]
+    num = lambda n, ex: f'{n:,}' if ex else f'{n / 1e6:.2f}M'
+    path = lambda ps: 'M' + 'L'.join(f'{X(d.toordinal()):.2f} {Y(n):.2f}' for d, _, n, _ in ps)
+    # captures sit close together until January 2015; the stretch after that is one straight dashed line, because no counts were read in between
+    solid, gap = pts[:-1], pts[-2:]
+    grid = ''.join(f'<div class="grid-y" style="top:{Y(v):.2f}%"><i>{l}</i></div>' for v, l in ((0, '0'), (1000000, '1M'), (2000000, '2M'), (3000000, '3M')))
+    ticks = ''.join(f'<span class="tick-x" style="left:{X(_date(y, 1, 1).toordinal()):.2f}%">{y}</span>' for y in (2014, 2015, 2016, 2017))
+    dots = ''.join(f'<button type="button" class="dot{" l" if X(d.toordinal()) > 70 else ""}" style="left:{X(d.toordinal()):.2f}%;top:{Y(n):.2f}%" aria-label="{num(n, ex)} followers on {d.day} {d:%B %Y}"><span><b>{num(n, ex)}</b>{d.day} {d:%B %Y}</span></button>' for d, _, n, ex in pts)
+    if not full:  # home: points are a hover extra only; the case study has the keyboard version and the table
+        dots = re.sub(r' aria-label="[^"]*"', ' aria-hidden="true"', dots.replace('<button type="button"', '<span').replace('</button>', '</span>'))
+    first, last = pts[0], pts[-1]
+    labels = (f'<span class="pt-label" style="left:{X(first[0].toordinal()):.2f}%;top:{Y(first[2]):.2f}%;transform:translate(-8px,14px)">478K</span>'
+              f'<span class="pt-label end" style="left:{X(last[0].toordinal()):.2f}%;top:{Y(last[2]):.2f}%">3.21M</span>')
+    rows = ''.join(f'<tr><td><a href="https://web.archive.org/web/{ts}/twitter.com/theworldstories" target="_blank" rel="noopener">{d.day} {d:%B %Y}</a></td><td>{num(n, ex)}</td></tr>' for d, ts, n, ex in pts)
+    table = f'<details><summary>See the numbers and their sources</summary><table><thead><tr><th scope="col">Archived on</th><th scope="col">Followers</th></tr></thead><tbody>{rows}</tbody></table></details>' if full else ''
+    src = ('Follower counts read from copies of the profile saved by the Internet Archive. The dashed stretch joins two captures 30 months apart.' if full else
+           f'Follower counts from the Internet Archive; the dashed stretch joins two captures 30 months apart. <a href="{TWS_ARCHIVE}" target="_blank" rel="noopener">See the 2017 capture</a>.')
+    return (f'<div class="chart" role="group" aria-label="Followers of @TheWorldStories, October 2013 to July 2017"><div class="chart-h"><b>Followers of @TheWorldStories</b><span>2013 to 2017</span></div>'
+            f'<div class="plot">{grid}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="{path(solid)}"/><path class="gap" d="{path(gap)}"/></svg>{ticks}{dots}{labels}</div>'
+            f'<p class="src">{src}</p>{table}</div>')
+def _cs_cover(c):
+    if c['id'] == 'cs-unicorn-bakes': return '<section class="cs-cover"><span class="ph-in">{{photo:unicorn-shop-front}}</span></section>'
+    if c.get('shot'):
+        return (f'<section class="cs-cover"><a class="ph-in site" href="{c["url"]}" target="_blank" rel="noopener" aria-label="Visit {c["domain"]}">{{{{photo:{c["shot"]}}}}}</a>'
+                f'<p style="margin-top:14px"><a class="more" href="{c["url"]}" target="_blank" rel="noopener">Visit {c["domain"]} {{{{i:arrowur}}}}</a></p></section>')
+    return ''
+def _cs_parts(c):
+    out = ''
+    for kind, h, html in c['parts']:
+        if kind == 'text': out += f'<section class="part text"><h2>{h}</h2><div class="article">{html}</div></section>'
+        elif kind == 'duo': out += f'<section class="part duo-p"><h2>{h}</h2><div>{html}</div></section>'
+        else: out += f'<section class="part full"><h2>{h}</h2>{html}</section>'
+    return out
 for _c in CASE_STUDIES:
     _i = CASE_STUDIES.index(_c); _others = [CASE_STUDIES[(_i + k) % len(CASE_STUDIES)] for k in (1, 2, 3)]
+    _nq, _na = _c.get('next', ('Need a website that brings enquiries?', 'See <a class="v link" href="@svc-web">website optimisation</a>, or tell me what your current site isn’t doing.'))
+    _facts = [('Industry', _c['industry']), ('My role', _c['role']), ('When', _c['years']), ('Where', _c['where']), (_c.get('facts_label', 'Channels'), _c['channels']), ('Type', _c['kind_label'])]
+    if _c['industry'] == 'Website': _facts = _facts[1:]
+    _verdict = f'<section class="verdict bleed"><b>{_c["verdict"]}</b><span>{_c["verdict_label"]}</span></section>' if _c.get('verdict') else ''
     _gen += f"""
 <!--PAGE:{_c['id']}-->
-<section class="block page-hero">
-  <div class="left">
-    <div class="crumbs"><a href="@home">Home</a><span>/</span><a href="@case-studies">Case studies</a><span>/</span><span>{_c['crumb']}</span></div>
-    <span class="pill">Case study · {_c['years']}</span>
-    <h1>{_c['h1']}</h1>
-  </div>
-  <div class="right"><p>{_c['lead']}</p></div>
+<section class="cs-hero">
+  <div class="crumbs"><a href="@home">Home</a><span>/</span><a href="@case-studies">Work</a><span>/</span><span>{_c['crumb']}</span></div>
+  <h1>{_c['h1']}</h1>
+  <div class="cs-hero-g"><p class="lede">{_c['lead']}</p><dl class="cs-facts">{''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in _facts)}</dl></div>
+</section>
+{_cs_cover(_c)}{_verdict}
+<div class="parts">{_cs_parts(_c)}</div>
+<section class="block cs-next bleed">
+  <div class="cs-next-g"><div><h2>{_nq}</h2><p>{_na}</p></div>
+  <div class="btn-row"><a class="btn btn-hot" href="@contact#project">Discuss a project</a><a class="btn btn-line" href="@contact#career">Arrange an interview</a></div></div>
 </section>
 <section class="block" style="border-top:0">
-  <div class="xgrid cs-facts">
-    <div class="xcell">{{{{i:team}}}}<span class="fh">Role</span><p>{_c['role']}</p></div>
-    <div class="xcell">{{{{i:cal}}}}<span class="fh">When</span><p>{_c['years']}</p></div>
-    <div class="xcell">{{{{i:pin}}}}<span class="fh">Where</span><p>{_c['where']}</p></div>
-    <div class="xcell">{{{{i:megaphone}}}}<span class="fh">{_c.get('facts_label', 'Channels')}</span><p>{_c['channels']}</p></div>
-  </div>
-</section>{_cs_banner(_c)}{_web_shot(_c)}
-<div class="gap"></div>
-<section class="block">
-  <article class="article">{_c['body']}
-    <div class="post-cta"><div><b>Want results like this for your brand?</b><span>I reply within 24 hours, 7 days a week.</span></div><a class="btn btn-hot" href="@contact">Contact Me {{{{i:arrow}}}}</a></div>
-  </article>
-</section>
-<div class="gap"></div>
-<section class="block">
-  <div class="split-head"><h2>More case studies <span class="ghost">to read next.</span></h2><p class="muted"><a class="v link" href="@case-studies">All case studies</a></p></div>
+  <div class="split-head"><h2>More work</h2><p><a class="v link" href="@case-studies">All case studies</a></p></div>
   <div class="post-grid">{''.join(_cs_card(o) for o in _others)}</div>
 </section>
 <!--/PAGE-->
 """
-_home_blog = ''.join(_card(p) for p in reversed(POSTS[-3:]))  # three newest
-raw = raw.replace('{{home-blog}}', _home_blog)
-raw = raw.replace('{{home-web}}', _web_grid)
-raw = raw.replace('{{home-cases}}', _cases_html)
+# ---- Dubai industry pages (data in src/industries.py) ----
+def _ind_list(skip=None):
+    return ('<div class="ind-list">' + ''.join(f'<a class="ind" href="@{d["id"]}">{{{{i:{d["icon"]}}}}}<b>{d["card"]}</b><span>{d["card_p"]}</span>{{{{i:arrow}}}}</a>' for d in INDUSTRIES if d['id'] != skip) + '</div>')
+_gen += f"""
+<!--PAGE:industries-->
+<section class="page-hero long">
+  <div class="left">
+    <div class="crumbs"><a href="@home">Home</a><span>/</span><span>Industries</span></div>
+    <h1>Marketing by industry <span class="ghost">for Dubai businesses.</span></h1>
+  </div>
+  <div class="right">
+    <p>A villa, a brunch, a hair colour and a phone case are not sold the same way. These pages show what I’d look at first for each kind of business, with examples from my own work where I have them.</p>
+    <div class="btn-row"><a class="btn btn-hot" href="@contact#project">Discuss a project</a><a class="btn btn-line" href="@services">All services</a></div>
+  </div>
+</section>
+<section class="block flush">{_ind_list()}
+  <div class="also">{{{{i:chat}}}}<span><b>Your industry isn’t here?</b> I have also worked with co-working, kitchens, auto parts and design businesses. <a class="v link" href="@contact#project">Tell me what you sell</a> and I’ll say honestly whether I can help.</span></div>
+</section>
+<!--/PAGE-->
+"""
+for _d in INDUSTRIES:
+    _wa = _wa_link(_d['wa'])
+    _ch = ''.join(f'<div><dt>{h}</dt><dd>{t}</dd></div>' for h, t in _d['challenges'])
+    _pl = ''.join(f'<div class="svc-detail"><div><h3>{h}</h3><p>{t}</p></div><div><ul class="checks">{"".join(f"<li>{x}</li>" for x in li)}</ul></div></div>' for i, (h, t, li) in enumerate(_d['plan']))
+    _sv = ''.join(f'<a class="xcell" href="@{sid}"><h3>{SVC_BY[sid]["crumb"]}</h3><p>{t}</p></a>' for sid, t in _d['services'])
+    _lg = ('<div class="ind-logos">' + ''.join(f'<span class="lw{" dk" if dk else ""}">{{{{logo:{l}}}}}</span>' for l, dk in _d['logos']) + '</div>') if _d['logos'] else ''
+    _gen += f"""
+<!--PAGE:{_d['id']}-->
+<section class="page-hero long">
+  <div class="left">
+    <div class="crumbs"><a href="@home">Home</a><span>/</span><a href="@industries">Industries</a><span>/</span><span>{_d['crumb']}</span></div>
+    <h1>{_d['h1']}</h1>
+  </div>
+  <div class="right">
+    <p>{_d['lead']}</p>
+    <div class="btn-row"><a class="btn btn-hot" href="@contact#project">Discuss a project</a><a class="btn btn-wa" href="{_wa}" target="_blank" rel="noopener">{{{{waicon}}}}WhatsApp</a></div>
+  </div>
+</section>
+<section class="block">
+  <div class="rows"><div class="side"><h2>{_d['ch_h']}</h2></div><dl>{_ch}</dl></div>
+</section>
+<section class="block">
+  <div class="split-head"><h2>{_d['plan_h']}</h2></div>
+  {_pl}
+</section>
+<section class="block">
+  <div class="split-head"><h2>{_d['special_h']}</h2><p class="muted">{_d['special_p']}</p></div>
+  {_d['special']}
+</section>
+<section class="block">
+  <div class="split-head"><h2>Services <span class="ghost">that fit.</span></h2><p class="muted">Take one, or have me run them together. <a class="v link" href="@services">All services</a></p></div>
+  <div class="xgrid">{_sv}</div>
+</section>
+<section class="block">
+  <div class="split-head"><h2>Related work, <span class="ghost">and how close it is.</span></h2><p class="muted">{_d['proof_p']}</p></div>
+  {_lg}
+  <div class="post-grid">{''.join(_cs_card(CS_BY[c]) for c in _d['proof'])}</div>
+  <div class="also">{{{{i:check}}}}<span>{_d['note']}</span></div>
+</section>
+<section class="block">
+  <div class="faq-wrap">
+    <div class="side"><h2>Questions I get</h2><p>{_d['more']}</p>
+      <div class="btn-row"><a class="btn btn-wa" href="{_wa}" target="_blank" rel="noopener">{{{{waicon}}}}Ask on WhatsApp</a></div></div>
+    {_faq_html(_d['faq'])}
+  </div>
+</section>
+<section class="block">
+  <div class="split-head"><h2>Other industries.</h2></div>
+  {_ind_list(_d['id'])}
+</section>
+<!--/PAGE-->
+"""
+# ---- recruiter blocks (facts in src/profile_data.py) ----
+def _dl(rows): return '<dl class="rec-table">' + ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in rows) + '</dl>'
+_edu_rows = '<br>'.join(f'{n}, {w} ({y})' for n, w, y in PROFILE.EDUCATION)
+_cert_rows = '<br>'.join(f'<a class="v link" href="{u}" target="_blank" rel="noopener">{n}</a>, {b} ({y})' for n, b, y, u in PROFILE.CERTIFICATIONS)
+def _cv_row(when, org, title, pid, line): return f'<div class="cv-row"><span>{when}</span><div><b>{title}</b><p><a class="link" href="@{pid}">{org}</a>. {line}</p></div></div>'
+_cv_rows = '<div>' + ''.join(_cv_row(e[0], e[3], e[2], e[4], e[5]) for e in PROFILE.EXPERIENCE[:3] + [PROFILE.CREATOR]) + (
+    '<div class="cv-row"><span>Education</span><div><b>' + PROFILE.EDUCATION[0][0] + '</b><p>' + PROFILE.EDUCATION[0][1] + ', ' + PROFILE.EDUCATION[0][2] + '. Also a BBM from Kannur University.</p></div></div>') + '</div>'
+def _job(e):
+    when, _, title, org, pid, _, duties, res = e
+    return (f'<article class="job"><p class="job-when">{when}</p><div><h3>{title}</h3><p class="org">{org}</p><ul>' + ''.join(f'<li>{d}</li>' for d in duties) + f'</ul><p class="res">{res}</p><a class="more" href="@{pid}">{"See the brands" if pid == "clients" else "Case study"} {{{{i:arrow}}}}</a></div></article>')
+_jobs = '<div class="jobs">' + ''.join(_job(e) for e in PROFILE.EXPERIENCE + [PROFILE.CREATOR]) + '</div>'
+_glance = _dl([('Looking for', ', '.join(PROFILE.ROLES)), ('Location', 'Dubai, UAE'), ('Availability', 'Open to full-time roles. Interviews in person in Dubai or online.')]
+    + list(PROFILE.RECRUITER_FACTS)
+    + [('Tools', ', '.join(PROFILE.TOOLS)), ('Languages', ', '.join(PROFILE.LANGUAGES))])
+_svc_list = '<div class="svc-list">' + ''.join(f'<a href="@{s[0]}"><b>{s[1]}</b><span>{s[2]}</span>{{{{i:arrow}}}}</a>' for s in SERVICE_INDEX) + '</div>'
+_svc_full = ''.join(f"""<section class="svc-full" id="{s[0][4:]}"><div><h2><a href="@{s[0]}">{s[1]}</a></h2><p class="value">{s[2]}</p><a class="more" href="@{s[0]}">How it works {{{{i:arrow}}}}</a></div>
+<dl><div><dt>The problem</dt><dd>{s[3]}</dd></div><div><dt>My approach</dt><dd>{s[4]}</dd></div><div><dt>You get</dt><dd>{', '.join(x if i == 0 else x[0].lower() + x[1:] for i, x in enumerate(s[5]))}.</dd></div><div><dt>I measure</dt><dd class="m">{s[6]}</dd></div></dl></section>""" for s in SERVICE_INDEX)
+_home_list = ''.join(f'<a class="w-row" href="@{c["id"]}"><span class="ph-in">{{{{photo:{"reel-wrapshap-exact-model" if c["id"] == "cs-content-planning" else c["thumb"]}|lazy}}}}</span><b>{n}<small>{k}</small></b><span>{t}</span>{{{{i:arrow}}}}</a>' for c, n, k, t in (
+    (CS_BY['cs-theglodoc'], 'THEGLODOC', 'Website, Kannur', 'A site for a doctor who also teaches health on social media.'),
+    (CS_BY['cs-thudakkam-website'], 'Thudakkam Matrimony', 'Website, Kerala', 'A matrimony site where safety comes before features.'),
+    (CS_BY['cs-brandvo-website'], 'Brandvo Digital', 'Website, Payyanur', 'An agency site with a page for each service and town.'),
+    (CS_BY['cs-content-planning'], 'The District and WrapShap', 'Reel planning, Pakistan', 'Making a desk and a screen protector worth watching.')))
+_testi = ('<section class="block"><div class="sec-head"><h2>In their words</h2></div><div class="testi">'
+          + ''.join(f'<figure><blockquote>{t["quote"]}</blockquote><figcaption><b>{t["name"]}</b><span>{t["role"]}</span>' + (f'<a class="v link" href="{t["link"]}" target="_blank" rel="noopener">LinkedIn</a>' if t.get('link') else '') + '</figcaption></figure>' for t in PROFILE.TESTIMONIALS)
+          + '</div></section>') if PROFILE.TESTIMONIALS else ''
+_picks = ''.join(f'<label><input type="checkbox" name="services[]" value="{v}"><span>{v}</span></label>' for v in ('Meta Ads', 'Google Ads', 'Lead generation', 'Social media marketing', 'Content and scripts', 'Influencer marketing', 'SEO', 'Website or landing page', 'Consulting', 'Not sure yet'))
+GENERATED = {
+    'ind-list': _ind_list(), 'glance': _glance, 'jobs': _jobs, 'cv-rows': _cv_rows, 'svc-list': _svc_list, 'svc-full': _svc_full, 'home-list': _home_list, 'testimonials': _testi, 'picks': _picks,
+    'zee-reels': _reels(['reel-zee-20-70-plan', 'reel-zee-sharjah-villa', 'reel-zee-golden-visa']),
+    'skills': '<div class="skill-list">' + ''.join(f'<div><h3>{n}</h3><p>{d}</p></div>' for _, n, d in PROFILE.SKILLS) + '</div>',
+    'edu-items': '<div class="edu-items">' + ''.join(f'<div class="edu-item"><h3>{n}</h3><p class="muted">{w}, {y}</p></div>' for n, w, y in PROFILE.EDUCATION) + '</div>',
+    'certs': f'<div class="areas"><span class="label">Certifications</span><p>{_cert_rows}</p></div>' if _cert_rows else '',
+    'hire-cases': ''.join(_cs_card(CS_BY[c]) for c in ('cs-zee-real-estate', 'cs-consultancy', 'cs-unicorn-bakes')),
+}
+GENERATED['home-blog'] = _a_list(list(reversed(POSTS))[:3])   # three newest
+for _k, _v in GENERATED.items(): raw = raw.replace('{{%s}}' % _k, _v)
 raw = raw.replace('\n<!--PAGE:thanks-->', _gen + '\n<!--PAGE:thanks-->', 1)
+raw = (raw.replace('{{tws-chart-short}}', _tws_chart(False)).replace('{{tws-chart}}', _tws_chart()).replace('{{tws-archive}}', TWS_ARCHIVE)
+       .replace('{{wa-business}}', _wa_link('Hi Abhishek, I found your website and would like to discuss marketing for my business.').replace('&', '&amp;'))
+       .replace('{{wa-career}}', _wa_link('Hi Abhishek, I saw your website and would like to talk about a job opportunity.')))
 
 P = {
  'arrow':'<path d="M5 12h14M13 6l6 6-6 6"/>',
@@ -267,6 +389,7 @@ P = {
  'target':'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',
  'pen':'<path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/><path d="M14 6l3 3"/>',
  'cal':'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ 'playf':'<path d="M8 5l11 7-11 7z"/>',
  'play':'<rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',
  'cake':'<path d="M4 20h16v-7a2 2 0 00-2-2H6a2 2 0 00-2 2v7z"/><path d="M4 15c2 1.5 4 1.5 6 0s4-1.5 6 0 3 1 4 0M12 11V7"/>',
  'cap':'<path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
@@ -300,12 +423,12 @@ header = re.search(r'<!--HEADER-->(.*?)<!--/HEADER-->', raw, re.S).group(1)
 footer = re.search(r'<!--FOOTER-->(.*?)<!--/FOOTER-->', raw, re.S).group(1)
 parts = {k: grab('PART', k) for k in re.findall(r'<!--PART:([\w-]+)-->', raw)}
 pages = (['home', 'about', 'services'] + [s['id'] for s in SERVICE_PAGES] + ['case-studies'] + [c['id'] for c in CASE_STUDIES] +
-         ['clients', 'contact', 'kerala', 'kannur', 'payyanur', 'kozhikode', 'freelance-dubai', 'blog'] + [p['id'] for p in POSTS])
-FILE_NAMES = {'home': 'index', 'kerala': 'digital-marketing-expert-kerala', 'kannur': 'digital-marketing-kannur', 'payyanur': 'digital-marketing-payyanur', 'kozhikode': 'digital-marketing-kozhikode',
+         ['industries'] + [d['id'] for d in INDUSTRIES] + ['clients', 'hire', 'contact', 'kerala', 'kannur', 'payyanur', 'kozhikode', 'freelance-dubai', 'blog'] + [p['id'] for p in POSTS])
+FILE_NAMES = {'home': 'index', 'hire': 'hire-me', **{d['id']: d['slug'] for d in INDUSTRIES}, 'kerala': 'digital-marketing-expert-kerala', 'kannur': 'digital-marketing-kannur', 'payyanur': 'digital-marketing-payyanur', 'kozhikode': 'digital-marketing-kozhikode',
               'freelance-dubai': 'freelance-digital-marketer-dubai', 'blog': 'blog', **{p['id']: p['slug'] for p in POSTS},
               **{s['id']: s['slug'] for s in SERVICE_PAGES}, **{c['id']: c['slug'] for c in CASE_STUDIES}}
 # Main-menu item highlighted on each page (sub-pages light up their section)
-NAV_KEY = {**{s['id']: 'services' for s in SERVICE_PAGES}, 'case-studies': 'work', **{c['id']: 'work' for c in CASE_STUDIES}, **{p['id']: 'blog' for p in POSTS}}
+NAV_KEY = {'clients': 'work', 'freelance-dubai': 'services', **{s['id']: 'services' for s in SERVICE_PAGES}, 'industries': 'services', **{d['id']: 'services' for d in INDUSTRIES}, 'case-studies': 'work', **{c['id']: 'work' for c in CASE_STUDIES}, **{p['id']: 'blog' for p in POSTS}}
 
 def fill(s):
     for _ in range(2):
@@ -351,10 +474,9 @@ def logos(s, mode):
     return re.sub(r'\{\{logo:([\w-]+)\}\}', rep, s)
 
 PHOTO_DIR = os.path.join(SRC, 'photos')
-SHOT_ALT = {c['shot']: c['shot_alt'] for c in WEB_PROJECTS}   # website screenshots
 MIME = {'.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp'}
-HERO_SRCSET = '/img/abhishek-portrait-420.webp 420w, /img/abhishek-portrait-620.webp 620w'
-HERO_SIZES = '(max-width: 960px) min(520px, 90vw), 420px'
+HERO_SRCSET = '/img/abhishek-bw-400.webp 400w, /img/abhishek-bw.webp 571w'
+HERO_SIZES = '(max-width: 1020px) min(560px, 96vw), 42vw'
 def photos(s, mode):
     def rep(m):
         name = m.group(1)
@@ -364,15 +486,15 @@ def photos(s, mode):
             src = 'data:%s;base64,%s' % (MIME[ext], base64.b64encode(open(os.path.join(PHOTO_DIR, f), 'rb').read()).decode())
         else:
             src = '/img/' + f
-        alt = ('@TheWorldStories profile picture' if name.startswith('tws') else SHOT_ALT[name] if name in SHOT_ALT
-               else 'Abhishek Prakash, digital marketing specialist in Dubai')
+        alt = IMG[name][0] if name in IMG else 'Abhishek Prakash, digital marketing specialist in Dubai'
         w, h = imgsize(os.path.join(PHOTO_DIR, f))
-        extra = ' fetchpriority="high"' if name == 'abhishek-portrait' else ' decoding="async"'
-        if name in SHOT_ALT or m.group(2): extra += ' loading="lazy"'   # {{photo:name|lazy}} = below the fold
-        if name == 'abhishek-portrait' and mode != 'spa':   # responsive hero: smaller WebP files for phones (performance, LCP)
+        extra = ' fetchpriority="high"' if name == 'abhishek-bw' else ' decoding="async"'
+        if m.group(2): extra += ' loading="lazy"'   # {{photo:name|lazy}} = below the fold
+        if name == 'abhishek-bw' and mode != 'spa':   # portrait: smaller file for phones (performance, LCP)
             extra += ' srcset="%s" sizes="%s"' % (HERO_SRCSET, HERO_SIZES)
         return '<img src="%s" alt="%s" width="%d" height="%d"%s>' % (src, alt, w, h, extra)
-    return re.sub(r'\{\{photo:([\w-]+)(\|lazy)?\}\}', rep, s)
+    s = re.sub(r'\{\{photo:([\w-]+)(\|lazy)?\}\}', rep, s)
+    return re.sub(r'\{\{src:([\w-]+)\}\}', lambda m: '#' if mode == 'spa' else '/img/' + m[1] + '.webp', s)   # link target of gallery images
 
 def url_for(p):
     """Clean, root-relative URL for a page id. Matches the canonical URLs and the sitemap (Netlify serves about.html at /about)."""
@@ -381,6 +503,7 @@ def url_for(p):
 
 def links(s, mode):
     s = photos(logos(s, mode), mode)
+    s = s.replace('{{cv}}', 'href="%s/%s" download data-cv' % ('https://abhishekreally.com' if mode == 'spa' else '', PROFILE.CV_FILE))
     s = s.replace('{{waicon}}', '<img class="wa-ico" src="%s" alt="" width="18" height="18">' % (WA_SPA if mode == 'spa' else '/img/brand/wa-glyph-white.svg'))
     def rep(m):
         p = m.group(1)
@@ -388,8 +511,8 @@ def links(s, mode):
             raise SystemExit('Unknown page link @%s' % p)
         if mode == 'spa':
             return f'href="#{p}"'
-        return 'href="%s"' % url_for(p)
-    return re.sub(r'href="@([\w-]+)"', rep, s)
+        return 'href="%s%s"' % (url_for(p), m.group(2) or '')
+    return re.sub(r'href="@([\w-]+)(#[\w-]+)?"', rep, s)
 
 GA_ID = 'G-3WZ931YKTM'   # GA4 measurement ID (G-XXXXXXXXXX). Empty = no tracking tag.
 # GA4: the gtag config is queued at once (so page views and events are never lost), but Google's ~150 KB library is
@@ -399,22 +522,16 @@ GA_TAG = (f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataL
           f'(function(w,d){{var done=0;function go(){{if(done)return;done=1;var s=d.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id={GA_ID}";d.head.appendChild(s)}}'
           f'w.addEventListener("load",function(){{w.requestIdleCallback?requestIdleCallback(go,{{timeout:2000}}):setTimeout(go,200)}});'
           f'["scroll","pointerdown","keydown","touchstart"].forEach(function(e){{w.addEventListener(e,go,{{once:true,passive:true}})}})}})(window,document);</script>' if GA_ID else '')
-_FONT_URL = 'https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,72,400;1,72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap'
-FONT = (f'<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-        f'<link rel="preload" as="style" href="{_FONT_URL}"><link rel="stylesheet" href="{_FONT_URL}" media="print" onload="this.media=\'all\'">'
-        f'<noscript><link rel="stylesheet" href="{_FONT_URL}"></noscript>')
-# Hosted site: Plus Jakarta Sans is self-hosted (src/fonts, SIL Open Font License, same files Google Fonts serves).
-# Saves two extra connections (fonts.googleapis.com + fonts.gstatic.com) and lets the font arrive with the page.
-FONT_FILES = {'latin': 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD',
-              'latin-ext': 'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF'}
-FONT_FACE = ''.join("@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 800;font-display:swap;"
-                    f"src:url(/fonts/plus-jakarta-sans-{k}.woff2) format('woff2');unicode-range:{r}}}" for k, r in FONT_FILES.items())
-# Display serif: Newsreader (OFL), regular + italic at the 72pt optical size, latin only (headings are English).
-_LATIN = FONT_FILES['latin']
-FONT_FACE += ''.join("@font-face{font-family:'Newsreader';font-style:%s;font-weight:400;font-display:swap;src:url(/fonts/newsreader%s-latin.woff2) format('woff2');unicode-range:%s}" % (st, sfx, _LATIN)
-                     for st, sfx in (('normal', ''), ('italic', '-italic')))
-FONT_HOSTED = ('<link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader-latin.woff2" crossorigin>'
-               '<link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin.woff2" crossorigin>')
+# Fonts are self-hosted (src/fonts, SIL Open Font License): Archivo (variable text weights, plus a semi-condensed bold cut for
+# headings) and Newsreader (regular and italic, for ledes and captions). Latin only; the site is in English.
+_LATIN = 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD'
+FONT_FACE = ''.join("@font-face{font-family:'%s';font-style:%s;font-weight:%s;font-display:swap;src:url(/fonts/%s.woff2) format('woff2');unicode-range:%s}" % (fam, st, wg, f, _LATIN) for fam, st, wg, f in (
+    ('Archivo Display', 'normal', '600 700', 'archivo-display-latin'), ('Archivo', 'normal', '400 700', 'archivo-latin'),
+    ('Newsreader', 'normal', '400', 'newsreader-text-latin'), ('Newsreader', 'italic', '400', 'newsreader-text-italic-latin')))
+FONT_HOSTED = ''.join(f'<link rel="preload" as="font" type="font/woff2" href="/fonts/{f}.woff2" crossorigin>' for f in ('archivo-display-latin', 'archivo-latin'))
+# The single-file preview loads the same families from Google Fonts
+_FONT_URL = 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@84,680;100,400..700&family=Newsreader:ital,wght@0,400;1,400&display=swap'
+FONT = f'<link rel="stylesheet" href="{_FONT_URL}">'
 
 def minify_css(c):
     """Safe CSS minifier: drops comments and layout whitespace, keeps every rule (styles.css relies on rule order)."""
@@ -429,30 +546,34 @@ def fingerprint(name, data):
     """assets/name.<hash>.ext: a new file name whenever the content changes, so browsers can cache it for a year."""
     stem, ext = os.path.splitext(name)
     return 'assets/%s.%s%s' % (stem, _hl.sha256(data.encode()).hexdigest()[:10], ext)
-DESC = 'Abhishek Prakash, Dubai-based digital marketing specialist with 7+ years across India and the UAE: Meta Ads, performance marketing and content.'
+DESC = 'Abhishek Prakash, Dubai-based digital marketing specialist with 5+ years across India and the UAE: Meta Ads, performance marketing and content.'
 os.makedirs(OUT, exist_ok=True)
 
 # ---- artifact: one file, hash-routed pages ----
 TITLES = {'thanks': 'Thank you | Abhishek Prakash', 'notfound': 'Page not found | Abhishek Prakash',
-  'home': 'Freelance Digital Marketer in Dubai | Abhishek Prakash',
+  'home': 'Digital Marketing Specialist in Dubai | Abhishek Prakash',
+  'hire': 'Hire a Digital Marketing Executive in Dubai | Abhishek Prakash',
+  'industries': 'Marketing by Industry in Dubai | Abhishek Prakash',
   'about': 'About Abhishek Prakash, Digital Marketing Strategist, Dubai',
   'services': 'Digital Marketing Services in Dubai | Abhishek Prakash',
   'clients': 'Clients & Brands | Abhishek Prakash, Digital Marketer Dubai',
   'kannur': 'Digital Marketing Specialist in Kannur | Abhishek Prakash',
   'kozhikode': 'Digital Marketing Strategist in Kozhikode & Calicut',
   'blog': 'Digital Marketing Blog | Abhishek Prakash',
-  'contact': 'Contact a Digital Marketing Expert in Dubai | Abhishek Prakash'}
+  'contact': 'Contact Abhishek Prakash | Digital Marketing Specialist, Dubai'}
 DESCS = {
-  'home': 'Abhishek Prakash, freelance digital marketer in Dubai: Meta Ads, performance marketing and lead generation for UAE brands, plus Kerala. 7+ years, 12+ brands.',
-  'about': 'Abhishek Prakash built a 3.2M-follower travel page and now leads performance marketing and content for brands in Dubai, the UAE and India.',
+  'home': 'Abhishek Prakash, digital marketing specialist in Dubai: performance marketing, SEO, content and lead generation. Open to full-time roles and freelance work.',
+  'hire': 'Digital marketing specialist and executive in Dubai, open to full-time roles. See experience, skills and education, download the CV or arrange an interview.',
+  'industries': 'How Abhishek Prakash markets Dubai real estate companies, restaurants and cafés, beauty salons, online stores and small businesses, with real examples.',
+  'about': 'Abhishek Prakash built a 3.2M-follower travel page, then learned to sell with it. His story from creator in Kerala to digital marketer in Dubai.',
   'services': 'Digital marketing services in Dubai from a freelance specialist: Meta Ads, performance marketing, lead generation, Google Ads, SEO, social media and content.',
-  'clients': 'Brands grown by Dubai digital marketer Abhishek Prakash: Zee Real Estate, Modus D3, Ethra, Unicorn Bakes, WrapShap, The District and more.',
+  'clients': 'The brands Abhishek Prakash has worked with in Dubai, Kerala and beyond, and his part in each: marketing he ran, in-house work, websites and content.',
   'kannur': 'Digital marketing specialist for Kannur businesses: Meta Ads, social media, SEO and lead generation. Payyanur brands grown since 2020. Case studies and FAQs.',
-  'kozhikode': 'Digital marketing strategist for Kozhikode (Calicut) businesses: Meta Ads, social media, content, SEO and lead generation, with 7+ years across Kerala and UAE.',
-  'contact': 'Hire a freelance digital marketing expert in Dubai for Meta Ads, social media marketing, content and lead generation. Replies within 24 hours.',
+  'kozhikode': 'Digital marketing strategist for Kozhikode (Calicut) businesses: Meta Ads, social media, content, SEO and lead generation, with 5+ years across Kerala and UAE.',
+  'contact': 'Contact Abhishek Prakash in Dubai about a full-time marketing role or a freelance project. Separate forms for recruiters and businesses, plus WhatsApp.',
 }
 DESCS['blog'] = 'Practical digital marketing guides on Meta Ads, SEO, social media and local marketing for businesses in Dubai, Kannur, Kozhikode and across Kerala.'
-for _p in POSTS + SERVICE_PAGES + CASE_STUDIES:
+for _p in POSTS + SERVICE_PAGES + CASE_STUDIES + INDUSTRIES:
     TITLES[_p['id']] = _p['seo_title']
     DESCS[_p['id']] = _p['desc']
 TITLES['kerala'] = 'Digital Marketing Expert in Kerala | Abhishek Prakash'
@@ -461,8 +582,8 @@ TITLES['freelance-dubai'] = 'Hire a Freelance Digital Marketer in Dubai | Abhish
 DESCS['freelance-dubai'] = 'How hiring a freelance digital marketer in Dubai works: services, pricing models, the first 90 days, freelancer vs agency, and the questions to ask.'
 TITLES['payyanur'] = 'Digital Marketer in Payyanur, Kannur | Abhishek Prakash'
 DESCS['payyanur'] = 'Digital marketer for Payyanur businesses: Meta Ads, Instagram, content and lead generation. Worked with Unicorn Bakes, Brandvo Digital and Land4Sale Payyanur.'
-TITLES['case-studies'] = 'Digital Marketing Case Studies | Abhishek Prakash'
-DESCS['case-studies'] = 'Case studies from Abhishek Prakash: @TheWorldStories (3.2M followers), Unicorn Bakes, Zee Real Estate, and websites he designed and built.'
+TITLES['case-studies'] = 'Digital Marketing Portfolio & Case Studies | Abhishek'
+DESCS['case-studies'] = 'Digital marketing case studies by Abhishek Prakash: Unicorn Bakes, @TheWorldStories, a business consultancy, Zee Real Estate, Dr. Sara Hashemi and four websites.'
 
 body = ''.join(f'<div data-page="{p}" data-title="{TITLES.get(p, "Abhishek Prakash")}">{fill(grab("PAGE", p))}</div>' for p in pages)
 import base64 as _b64
@@ -499,39 +620,47 @@ for f in os.listdir(PHOTO_DIR):
 for f in os.listdir(LOGO_DIR):
     shutil.copy(os.path.join(LOGO_DIR, f), os.path.join(H, 'img', 'logos', f))
 
-FORM_NETLIFY = '<form class="form" id="contact-form" name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" novalidate><input type="hidden" name="form-name" value="contact"><p hidden><label>Leave this empty: <input name="bot-field"></label></p>'
+FORM_SUBJECT = {'career-enquiry': 'Career enquiry from abhishekreally.com', 'freelance-enquiry': 'Freelance enquiry from abhishekreally.com'}
+def netlify_forms(s):
+    """Turn <form data-form="name"> into a Netlify form: works without JavaScript (posts to /thanks), main.js upgrades it to an inline message.
+    'subject' sets the subject line of the notification email, 'page' records where the visitor came from."""
+    return re.sub(r'<form class="form" data-form="([\w-]+)" novalidate>', lambda m: (
+        f'<form class="form" data-form="{m[1]}" name="{m[1]}" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">'
+        f'<input type="hidden" name="form-name" value="{m[1]}"><input type="hidden" name="subject" value="{FORM_SUBJECT[m[1]]}"><input type="hidden" name="page" value="">'
+        f'<p hidden><label>Leave this empty: <input name="bot-field"></label></p>'), s)
 
 # ---- structured data (JSON-LD) for search engines ----
 import json as _json, html as _html
-_faq = re.findall(r'<summary><span class="q">Q\d+</span>(.*?)<span class="pm"></span></summary><div class="ans">(.*?)</div>', parts['faq'], re.S)
+_faq = re.findall(r'<summary>(.*?)<span class="pm"></span></summary><div class="ans">(.*?)</div>', parts['faq'], re.S)
 _faq = [(_html.unescape(re.sub('<[^>]+>', '', q)).strip(), _html.unescape(re.sub('<[^>]+>', '', a)).strip()) for q, a in _faq]
 PERSON = {"@type": "Person", "@id": "https://abhishekreally.com/#person", "name": "Abhishek Prakash",
-  "jobTitle": "Digital Marketing Specialist", "description": "Dubai-based digital marketing specialist, performance marketer and content strategist with 7+ years of experience across India and the UAE.",
-  "url": "https://abhishekreally.com/", "image": {"@type": "ImageObject", "url": "https://abhishekreally.com/img/abhishek-suit.jpg", "width": 1000, "height": 900},
-  "alumniOf": {"@type": "EducationalOrganization", "name": "Digital Academy 360"}, "nationality": {"@type": "Country", "name": "India"}, "email": "mailto:abhisheksayyy@gmail.com", "telephone": "+971588615423",
+  "jobTitle": "Digital Marketing Specialist", "description": "Dubai-based digital marketing specialist, performance marketer and content strategist with 5+ years of experience across India and the UAE.",
+  "url": "https://abhishekreally.com/", "image": {"@type": "ImageObject", "url": "https://abhishekreally.com/img/abhishek-headshot.webp", "width": 579, "height": 640},
+  "alumniOf": [{"@type": "EducationalOrganization", "name": "Digital Academy 360"}, {"@type": "CollegeOrUniversity", "name": "Kannur University"}], "knowsLanguage": ["en", "ml", "hi"], "nationality": {"@type": "Country", "name": "India"}, "email": "mailto:abhisheksayyy@gmail.com", "telephone": "+971588615423",
   "address": {"@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE"},
-  "hasOccupation": {"@type": "Occupation", "name": "Freelance Digital Marketer", "occupationLocation": [{"@type": "City", "name": "Dubai"}, {"@type": "Country", "name": "United Arab Emirates"}],
+  "hasOccupation": {"@type": "Occupation", "name": "Digital Marketing Specialist", "occupationLocation": [{"@type": "City", "name": "Dubai"}, {"@type": "Country", "name": "United Arab Emirates"}],
                     "skills": "Meta Ads, performance marketing, lead generation, Google Ads, SEO, social media marketing, content strategy"},
   "sameAs": ["https://www.linkedin.com/in/prakashabhishek", "https://www.instagram.com/abhishekdigitalasia/", "https://g.page/r/Ccn8e79FhoryEBM"],
   "knowsAbout": ["Digital Marketing", "Performance Marketing", "Meta Ads", "Facebook Ads", "Instagram Ads", "Social Media Marketing", "Content Strategy", "Lead Generation", "Influencer Marketing", "Brand Positioning", "Video Content Direction", "Google Ads", "SEO", "Real Estate Marketing"]}
 LLMS_INTRO = """# Abhishek Prakash
 
-> Abhishek Prakash is a digital marketing specialist, performance marketer and content strategist with 7+ years of experience across India and the UAE. He is based in Dubai and works with businesses in Dubai, the UAE and across Kerala, India (including Payyanur, Kannur and Kozhikode). Website: https://abhishekreally.com
+> Abhishek Prakash is a digital marketing specialist, performance marketer and content strategist with 5+ years of experience across India and the UAE. He is based in Dubai and works with businesses in Dubai, the UAE and across Kerala, India (including Payyanur, Kannur and Kozhikode). Website: https://abhishekreally.com
 
 ## Key facts
 
-- Works as a freelance digital marketer in Dubai (by project, monthly or as a consultant) for businesses in Dubai, the wider UAE and Kerala.
-- Services: Meta Ads (Facebook and Instagram ads), performance marketing, Google Ads, SEO, social media marketing, content strategy and video scripts, lead generation, Google Business Profile and local SEO, marketing consulting.
-- Results: an average 10-15X ROAS on Meta Ads across the brands he manages. 12+ brands grown across the UAE and India.
-- Built @TheWorldStories, a travel page on Twitter he created in 2011 that grew to 3.2M+ followers and was the most-followed travel page on Twitter in 2016 (archived: https://web.archive.org/web/20170726141138/twitter.com/theworldstories).
-- Experience: Unicorn Bakes, Payyanur (2020-2024, digital marketing and social media growth); Head of Marketing at Zee Real Estate and Modus D3, Dubai (Aug-Oct 2026).
+- Open to full-time digital marketing roles in Dubai and available for interviews there: https://abhishekreally.com/hire-me
+- Also works as a freelance digital marketer (by project, monthly or as a consultant) for businesses in Dubai, the wider UAE and Kerala.
+- Services: Meta Ads (Facebook and Instagram ads), performance marketing, Google Ads, SEO, social media marketing, content strategy and video scripts, influencer marketing, lead generation, website design and optimisation, Google Business Profile and local SEO, marketing consulting.
+- Results: 10-15X return on ad spend on the Meta Ads campaigns he ran for Unicorn Bakes, a cake shop in Payyanur, Kerala (2020-2024), and 13X for a business consultancy in Dubai (2025-2026). These are campaign results for two businesses, not an average or a forecast. Has worked with 12+ brands in the UAE, India and Pakistan.
+- Built @TheWorldStories, a travel page on Twitter he created in 2011 that grew to 3.2M+ followers without ads and was among the most-followed travel pages in its category in 2016 (archived: https://web.archive.org/web/20170726141138/twitter.com/theworldstories).
+- Experience: Digital Marketing and Social Media Lead at Unicorn Bakes, Payyanur (2020-2024); digital marketing, Meta Ads and lead generation for a business consultancy in Dubai (2025-2026); Head of Marketing at Zee Real Estate and Modus D3, Dubai (Aug-Oct 2026).
 - Clients include Zee Real Estate, Modus D3, Brandvo Digital, Ethra, SAJ Realty, Ruyah by Naas, Unicorn Bakes, K1 Kitchen Gallery, WrapShap, Auto Jota, The District and Land4Sale Payyanur.
-- Education: Post Graduate Program in Digital Marketing, Digital Academy 360 (2023); Bachelor of Business Management (BBM), 2014-2017.
+- Education: Post Graduate Program in Digital Marketing, Digital Academy 360 (2023); Diploma in Digital Marketing, Practix, Kozhikode (2018); Bachelor of Business Management (BBM), Kannur University, 2014-2017.
 - Google Business Profile: Abhishek Prakash | Digital Marketer in Payyanur (Edat, Payyanur, Kerala 670327): https://g.page/r/Ccn8e79FhoryEBM
 - Contact: abhisheksayyy@gmail.com, +971 58 861 5423 (phone and WhatsApp), https://abhishekreally.com/contact
 - Profiles: https://www.linkedin.com/in/prakashabhishek, https://www.instagram.com/abhishekdigitalasia/
 """
-SITE_UPDATED = '2026-12-14'   # bump when page content changes (sitemap lastmod, article dateModified)
+SITE_UPDATED = '2026-12-25'   # bump when page content changes (sitemap lastmod, article dateModified)
 WEBSITE = {"@type": "WebSite", "@id": "https://abhishekreally.com/#website", "url": "https://abhishekreally.com/", "name": "Abhishek Prakash",
   "alternateName": "abhishekreally.com", "inLanguage": "en", "publisher": {"@id": "https://abhishekreally.com/#person"}}
 def _ld(*nodes):
@@ -555,19 +684,19 @@ BUSINESS = {"@type": "ProfessionalService", "@id": "https://abhishekreally.com/#
   "areaServed": [{"@type": "City", "name": n} for n in ["Payyanur", "Kannur", "Kozhikode", "Kasaragod"]] + [{"@type": "State", "name": "Kerala"}, {"@type": "City", "name": "Dubai"}],
   "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "19:00"}]}
 LD = {
-  'home': _ld(WEBSITE, PERSON, BUSINESS, FAQNODE, SERVNODE),
+  'home': _ld(WEBSITE, PERSON, BUSINESS, SERVNODE),
   'about': _ld({"@type": "ProfilePage", "url": "https://abhishekreally.com/about", "name": "About Abhishek Prakash", "mainEntity": {"@id": "https://abhishekreally.com/#person"}, "dateModified": SITE_UPDATED},
                PERSON, _crumbs(("About", "https://abhishekreally.com/about"))),
   'services': _ld(PERSON, SERVNODE, FAQNODE, _crumbs(("Services", "https://abhishekreally.com/services"))),
   'contact': _ld({"@type": "ContactPage", "url": "https://abhishekreally.com/contact", "name": "Contact Abhishek Prakash", "about": {"@id": "https://abhishekreally.com/#person"}},
-                 PERSON, FAQNODE, _crumbs(("Contact", "https://abhishekreally.com/contact"))),
+                 PERSON, _crumbs(("Contact", "https://abhishekreally.com/contact"))),
   'clients': _ld({"@type": "CollectionPage", "url": "https://abhishekreally.com/clients", "name": "Clients and brands", "about": {"@id": "https://abhishekreally.com/#person"}},
                  PERSON, _crumbs(("Clients", "https://abhishekreally.com/clients"))),
   'kannur': None,
 }
 
 _kp = grab('PAGE', 'kannur')
-_kfaq = [(_html.unescape(re.sub('<[^>]+>', '', q)).strip(), _html.unescape(re.sub('<[^>]+>', '', a)).strip()) for q, a in re.findall(r'<summary><span class="q">Q\d+</span>(.*?)<span class="pm"></span></summary><div class="ans">(.*?)</div>', _kp, re.S)]
+_kfaq = [(_html.unescape(re.sub('<[^>]+>', '', q)).strip(), _html.unescape(re.sub('<[^>]+>', '', a)).strip()) for q, a in re.findall(r'<summary>(.*?)<span class="pm"></span></summary><div class="ans">(.*?)</div>', _kp, re.S)]
 LD['kannur'] = _ld(
   {"@type": "Service", "name": "Digital marketing in Kannur", "serviceType": "Digital Marketing", "provider": {"@id": "https://abhishekreally.com/#person"},
    "areaServed": [{"@type": "City", "name": n} for n in ["Kannur", "Payyanur", "Kozhikode"]] + [{"@type": "State", "name": "Kerala"}],
@@ -576,7 +705,7 @@ LD['kannur'] = _ld(
   PERSON,
   {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _kfaq]})
 _zp = grab('PAGE', 'kozhikode')
-_zfaq = [(_html.unescape(re.sub('<[^>]+>', '', q)).strip(), _html.unescape(re.sub('<[^>]+>', '', a)).strip()) for q, a in re.findall(r'<summary><span class="q">Q\d+</span>(.*?)<span class="pm"></span></summary><div class="ans">(.*?)</div>', _zp, re.S)]
+_zfaq = [(_html.unescape(re.sub('<[^>]+>', '', q)).strip(), _html.unescape(re.sub('<[^>]+>', '', a)).strip()) for q, a in re.findall(r'<summary>(.*?)<span class="pm"></span></summary><div class="ans">(.*?)</div>', _zp, re.S)]
 LD['kozhikode'] = _ld(
   {"@type": "Service", "name": "Digital marketing in Kozhikode (Calicut)", "serviceType": "Digital Marketing", "provider": {"@id": "https://abhishekreally.com/#person"},
    "areaServed": [{"@type": "City", "name": "Kozhikode", "alternateName": "Calicut"}, {"@type": "State", "name": "Kerala"}], "description": DESCS['kozhikode']},
@@ -590,14 +719,14 @@ for _p in POSTS:
     _u = "https://abhishekreally.com/" + _p['slug']
     LD[_p['id']] = _ld({"@type": "BlogPosting", "headline": _p['title'], "description": _p['desc'], "datePublished": _p.get('date', DATE), "dateModified": SITE_UPDATED,
         "author": {"@type": "Person", "@id": "https://abhishekreally.com/#person", "name": "Abhishek Prakash", "url": "https://abhishekreally.com/about"}, "publisher": {"@id": "https://abhishekreally.com/#person"},
-        "mainEntityOfPage": _u, "url": _u, "image": "https://abhishekreally.com/img/og-image.jpg", "articleSection": _p['category'], "inLanguage": "en"},
+        "mainEntityOfPage": _u, "url": _u, "image": "https://abhishekreally.com/img/og-image-2026-12b.jpg", "articleSection": _p['category'], "inLanguage": "en"},
       {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abhishekreally.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://abhishekreally.com/blog"}, {"@type": "ListItem", "position": 3, "name": _p['title'], "item": _u}]},
       PERSON)
 SITE = 'https://abhishekreally.com'
 # ---- structured data for service pages, case studies, Kerala and freelance pages ----
 def _strip(x): return _html.unescape(re.sub('<[^>]+>', '', x)).strip()
 def _faqnode(items): return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": _strip(q), "acceptedAnswer": {"@type": "Answer", "text": _strip(a)}} for q, a in items]}
-def _page_faq(pid): return re.findall(r'<summary><span class="q">Q\d+</span>(.*?)<span class="pm"></span></summary><div class="ans">(.*?)</div>', grab('PAGE', pid), re.S)
+def _page_faq(pid): return re.findall(r'<summary>(.*?)<span class="pm"></span></summary><div class="ans">(.*?)</div>', grab('PAGE', pid), re.S)
 AREAS = [{"@type": "City", "name": "Dubai"}, {"@type": "Country", "name": "United Arab Emirates"}, {"@type": "State", "name": "Kerala"}]
 for _s in SERVICE_PAGES:
     _u = SITE + '/' + _s['slug']
@@ -613,9 +742,18 @@ for _c in CASE_STUDIES:
     LD[_c['id']] = _ld({"@type": "Article", "headline": _strip(_c['h1']), "description": _c['desc'], "url": _u, "mainEntityOfPage": _u,
                         "author": {"@type": "Person", "@id": "https://abhishekreally.com/#person", "name": "Abhishek Prakash", "url": SITE + "/about"},
                         "publisher": {"@id": "https://abhishekreally.com/#person"}, "datePublished": SITE_UPDATED, "dateModified": SITE_UPDATED,
-                        "image": SITE + ("/img/" + _c['shot'] + ".webp" if _c.get('shot') else "/img/og-image.jpg"),
+                        "image": SITE + ("/img/" + _c['thumb'] + ".webp" if _c.get('thumb') else "/img/og-image-2026-12b.jpg"),
                         "about": {"@type": "WebSite", "name": _c['name'], "url": _c['url']} if _c.get('url') else _c['name'], "inLanguage": "en"},
                        PERSON, _crumbs(("Case studies", SITE + "/case-studies"), (_c['crumb'], _u)))
+LD['hire'] = _ld({"@type": "WebPage", "@id": SITE + "/hire-me", "url": SITE + "/hire-me", "name": TITLES['hire'], "description": DESCS['hire'], "about": {"@id": SITE + "/#person"}, "mainEntity": {"@id": SITE + "/#person"}},
+    PERSON, _faqnode(_page_faq('hire')), _crumbs(("Hire me", SITE + "/hire-me")))
+LD['industries'] = _ld({"@type": "CollectionPage", "url": SITE + "/industries", "name": "Marketing by industry in Dubai", "about": {"@id": SITE + "/#person"},
+    "hasPart": [{"@type": "WebPage", "name": d['name'], "url": SITE + '/' + d['slug']} for d in INDUSTRIES]}, PERSON, _crumbs(("Industries", SITE + "/industries")))
+for _d in INDUSTRIES:
+    _u = SITE + '/' + _d['slug']
+    LD[_d['id']] = _ld({"@type": "Service", "name": _d['name'], "serviceType": "Digital Marketing", "url": _u, "description": _d['desc'], "provider": {"@id": SITE + "/#person"},
+                        "audience": {"@type": "BusinessAudience", "audienceType": _d['card']}, "areaServed": AREAS[:2]},
+                       PERSON, _faqnode(_d['faq']), _crumbs(("Industries", SITE + "/industries"), (_d['crumb'], _u)))
 LD['kerala'] = _ld({"@type": "Service", "name": "Digital marketing in Kerala", "serviceType": "Digital Marketing", "url": SITE + "/digital-marketing-expert-kerala",
     "provider": {"@id": "https://abhishekreally.com/#person"}, "areaServed": [{"@type": "State", "name": "Kerala"}] + [{"@type": "City", "name": n} for n in ["Kannur", "Kozhikode", "Kochi", "Thrissur", "Malappuram", "Thiruvananthapuram"]],
     "description": DESCS['kerala']}, PERSON, _faqnode(_page_faq('kerala')), _crumbs(("Digital marketing in Kerala", SITE + "/digital-marketing-expert-kerala")))
@@ -625,7 +763,7 @@ LD['payyanur'] = _ld({"@type": "Service", "name": "Digital marketing in Payyanur
 LD['freelance-dubai'] = _ld({"@type": "Service", "name": "Freelance digital marketing in Dubai", "serviceType": "Digital Marketing", "url": SITE + "/freelance-digital-marketer-dubai",
     "provider": {"@id": "https://abhishekreally.com/#person"}, "areaServed": [{"@type": "City", "name": "Dubai"}, {"@type": "Country", "name": "United Arab Emirates"}],
     "description": DESCS['freelance-dubai']}, PERSON, _faqnode(_page_faq('freelance-dubai')), _crumbs(("Freelance digital marketer in Dubai", SITE + "/freelance-digital-marketer-dubai")))
-FAVICON = '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png"><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#f6f3ed">'
+FAVICON = '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png"><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#f7f7f4">'
 FILES = {'thanks': 'thanks', 'notfound': '404'}
 POST_IDS = {x['id'] for x in POSTS}
 POST_CAT = {x['id']: x['category'] for x in POSTS}
@@ -639,17 +777,17 @@ for p in pages + ['thanks', 'notfound']:
           f'<meta property="og:type" content="{"article" if is_post else ("profile" if p == "about" else "website")}">'
           f'<meta property="og:title" content="{_t}"><meta property="og:description" content="{_d}"><meta property="og:locale" content="en_AE">'
           f'<meta property="og:site_name" content="Abhishek Prakash"><meta property="og:url" content="{canon}">'
-          f'<meta property="og:image" content="{SITE}/img/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+          f'<meta property="og:image" content="{SITE}/img/og-image-2026-12b.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
           f'<meta property="og:image:alt" content="Abhishek Prakash, digital marketing specialist in Dubai">'
           f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{_t}"><meta name="twitter:description" content="{_d}">'
-          f'<meta name="twitter:image" content="{SITE}/img/og-image.jpg"><meta name="author" content="Abhishek Prakash">')
+          f'<meta name="twitter:image" content="{SITE}/img/og-image-2026-12b.jpg"><meta name="author" content="Abhishek Prakash">')
     if is_post:
         og += (f'<meta property="article:published_time" content="{POST_DATE[p]}"><meta property="article:modified_time" content="{SITE_UPDATED}">'
                f'<meta property="article:author" content="{SITE}/about"><meta property="article:section" content="{POST_CAT[p]}">')
     if p == 'about':
         og += '<meta property="profile:first_name" content="Abhishek"><meta property="profile:last_name" content="Prakash">'
-    if p == 'home':
-        og += f'<link rel="preload" as="image" href="/img/abhishek-portrait.jpg" imagesrcset="{HERO_SRCSET}" imagesizes="{HERO_SIZES}" fetchpriority="high">'
+    if p in ('home', 'about', 'hire'):
+        og += f'<link rel="preload" as="image" href="/img/abhishek-bw.webp" imagesrcset="{HERO_SRCSET}" imagesizes="{HERO_SIZES}" fetchpriority="high">'
     if p in ('thanks', 'notfound'):
         og = '<meta name="robots" content="noindex">'
     html = f'''<!doctype html>
@@ -669,9 +807,9 @@ for p in pages + ['thanks', 'notfound']:
 </head>
 <body data-current="{NAV_KEY.get(p, p)}">
 {links(fill(header), 'mpa')}
-<main class="wrap"><div class="frame">
-{links(fill(grab("PAGE", p)), 'mpa').replace('<form class="form" id="contact-form" novalidate>', FORM_NETLIFY)}
-{links(fill(footer), 'mpa').replace('</div></div>', '</div></main>', 1)}
+<main class="wrap" id="main"><div class="frame">
+{netlify_forms(links(fill(grab("PAGE", p)), 'mpa'))}
+{links(fill(footer), 'mpa').replace('</div></div>\n<footer', '</div></main>\n<footer', 1)}
 <script src="/{JS_FILE}" defer></script>
 </body>
 </html>
@@ -683,8 +821,11 @@ for f in ['favicon.ico', 'favicon-32.png', 'favicon-48.png', 'favicon-96.png', '
 os.makedirs(os.path.join(H, 'img', 'brand'), exist_ok=True)
 for f in ['mark.svg', 'mark-lime.svg', 'logo-mark-1024.png', 'wa-glyph-white.svg', 'wa-glyph-green.svg']:
     shutil.copy(os.path.join(SRC, 'brand', f), os.path.join(H, 'img', 'brand', f))
-shutil.copy(os.path.join(SRC, 'brand', 'og-image.jpg'), os.path.join(H, 'img', 'og-image.jpg'))
-open(os.path.join(H, 'site.webmanifest'), 'w', encoding='utf-8').write('{"name":"Abhishek Prakash","short_name":"Abhishek","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}],"theme_color":"#f6f3ed","background_color":"#f6f3ed","display":"standalone","start_url":"/"}')
+shutil.copy(os.path.join(SRC, 'cv', PROFILE.CV_FILE), os.path.join(H, PROFILE.CV_FILE))
+shutil.copy(os.path.join(SRC, 'brand', 'og-image.jpg'), os.path.join(H, 'img', 'og-image-2026-12b.jpg'))
+for _old in ('og-image.jpg', 'og-image-2026-12.jpg'):  # old addresses, still used by past shares
+    shutil.copy(os.path.join(SRC, 'brand', 'og-image.jpg'), os.path.join(H, 'img', _old))
+open(os.path.join(H, 'site.webmanifest'), 'w', encoding='utf-8').write('{"name":"Abhishek Prakash","short_name":"Abhishek","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}],"theme_color":"#f7f7f4","background_color":"#f7f7f4","display":"standalone","start_url":"/"}')
 shutil.copy(os.path.join(SRC, 'brand', 'mark.svg'), os.path.join(H, 'favicon.svg'))
 open(os.path.join(H, 'netlify.toml'), 'w', encoding='utf-8').write('''[build]
   publish = "."
@@ -710,7 +851,12 @@ open(os.path.join(H, 'netlify.toml'), 'w', encoding='utf-8').write('''[build]
   to = "/case-studies.html"
   status = 200
   force = true
-# Removed case study (Nov 2026)
+[[redirects]]
+  from = "/industries"
+  to = "/industries.html"
+  status = 200
+  force = true
+# old case study address, retired
 [[redirects]]
   from = "/case-studies/fairmont"
   to = "/case-studies"
