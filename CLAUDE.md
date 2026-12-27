@@ -32,16 +32,17 @@ Preview locally: `python3 tools/serve.py` → http://localhost:8000. (Internal l
 | `src/cv/` | `cv.html` (source) and `Abhishek-Prakash-CV.pdf` (served at `/Abhishek-Prakash-CV.pdf`). Regenerate with `node tools/make_cv.js`. |
 | `docs/analytics.md` | GA4 events and set-up steps. |
 | `src/posts.py` | The six blog articles (title, SEO title, description, category, HTML body). `build.py` turns each into a page plus the blog index. |
-| `src/styles.css` | All styles, rewritten 25 Dec 2026. Design tokens are at the top in `:root`; breakpoints (1180, 1020, 760, 460) are at the end. |
+| `src/styles.css` | All styles, reworked 27 Dec 2026. Design tokens are at the top in `:root`; breakpoints (1180, 1020, 760, 460) are at the end. |
 | `src/main.js` | Page behaviour: hash routing (preview only), reveal-on-scroll, follower chart, image viewer, mobile menu, enquiry forms, GA4 events, copy buttons. |
 | `src/chat.js` | "AP Assistant" chat widget (concatenated after main.js at build time). |
 | `src/brand/` | Logo SVGs, favicon/app icons, official WhatsApp glyphs (from WhatsApp's brand pack; use unmodified). |
 | `src/logos/` | Client logos (supplied by Abhishek). |
 | `src/photos/` | `abhishek-bw` (cut-out for home, About, Career), `abhishek-face` (small avatar), `abhishek-headshot` (JSON-LD), `unicorn-*` (posters from the shop's Instagram), `reel-*` (reel covers), `site-*` (website screenshots). Images are cached for a year: rename a file when replacing it. |
-| `src/fonts/` | Self-hosted, OFL: Archivo Display (condensed, headings), Archivo (body), Newsreader text regular + italic (intros, captions). |
+| `src/fonts/` | Self-hosted, OFL: Newsreader Display (headings, numbers), Archivo (text), Archivo Display (CV only). |
 | `build.py` | Templating, per-page SEO titles/descriptions (`TITLES`, `DESCS`), JSON-LD structured data (`LD`), sitemap, robots, netlify.toml, 404/thanks pages, zip. |
 | `tools/make_icons.js` | Regenerates favicon PNGs from `src/brand/mark*.svg` (needs Playwright). |
-| `tools/make_og.js` | Regenerates the 1200×630 social share card `src/brand/og-image.jpg` (needs Playwright). |
+| `tools/make_og.js` | Regenerates the 1200×630 share cards in `src/brand/og/` (needs Playwright). |
+| `tools/make_sizes.py` | Writes the 480 px WebP copies in `src/photos/sizes/` (needs Pillow). |
 | `tools/serve.py` | Local preview server with Netlify-style clean URLs. |
 
 ### Template tokens used in pages.html / posts.py
@@ -52,7 +53,7 @@ Preview locally: `python3 tools/serve.py` → http://localhost:8000. (Internal l
 - `{{photo:name}}` → photo from `src/photos/`. `{{photo:name|lazy}}` adds `loading="lazy"` (use below the fold only).
 - `{{brandmark}}` → the AP logo (inline SVG from `src/brand/inline.svg`).
 - `{{waicon}}` → official white WhatsApp glyph.
-- `{{partname}}` → a `<!--PART:partname-->` block (`faq`, `socials`, `clients`, `logo-wall`, `project-form`, `career-form`). Generated in build.py: `home-list`, `svc-list`, `svc-full`, `cv-rows`, `jobs`, `glance`, `skills`, `edu-items`, `certs`, `testimonials`, `hire-cases`, `home-blog`, `ind-list`, `picks`, `tws-chart`, `tws-chart-short`, `zee-reels`, `wa-business`, `wa-career`, `cv`.
+- `{{partname}}` → a `<!--PART:partname-->` block (`faq`, `socials`, `clients`, `logo-wall`, `project-form`, `career-form`). Generated in build.py: `home-cases`, `home-list`, `svc-groups`, `svc-jump`, `timeline`, `testimonials-home`, `svc-list`, `svc-full`, `cv-rows`, `jobs`, `glance`, `skills`, `edu-items`, `certs`, `testimonials`, `hire-cases`, `home-blog`, `ind-list`, `picks`, `tws-chart`, `tws-chart-short`, `zee-reels`, `wa-business`, `wa-career`, `cv`.
 
 ### Adding things
 
@@ -86,15 +87,24 @@ Keep all copy consistent with these. Do not invent clients, numbers, testimonial
 - **Contact:** abhisheksayyy@gmail.com · +971 58 861 5423 (also used as the WhatsApp number — confirm with Abhishek if unsure) · LinkedIn linkedin.com/in/prakashabhishek · Instagram instagram.com/abhishekdigitalasia. X and Facebook were removed on request.
 - **Removed on request (don't bring back):** projects/work gallery, "Hi, Abhishek here" greeting, "Available" badges, the yellow ring graphic, blur animations, the lime full stop after "Abhishek" in the footer, "including the accounts I managed through Brandvo".
 
-## Design system (premium rebuild, 25 Dec 2026)
+## Design system (editorial redesign, 27 Dec 2026)
 
-- **Idea:** a marketer who builds attention and turns it into growth. Hero: "I build attention. I turn it into growth."
-- **Look:** near-white paper, near-black ink, the AP logo's lime used in full blocks (hero photo, method band, results, closing CTA) and nowhere as decoration. Square corners (`--r 3px`), hairline rules, no shadows, gradients, glass or stock/AI pictures. Tokens in `:root`: `--bg #f7f7f4`, `--paper #fff`, `--soft #ecede6`, `--ink #14150f`, `--muted #5b5d54`, `--line #d9dbd1`, `--lime #dfff4f`, `--night #14150f`.
-- **Type:** Archivo Display for headings and numbers, Archivo for text, Newsreader for intros, captions and quotes.
-- **Home order:** hero with two doors (business / hiring) → proof → selected work → story → method → services → clients → career → articles → closing CTA with two doors.
-- **Two journeys everywhere:** business = "Discuss a project" or WhatsApp; recruiter = "Arrange an interview" or "Download CV".
-- **Case studies:** facts, cover, result, challenge, goals, strategy, work, who did what, result, lessons, next step. "Who did what" must stay honest about the team. A project without pictures uses a number tile (`tile`).
+- **Idea:** attention first, then growth. Hero: "I grew an audience of 3.2 million. Now I grow businesses."
+- **Look:** near-white paper, near-black ink, hairline rules, square corners (`--r 3px`). The AP logo's lime is used in full blocks only (portrait, key result, consultation cell, closing CTA). No shadows, gradients, glass, stock or AI pictures. Tokens in `:root`.
+- **Type:** Newsreader Display (`src/fonts/newsreader-display-latin.woff2`, weight 430) for headings, numbers and quotes; Archivo for everything else. Archivo Display is kept only for the CV.
+- **Portrait:** the real black-and-white headshot. `abhishek-suit.*` looks AI-made, so don't use it.
+- **Home order:** hero with work mosaic → proof (`.ledger`) → selected work → also in the portfolio → four service groups → story and method → brands → testimonials → career → articles → closing CTA.
+- **Two journeys:** business = "Discuss a project" or WhatsApp; recruiter = "Arrange an interview" or "Download CV". A small script in the head (`JOURNEY`) remembers which one the visitor is on (`sessionStorage.journey`, `html.path-hire`). `.for-biz` and `.for-hire` switch the header button, WhatsApp text and phone action bar.
+- **Phone:** full-screen menu (`setMenu()` in main.js) and an action bar (`nav.bar`) on every page except contact. The bar hides while the hero buttons, a form or the closing CTA is on screen.
+- **Services:** four groups in `SERVICE_GROUPS` (landing.py), used on home and `/services`.
+- **Career timeline:** `TIMELINE` in profile_data.py, drawn on `/about` and `/hire-me` by `{{timeline}}`.
+- **Testimonials:** `TESTIMONIALS` in profile_data.py. While it is empty, home shows `TESTIMONIAL_PLACEHOLDERS` marked empty slots (set it to 0 to hide the section). Real quotes replace the slots. Never write one.
+- **Case studies:** facts, cover, result, challenge, goals, strategy, work, who did what, result, lessons, next step. `scope` in casework.py is the "My responsibilities" list. "Who did what" must stay honest about the team. A project without pictures uses a number tile (`tile`).
+- **Logos:** one ink colour through CSS filters (`LOGO_TONE` in build.py); the files themselves are untouched.
 - **Clients page** groups brands by relationship: marketing I ran, as Head of Marketing, websites, content planning, other work.
+- **Images:** run `python3 tools/make_sizes.py` after adding a photo. It writes 480 px WebP copies to `src/photos/sizes/`, and build.py adds the `srcset`.
+- **Share cards:** one per main page in `src/brand/og/`, from `node tools/make_og.js`. Bump `OG_V` in build.py when they change.
+- **Section headings** lose a trailing full stop at build time (`tidy_headings()`).
 - **Motion:** one short rise per block, the chart line draws once, small image zoom on hover. All off under `prefers-reduced-motion`.
 - **Logo:** Abhishek's own AP mark, recreated as SVG in `src/brand/`.
 - **AP Assistant (chat.js):** rule-based (no AI backend); opens itself once per visit after 10 s on desktop, a small note on phones, never on pages with a form.
@@ -113,7 +123,7 @@ Keep all copy consistent with these. Do not invent clients, numbers, testimonial
 - Per-page `<title>` and meta descriptions live in `TITLES` / `DESCS` in build.py (kept under ~60 / ~160 characters).
 - Each page has JSON-LD: WebSite on every page, plus Person, FAQPage (only where the FAQ is visible), Service list, ProfilePage, ContactPage, CollectionPage, BreadcrumbList, BlogPosting.
 - `SITE_UPDATED` in build.py drives sitemap `<lastmod>` and articles' `dateModified`. Bump it when content changes.
-- Open Graph / Twitter cards use `/img/og-image-2026-12b.jpg`, copied from `src/brand/og-image.jpg` (rename it in build.py when the picture changes, `/img` is cached for a year) (1200×630, from `tools/make_og.js`). Articles get `og:type=article` with published/modified times.
+- Open Graph / Twitter cards are per page: `src/brand/og/*.jpg` (1200×630), chosen by `OG_CARD` in build.py. Articles get `og:type=article` with published/modified times.
 - All `<img>` tags get width/height from the real file (prevents layout shift); the home hero is preloaded with `fetchpriority=high`; client logos are lazy-loaded and were palette-compressed (~75% smaller, visually identical).
 - Each article ends with "Related reading" links (`RELATED` in build.py) and "More articles" rotates, so every post and both location pages get internal links.
 - SEO audit done 16 Nov 2026 (internal links had been broken for hyphenated page ids such as `@google-first-page`; fixed).
@@ -132,6 +142,7 @@ Keep all copy consistent with these. Do not invent clients, numbers, testimonial
 - **`/contact`:** a chooser with two forms, `#project` (`freelance-enquiry`) and `#career` (`career-enquiry`). The career form is on two pages and must keep identical fields, because Netlify merges forms by name. The business form needs an email **or** a WhatsApp number. `netlify_forms()` in build.py adds the Netlify attributes. Without JS the forms post to `/thanks.html`.
 - **Links:** `@page#fragment` works; `{{cv}}` writes the CV link attributes.
 - **Keyword map:** home = digital marketing specialist Dubai; `/hire-me` = digital marketing executive Dubai; `/services` = digital marketing services Dubai; `/freelance-digital-marketer-dubai` = freelance digital marketer Dubai; `/services/*` = one service each in Dubai; `/industries/*` = marketing by industry in Dubai; Kerala pages keep their own towns.
+- Both forms also have "Send on WhatsApp instead", which opens WhatsApp with whatever has been filled in.
 - Don't add certificates, visa status, testimonials or campaign figures unless Abhishek supplies them.
 
 ## Speed setup (Dec 2026)

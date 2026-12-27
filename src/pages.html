@@ -7,16 +7,19 @@
       <nav class="nav" id="nav" aria-label="Main">
         <a href="@case-studies" data-nav="work">Work</a>
         <a href="@services" data-nav="services">Services</a>
-        <a href="@hire" data-nav="hire">Career</a>
         <a href="@about" data-nav="about">About</a>
+        <a href="@hire" data-nav="hire">Career</a>
         <a href="@blog" data-nav="blog">Blog</a>
         <a href="@contact" data-nav="contact">Contact</a>
-        <a class="nav-x" href="@contact#project">Discuss a project</a>
-        <a class="nav-x" {{cv}}>Download CV</a>
+        <div class="nav-more">
+          <div><p>I run a business</p><a class="btn btn-hot" href="@contact#project">Discuss a project</a><a class="btn btn-wa" href="{{wa-business}}" target="_blank" rel="noopener">{{waicon}}WhatsApp</a></div>
+          <div><p>I’m hiring</p><a class="btn btn-hot" href="@contact#career">Arrange an interview</a><a class="btn btn-line" {{cv}}>Download CV</a></div>
+        </div>
       </nav>
       <div class="head-cta">
-        <a class="wa-btn" href="{{wa-business}}" target="_blank" rel="noopener" aria-label="Message Abhishek on WhatsApp">{{waicon}}</a>
-        <a class="btn btn-hot btn-sm" href="@contact#project">Discuss a project</a>
+        <a class="wa-btn for-biz" href="{{wa-business}}" target="_blank" rel="noopener" aria-label="Message Abhishek on WhatsApp">{{waicon}}</a><a class="wa-btn for-hire" href="{{wa-career}}" target="_blank" rel="noopener" aria-label="Message Abhishek on WhatsApp">{{waicon}}</a>
+        <a class="btn btn-hot btn-sm for-biz" href="@contact#project">Discuss a project</a>
+        <a class="btn btn-hot btn-sm for-hire" href="@contact#career">Arrange an interview</a>
         <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
       </div>
     </div>
@@ -28,95 +31,56 @@
 <section class="hero">
   <div class="hero-copy">
     <h1><span class="kicker">Abhishek Prakash, digital marketing specialist in Dubai</span><span class="sr">: </span>
-      <span class="hero-line"><span>I build </span><span>attention. </span><span>I turn it </span><span>into growth.</span></span></h1>
-    <p class="lede">I’m Abhishek, a Dubai-based digital marketer combining performance marketing, creative strategy and content to help businesses turn attention into customers.</p>
-    <div class="doors">
-      <div class="door"><p class="door-h">I run a business</p><a class="btn btn-hot" href="@contact#project">Discuss a project</a><a class="more" href="{{wa-business}}" target="_blank" rel="noopener">WhatsApp me</a></div>
-      <div class="door"><p class="door-h">I’m hiring</p><a class="btn btn-line" href="@hire">Career profile</a><a class="more" {{cv}}>Download CV</a></div>
-    </div>
+      <span class="hero-line">I grew an audience of 3.2 million. <span>Now I grow businesses.</span></span></h1>
+    <p class="lede">I plan the campaigns, write the ideas and run the ads that turn attention into enquiries and sales. 5+ years with businesses in Dubai and Kerala, most recently as Head of Marketing at a Dubai property company.</p>
+    <div class="btn-row"><a class="btn btn-hot" href="@contact#project">Discuss a project</a><a class="btn btn-wa" href="{{wa-business}}" target="_blank" rel="noopener">{{waicon}}WhatsApp me</a></div>
+    <p class="hero-hire"><b>Hiring for a role in Dubai?</b> <span><a class="link" href="@hire">See my career profile</a> or <a class="link" {{cv}}>download my CV</a></span></p>
   </div>
-  <figure class="hero-fig">
-    <figcaption><b>Abhishek Prakash</b>Dubai, UAE</figcaption>
-    {{photo:abhishek-bw}}
+  <figure class="hero-vis">
+    <div class="mosaic">
+      <span class="m-me">{{photo:abhishek-bw}}</span>
+      <a class="m-tws" href="@cs-theworldstories"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="{{tws-path}}"/></svg><b>3.2M+</b><span>followers on my travel page</span></a>
+      <a class="m-work tall" href="@cs-zee-real-estate">{{photo:reel-zee-sharjah-villa}}</a>
+      <a class="m-work" href="@cs-unicorn-bakes">{{photo:unicorn-2024-04-30-on-30}}</a>
+      <a class="m-work" href="@cs-unicorn-bakes">{{photo:unicorn-2023-08-dream-onam}}</a>
+      <a class="m-work" href="@cs-dr-sara">{{photo:reel-sara-teeth-model}}</a>
+    </div>
+    <figcaption>With some of the work: reels I scripted for Zee Real Estate and Dr. Sara Hashemi, and campaigns for Unicorn Bakes.</figcaption>
   </figure>
 </section>
 
-<section class="block proof" aria-label="Results">
+<section class="proof" aria-label="Results">
   <ul class="ledger">
     <li><b>3.2M+</b><p>followers on @TheWorldStories, a travel page I started alone in 2011 and grew without ads.</p><p class="note">My own project, not a client’s. <a href="{{tws-archive}}" target="_blank" rel="noopener">Archived at 3.21M in July 2017</a>.</p></li>
     <li><b>10–15X</b><p>return on ad spend from the Meta Ads campaigns I ran for Unicorn Bakes, a cake shop in Kerala.</p><p class="note">One business, 2020 to 2024. Not a forecast for yours. <a href="@cs-unicorn-bakes">See the campaigns</a>.</p></li>
     <li><b>13X</b><p>return on ad spend from the Meta Ads campaigns I ran for a business consultancy in Dubai.</p><p class="note">2025 to 2026. The consultancy’s team closed the clients. <a href="@cs-consultancy">How it worked</a>.</p></li>
-    <li><b>5+ years</b><p>marketing for businesses in India and the UAE, most recently as Head of Marketing at Zee Real Estate and Modus D3 in Dubai.</p><p class="note">The creator years are extra. <a href="@hire">Career profile</a>.</p></li>
+    <li><b>5+ years</b><p>marketing for businesses in India and the UAE, up to Head of Marketing at Zee Real Estate and Modus D3.</p><p class="note">The creator years are extra. <a href="@hire">Career profile</a>.</p></li>
   </ul>
 </section>
 
 <section class="block" id="work">
   <div class="sec-head">
     <h2>Selected work</h2>
-    <p>Each one says what I did, what others did, and what came of it. <a class="link" href="@case-studies">All case studies</a></p>
+    <p>What I was responsible for, what the work looked like and what came of it. <a class="link" href="@case-studies">All case studies</a></p>
   </div>
-
-  <article class="feat uni">
-    <div class="feat-copy">
-      <p class="feat-meta">Marketing I ran, Payyanur, Kerala, 2020 to 2024</p>
-      <h3><a href="@cs-unicorn-bakes">Unicorn Bakes</a></h3>
-      <p>One cake shop, four years, everything online. I ran the Meta Ads, planned the calendar, came up with the campaigns, coordinated the shoots and brought in local influencers.</p>
-      <p class="feat-fig">10–15X return on ad spend on the Meta Ads campaigns I ran for the shop.</p>
-      <a class="more" href="@cs-unicorn-bakes">See the campaigns {{i:arrow}}</a>
-    </div>
-    <a class="uni-mo" href="@cs-unicorn-bakes" aria-label="Unicorn Bakes case study">
-      <span class="ph-in">{{photo:unicorn-shop-front|lazy}}</span><span class="ph-in">{{photo:unicorn-2023-08-dream-onam|lazy}}</span><span class="ph-in">{{photo:unicorn-2024-04-30-on-30|lazy}}</span><span class="ph-in">{{photo:unicorn-2023-11-lunch-box|lazy}}</span><span class="ph-in">{{photo:unicorn-2023-08-zomato|lazy}}</span>
-    </a>
-  </article>
-
-  <article class="feat tws bleed on-dark">
-    <div class="feat-copy">
-      <p class="feat-meta">My own creator project, 2011 to 2018</p>
-      <h3><a href="@cs-theworldstories">@TheWorldStories</a></h3>
-      <p>Before I worked for anyone, I started a travel page on Twitter and posted every day. No budget, no team, no paid promotion. It is where I learned what makes people stop.</p>
-      <a class="more" href="@cs-theworldstories">Read how it grew {{i:arrow}}</a>
-    </div>
-    {{tws-chart-short}}
-  </article>
-
-  <article class="feat zee">
-    <div class="feat-copy">
-      <p class="feat-meta">In-house role with a team, Dubai, 2026</p>
-      <h3><a href="@cs-zee-real-estate">Zee Real Estate and Modus D3</a></h3>
-      <p>As Head of Marketing I set the direction for a property company and its in-house agency, wrote the reel scripts, planned the calendars and kept a team of video editors moving.</p>
-      <p>These are three of the reels I scripted. There are more.</p>
-      <a class="more" href="@cs-zee-real-estate">Read the case study {{i:arrow}}</a>
-    </div>
-    {{zee-reels}}
-  </article>
-
-  <article class="feat fair">
-    <p class="fair-n" aria-hidden="true">13X</p>
-    <div class="feat-copy">
-      <p class="feat-meta">Marketing I ran, Dubai, 2025 to 2026</p>
-      <h3><a href="@cs-consultancy">A business consultancy in Dubai</a></h3>
-      <p>Moving country or opening a company is a big, slow decision. I ran the Meta Ads that got people from “maybe one day” to a conversation with the consultancy. The campaigns returned 13 times what was spent.</p>
-      <a class="more" href="@cs-consultancy">Read the case study {{i:arrow}}</a>
-    </div>
-  </article>
-
-  <article class="feat sara">
-    <a class="feat-vis" href="@cs-dr-sara" aria-label="Dr. Sara Hashemi case study"><span class="ph-in">{{photo:site-dr-sara|lazy}}</span><span class="ph-in phone">{{photo:site-dr-sara-mobile|lazy}}</span></a>
-    <div class="feat-copy">
-      <div><p class="feat-meta">Client of Modus D3, Dubai, 2026</p><h3><a href="@cs-dr-sara">Dr. Sara Hashemi</a></h3></div>
-      <div><p>A dentist’s website that leads to a booking, and reels that answer what patients are too shy to ask. I made the site and scripted the reels.</p><a class="more" href="@cs-dr-sara">Read the case study {{i:arrow}}</a></div>
-    </div>
-  </article>
-
+  {{home-cases}}
   <div class="w-list">
     <h3>Also in the portfolio</h3>
     {{home-list}}
   </div>
 </section>
 
-<section class="block">
+<section class="block services-b" id="services">
+  <div class="sec-head">
+    <h2>Four ways I can help</h2>
+    <p>Hire me for one job or to run several as one plan: by project, by month, or as a consultant. <a class="link" href="@freelance-dubai">How working with a freelancer goes</a></p>
+  </div>
+  {{svc-groups}}
+</section>
+
+<section class="block" id="story">
   <div class="story">
-    <h2>First I learned how attention works. <span class="ghost">Then I learned how to sell.</span></h2>
+    <h2>First I learned how attention works. Then I learned how to sell.</h2>
     <div class="prose">
       <p class="lede">In 2011 I started a travel page on Twitter and posted to it every day. I kept going for seven years. By 2017 more than 3.2 million people were following, and I had a good sense of what makes a stranger stop, look and come back tomorrow.</p>
       <p>Followers don’t pay a shop’s rent, though. At Unicorn Bakes in Kerala, and later at a property company in Dubai, the question changed from “did people like it?” to “did anyone buy it?”</p>
@@ -124,24 +88,12 @@
       <p><a class="more" href="@about">Read my story {{i:arrow}}</a></p>
     </div>
   </div>
-</section>
-
-<section class="method bleed">
-  <h2>How attention becomes growth</h2>
-  <ol>
+  <ol class="method" aria-label="How attention becomes growth">
     <li><b>Stop the scroll</b><p>An opening line or picture made for one kind of person, not for everyone.</p></li>
     <li><b>Give a reason to believe</b><p>Show the cake, the flat, the dentist. Real things and real people do more than adjectives.</p></li>
     <li><b>Make asking easy</b><p>One clear next step: a WhatsApp message, a short form or a call.</p></li>
     <li><b>Count what counts</b><p>Enquiries, cost and sales. Then the budget moves to whatever is working.</p></li>
   </ol>
-</section>
-
-<section class="block flush-top" id="services" style="border-top:0">
-  <div class="sec-head">
-    <h2>What I can do for your business</h2>
-    <p>Hire me for one of these or to run several as one plan: by project, by month, or as a consultant. <a class="link" href="@freelance-dubai">How working with a freelancer goes</a></p>
-  </div>
-  {{svc-list}}
 </section>
 
 <section class="block" id="clients">
@@ -151,7 +103,7 @@
   </div>
   {{logo-wall}}
 </section>
-{{testimonials}}
+{{testimonials-home}}
 
 <section class="block career bleed" id="recruiters">
   <div class="career-g">
@@ -185,6 +137,11 @@
   <figure class="about-photo"><span class="ph-in">{{photo:abhishek-bw}}</span><figcaption><b>Abhishek Prakash</b>, Dubai</figcaption></figure>
 </section>
 
+<section class="block flush" id="timeline" aria-labelledby="tl-h">
+  <div class="split-head"><h2 id="tl-h">Fifteen years on one line</h2><p>Seven as a creator, then the years I’ve worked for businesses. Choose a line to read more.</p></div>
+  {{timeline}}
+</section>
+
 <section class="chap">
   <p class="when">2011–2018<small>The creator years</small></p>
   <div>
@@ -196,6 +153,7 @@
     </div>
     <a class="more" href="@cs-theworldstories">See the growth, year by year {{i:arrow}}</a>
   </div>
+  <aside><a class="m-tws" href="@cs-theworldstories"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="{{tws-path}}"/></svg><b>3.21M</b><span>followers, archived July 2017</span></a></aside>
 </section>
 
 <section class="chap">
@@ -234,6 +192,7 @@
     </div>
     <a class="more" href="@cs-zee-real-estate">Read about the role {{i:arrow}}</a>
   </div>
+  <aside><figure>{{photo:reel-zee-golden-visa|lazy}}<figcaption>One of the reels I scripted for Zee Real Estate</figcaption></figure></aside>
 </section>
 
 <section class="chap">
@@ -269,6 +228,7 @@
     <div class="btn-row"><a class="btn btn-hot" href="@contact#project">Discuss a project</a><a class="btn btn-wa" href="{{wa-business}}" target="_blank" rel="noopener">{{waicon}}Message me on WhatsApp</a></div>
   </div>
 </section>
+<nav class="jump" aria-label="Service categories">{{svc-jump}}</nav>
 {{svc-full}}
 
 <section class="block">
@@ -330,6 +290,7 @@
 
 <section class="block" id="experience">
   <div class="split-head"><h2>Experience</h2><p>Latest first. My years as a creator are listed separately and aren’t counted in the 5+ years of professional work.</p></div>
+  {{timeline}}
   {{jobs}}
 </section>
 
@@ -380,8 +341,8 @@
 </section>
 <section class="block flush">
   <div class="ways" data-ways>
-    <a class="way" href="#project" data-way="project"><b>I run a business</b><span>Ads, content, SEO or a website</span></a>
-    <a class="way" href="#career" data-way="career"><b>I’m hiring</b><span>A role, an interview or a contract</span></a>
+    <a class="way" href="#project" data-way="project"><b>I run a business</b><span>Ads, content, SEO or a website. You get a plan and a quote.</span></a>
+    <a class="way" href="#career" data-way="career"><b>I’m hiring</b><span>A role, an interview or a contract. My CV is here too.</span></a>
   </div>
   <div class="way-panel" id="project" data-panel="project">{{project-form}}</div>
   <div class="way-panel" id="career" data-panel="career">{{career-form}}</div>
@@ -419,7 +380,7 @@
   </div>
   <div class="clients kerala">
     <div class="wm"><span class="plate">{{logo:unicorn-bakes}}</span><b>Unicorn Bakes</b><span>Cakes &amp; pastries · Payyanur, Kannur</span></div>
-    <div class="wm"><span class="plate dk">{{logo:brandvo-digital}}</span><b>Brandvo Digital</b><span>Digital agency · Payyanur, Kannur</span></div>
+    <div class="wm"><span class="plate">{{logo:brandvo-digital}}</span><b>Brandvo Digital</b><span>Digital agency · Payyanur, Kannur</span></div>
     <div class="wm"><span class="plate">{{logo:land4sale-payyanur}}</span><b>Land4Sale Payyanur</b><span>Land &amp; property · Payyanur, Kannur</span></div>
     <div class="wm"><span class="plate">{{logo:ruyah-by-naas}}</span><b>Ruyah by Naas</b><span>Salon &amp; designer lounge · Kozhikode</span></div>
   </div>
@@ -621,7 +582,7 @@
   </div>
   <div class="clients kerala c3">
     <div class="wm"><span class="plate">{{logo:unicorn-bakes}}</span><b>Unicorn Bakes</b><span>Customised cakes &amp; pastries · 2020–2024</span></div>
-    <div class="wm"><span class="plate dk">{{logo:brandvo-digital}}</span><b>Brandvo Digital</b><span>Digital agency · Payyanur</span></div>
+    <div class="wm"><span class="plate">{{logo:brandvo-digital}}</span><b>Brandvo Digital</b><span>Digital agency · Payyanur</span></div>
     <div class="wm"><span class="plate">{{logo:land4sale-payyanur}}</span><b>Land4Sale Payyanur</b><span>Land &amp; property · Payyanur</span></div>
   </div>
 </section>
@@ -711,7 +672,7 @@
   </div>
   <div class="clients kerala">
     <div class="wm"><span class="plate">{{logo:unicorn-bakes}}</span><b>Unicorn Bakes</b><span>Cakes &amp; pastries · Payyanur, Kannur</span></div>
-    <div class="wm"><span class="plate dk">{{logo:brandvo-digital}}</span><b>Brandvo Digital</b><span>Digital agency · Payyanur, Kannur</span></div>
+    <div class="wm"><span class="plate">{{logo:brandvo-digital}}</span><b>Brandvo Digital</b><span>Digital agency · Payyanur, Kannur</span></div>
     <div class="wm"><span class="plate">{{logo:land4sale-payyanur}}</span><b>Land4Sale Payyanur</b><span>Land &amp; property · Payyanur, Kannur</span></div>
     <div class="wm"><span class="plate">{{logo:ruyah-by-naas}}</span><b>Ruyah by Naas</b><span>Salon &amp; designer lounge · Kozhikode</span></div>
   </div>
@@ -927,6 +888,10 @@
   </div>
 </section>
 </div></div>
+<nav class="bar" aria-label="Quick contact">
+  <a class="btn btn-wa for-biz" href="{{wa-business}}" target="_blank" rel="noopener">{{waicon}}WhatsApp</a><a class="btn btn-hot for-biz" href="@contact#project">Discuss a project</a>
+  <a class="btn btn-line for-hire" {{cv}}>CV</a><a class="btn btn-hot for-hire" href="@contact#career">Arrange an interview</a>
+</nav>
 <footer class="foot-wrap">
   <div class="frame foot">
     <div class="foot-top">
@@ -935,7 +900,7 @@
         <p>I build attention and turn it into growth, for businesses in Dubai, the UAE and Kerala.</p>
       </div>
       <div><h2 class="foot-h">Site</h2><ul><li><a href="@case-studies">Work</a></li><li><a href="@clients">Clients</a></li><li><a href="@services">Services</a></li><li><a href="@hire">Career profile</a></li><li><a href="@about">About</a></li><li><a href="@blog">Blog</a></li><li><a href="@contact">Contact</a></li><li><a {{cv}}>Download CV</a></li></ul></div>
-      <div><h2 class="foot-h">Services</h2><ul><li><a href="@svc-meta-ads">Meta Ads</a></li><li><a href="@svc-google-ads">Google Ads</a></li><li><a href="@svc-performance">Performance marketing</a></li><li><a href="@svc-lead-generation">Lead generation</a></li><li><a href="@svc-social-media">Social media</a></li><li><a href="@svc-content">Content strategy</a></li><li><a href="@svc-influencer">Influencer marketing</a></li><li><a href="@svc-seo">SEO</a></li><li><a href="@svc-web">Website optimisation</a></li><li><a href="@svc-consulting">Consulting</a></li></ul></div>
+      <div><h2 class="foot-h">Services</h2><ul><li><a href="@svc-performance">Performance marketing</a></li><li><a href="@svc-meta-ads">Meta Ads</a></li><li><a href="@svc-google-ads">Google Ads</a></li><li><a href="@svc-lead-generation">Lead generation</a></li><li><a href="@svc-social-media">Social media</a></li><li><a href="@svc-content">Content strategy</a></li><li><a href="@svc-influencer">Influencer marketing</a></li><li><a href="@svc-seo">SEO</a></li><li><a href="@svc-web">Website optimisation</a></li><li><a href="@svc-consulting">Consulting</a></li></ul></div>
       <div><h2 class="foot-h">Industries</h2><ul><li><a href="@ind-real-estate">Real estate</a></li><li><a href="@ind-restaurants">Restaurants and cafés</a></li><li><a href="@ind-salons">Beauty salons</a></li><li><a href="@ind-ecommerce">E-commerce</a></li><li><a href="@ind-sme">Small businesses</a></li></ul></div>
       <div><h2 class="foot-h">Locations</h2><ul><li><a href="@freelance-dubai">Freelance digital marketer in Dubai</a></li><li><a href="@kerala">Kerala</a></li><li><a href="@kannur">Kannur</a></li><li><a href="@kn-seo">SEO in Kannur</a></li><li><a href="@kn-meta-ads">Meta Ads in Kannur</a></li><li><a href="@payyanur">Payyanur</a></li><li><a href="@kozhikode">Kozhikode (Calicut)</a></li></ul></div>
     </div>
@@ -957,7 +922,7 @@
 <section class="cl-group">
   <div><h2>As Head of Marketing, with a team</h2><p>An in-house role in Dubai, August to October 2026. The results belong to the team.</p></div>
   <div class="cl-items">
-    <a class="cl" href="@cs-zee-real-estate"><span class="plate dk">{{logo:zee-real-estate}}</span><b>Zee Real Estate</b><span class="cl-what">Property, Dubai. Strategy, reel scripts and campaigns.</span></a>
+    <a class="cl" href="@cs-zee-real-estate"><span class="plate">{{logo:zee-real-estate}}</span><b>Zee Real Estate</b><span class="cl-what">Property, Dubai. Strategy, reel scripts and campaigns.</span></a>
     <a class="cl" href="@cs-zee-real-estate"><span class="plate">{{logo:modus-d3}}</span><b>Modus D3</b><span class="cl-what">Zee’s in-house agency: advertising, branding, video and publishing.</span></a>
     <a class="cl" href="@cs-dr-sara"><span class="plate word">Dr. Sara Hashemi</span><b>Dr. Sara Hashemi</b><span class="cl-what">Dentist, Dubai, a client of Modus D3. Website and reel scripts.</span></a>
   </div>
@@ -966,7 +931,7 @@
   <div><h2>Websites</h2><p>Designed and built by me, and live.</p></div>
   <div class="cl-items">
     <a class="cl" href="@cs-theglodoc"><span class="plate word">THEGLODOC</span><b>THEGLODOC</b><span class="cl-what">Doctor and health creator, Kannur.</span></a>
-    <a class="cl" href="@cs-brandvo-website"><span class="plate dk">{{logo:brandvo-digital}}</span><b>Brandvo Digital</b><span class="cl-what">Digital agency, Payyanur.</span></a>
+    <a class="cl" href="@cs-brandvo-website"><span class="plate">{{logo:brandvo-digital}}</span><b>Brandvo Digital</b><span class="cl-what">Digital agency, Payyanur.</span></a>
     <a class="cl" href="@cs-thudakkam-website"><span class="plate word">Thudakkam</span><b>Thudakkam Matrimony</b><span class="cl-what">Kerala matrimony site.</span></a>
   </div>
 </section>
@@ -981,9 +946,9 @@
   <div><h2>Other marketing and creative work</h2><p>Brands I’ve worked with that don’t have a case study here. Ask me about any of them.</p></div>
   <div class="cl-items">
     <div class="cl"><span class="plate">{{logo:ethra}}</span><b>Ethra</b><span class="cl-what">Perfume, UAE.</span></div>
-    <div class="cl"><span class="plate dk">{{logo:saj-realty}}</span><b>SAJ Realty</b><span class="cl-what">Real estate.</span></div>
-    <div class="cl"><span class="plate dk">{{logo:k1-kitchen-gallery}}</span><b>K1 Kitchen Gallery</b><span class="cl-what">Kitchens.</span></div>
-    <div class="cl"><span class="plate dk">{{logo:auto-jota}}</span><b>Auto Jota</b><span class="cl-what">Auto parts.</span></div>
+    <div class="cl"><span class="plate">{{logo:saj-realty}}</span><b>SAJ Realty</b><span class="cl-what">Real estate.</span></div>
+    <div class="cl"><span class="plate">{{logo:k1-kitchen-gallery}}</span><b>K1 Kitchen Gallery</b><span class="cl-what">Kitchens.</span></div>
+    <div class="cl"><span class="plate">{{logo:auto-jota}}</span><b>Auto Jota</b><span class="cl-what">Auto parts.</span></div>
     <div class="cl"><span class="plate">{{logo:land4sale-payyanur}}</span><b>Land4Sale Payyanur</b><span class="cl-what">Land and property, Payyanur.</span></div>
   </div>
 </section>
@@ -1008,10 +973,20 @@
 <!--/PART-->
 
 <!--PART:logo-wall-->
-<div class="logo-wall">
-  <span class="lw dk">{{logo:zee-real-estate}}</span><span class="lw">{{logo:modus-d3}}</span><span class="lw">{{logo:unicorn-bakes}}</span><span class="lw dk">{{logo:brandvo-digital}}</span><span class="lw">{{logo:ethra}}</span><span class="lw">{{logo:ruyah-by-naas}}</span>
-  <span class="lw">{{logo:wrapshap}}</span><span class="lw dk">{{logo:saj-realty}}</span><span class="lw">{{logo:the-district}}</span><span class="lw dk">{{logo:k1-kitchen-gallery}}</span><span class="lw sm">{{logo:land4sale-payyanur}}</span><span class="lw dk">{{logo:auto-jota}}</span>
-</div>
+<ul class="logo-wall">
+  <li><a class="lw" href="@cs-zee-real-estate">{{logo:zee-real-estate}}</a></li>
+  <li><a class="lw" href="@cs-unicorn-bakes">{{logo:unicorn-bakes}}</a></li>
+  <li><a class="lw" href="@cs-zee-real-estate">{{logo:modus-d3}}</a></li>
+  <li><a class="lw" href="@cs-brandvo-website">{{logo:brandvo-digital}}</a></li>
+  <li><span class="lw">{{logo:ethra}}</span></li>
+  <li><span class="lw">{{logo:ruyah-by-naas}}</span></li>
+  <li><a class="lw" href="@cs-content-planning">{{logo:the-district}}</a></li>
+  <li><a class="lw" href="@cs-content-planning">{{logo:wrapshap}}</a></li>
+  <li><span class="lw">{{logo:saj-realty}}</span></li>
+  <li><span class="lw">{{logo:k1-kitchen-gallery}}</span></li>
+  <li><span class="lw">{{logo:land4sale-payyanur}}</span></li>
+  <li><span class="lw">{{logo:auto-jota}}</span></li>
+</ul>
 <!--/PART-->
 
 <!--PART:career-form-->
@@ -1024,9 +999,10 @@
         <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required aria-describedby="c-email-err"><span class="err" id="c-email-err" aria-live="polite"></span></div>
         <div class="field"><label for="c-phone">Phone <small>(optional)</small></label><input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="c-phone-err"><span class="err" id="c-phone-err" aria-live="polite"></span></div>
         <div class="field full"><label for="c-position">Role</label><input id="c-position" name="position" autocomplete="off" required aria-describedby="c-position-err" placeholder="For example, Performance Marketing Executive"><span class="err" id="c-position-err" aria-live="polite"></span></div>
+        <div class="field full"><label for="c-link">Link to the job description <small>(optional)</small></label><input id="c-link" name="job-link" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
         <div class="field full"><label for="c-message">Message</label><textarea id="c-message" name="message" required aria-describedby="c-message-err" placeholder="The team, the work, and when you’d like to talk"></textarea><span class="err" id="c-message-err" aria-live="polite"></span></div>
-        <button class="btn btn-hot" type="submit">Send enquiry</button>
-        <p class="form-note">Only used to reply to you.</p>
+        <div class="btn-row form-go"><button class="btn btn-hot" type="submit">Send enquiry</button><button class="btn btn-wa" type="button" data-wa-send hidden>{{waicon}}Send on WhatsApp instead</button></div>
+        <p class="form-note">Only used to reply to you. No mailing list.</p>
         <div class="sent" data-sent role="status" tabindex="-1" hidden></div>
       </form>
     </div>
@@ -1054,8 +1030,8 @@
         <div class="field full"><label for="p-details">About the project</label><textarea id="p-details" name="message" required aria-describedby="p-details-err" placeholder="What you sell, who buys it, and what you’ve tried so far"></textarea><span class="err" id="p-details-err" aria-live="polite"></span></div>
         <div class="field"><label for="p-website">Website or Instagram <small>(optional)</small></label><input id="p-website" name="website" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false"></div>
         <div class="field"><label for="p-budget">Monthly ad budget <small>(optional)</small></label><select id="p-budget" name="budget"><option value="">Prefer not to say</option><option>Under AED 5,000</option><option>AED 5,000 – 15,000</option><option>AED 15,000 – 50,000</option><option>Over AED 50,000</option><option>Kerala project (INR budget)</option><option>Not sure yet</option></select></div>
-        <button class="btn btn-hot" type="submit">Send project enquiry</button>
-        <p class="form-note">Only used to reply to you.</p>
+        <div class="btn-row form-go"><button class="btn btn-hot" type="submit">Send project enquiry</button><button class="btn btn-wa" type="button" data-wa-send hidden>{{waicon}}Send on WhatsApp instead</button></div>
+        <p class="form-note">Only used to reply to you. No mailing list.</p>
         <div class="sent" data-sent role="status" tabindex="-1" hidden></div>
       </form>
     </div>

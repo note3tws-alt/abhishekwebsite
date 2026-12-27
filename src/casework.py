@@ -72,8 +72,16 @@ def ul(*items): return '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>
 def duo(mine, others_h, others):
     return (f'<div class="duo"><div><h3>What I did</h3>{ul(*mine)}</div><div><h3>{others_h}</h3>' + (others if others.startswith('<') else f'<p>{others}</p>') + '</div></div>')
 
+# How the consultancy campaign filtered enquiries. A picture of the strategy described in the study, because there are no ad images to show.
+FUNNEL = ('''<div class="funnel" role="group" aria-label="How the consultancy campaign worked">
+  <div class="fn-two"><p><b>A founder</b>choosing where to register a company</p><p><b>A family</b>weighing a move to Dubai</p></div>
+  <div class="fn-mid"><p><b>Different ads, different questions</b>so the wrong people move on by themselves</p></div>
+  <div class="fn-end"><p><b>A consultation</b>held by the consultancy’s own team</p></div>
+</div>''')
+
 CASE_STUDIES = [
 {
+ 'scope': ['Meta Ads campaigns', 'Content strategy and monthly calendar', 'Offers, themes and ad concepts', 'Product shoots', 'Local influencers'],
  'id': 'cs-unicorn-bakes', 'slug': 'case-studies/unicorn-bakes', 'crumb': 'Unicorn Bakes',
  'name': 'Unicorn Bakes', 'years': '2020 – 2024', 'where': 'Payyanur, Kerala', 'role': 'Marketing lead',
  'industry': 'Customised cakes and pastries', 'channels': 'Meta Ads, Instagram, Facebook, influencers', 'logo': 'unicorn-bakes', 'thumb': 'unicorn-2024-04-30-on-30',
@@ -97,6 +105,7 @@ CASE_STUDIES = [
  'next': ('Selling food, gifts or anything people buy for an occasion?', '<a class="v link" href="@ind-restaurants">Restaurant and café marketing in Dubai</a> and <a class="v link" href="@svc-meta-ads">Meta Ads</a> explain how I’d approach it.'),
 },
 {
+ 'scope': ['Everything: choosing, writing and publishing every post', 'Audience growth without paid reach'],
  'id': 'cs-theworldstories', 'slug': 'case-studies/theworldstories', 'crumb': '@TheWorldStories',
  'name': '@TheWorldStories', 'years': '2011 – 2018', 'where': 'Twitter, worldwide', 'role': 'Creator, worked alone',
  'industry': 'Travel media', 'channels': 'Twitter, organic only', 'logo': None, 'thumb': None,
@@ -121,6 +130,7 @@ CASE_STUDIES = [
 {
  # Published at the site owner's request (25 Dec 2026), with the 13X figure they supplied. Never name the company. Period and duties are from the
  # case study that was live until 22 Nov 2026. New address, because the old one was removed from Google and redirected.
+ 'scope': ['Meta Ads campaigns', 'Lead generation strategy', 'Ad concepts and creatives', 'Lead quality'],
  'id': 'cs-consultancy', 'slug': 'case-studies/dubai-business-setup-lead-generation', 'crumb': 'Business consultancy, Dubai',
  'name': 'Business consultancy, Dubai', 'years': '2025 – 2026', 'where': 'Dubai, UAE', 'role': 'Meta Ads and lead generation',
  'industry': 'Immigration and business setup', 'channels': 'Meta Ads, lead generation', 'logo': None, 'thumb': None,
@@ -135,7 +145,7 @@ CASE_STUDIES = [
  'parts': [
   ('text', 'The challenge', '<p>Nobody sets up a company or moves their family because of one ad. They compare, they worry about being misled, and they ask a lot of questions. Meanwhile an ad that promises an easy visa will happily collect hundreds of names from people who have no plan and no budget.</p><p>So the job was never more leads. It was more of the right conversations.</p>'),
   ('text', 'What we wanted', ul('Enquiries from people with a real plan to move or to start a business', 'Less time spent by the team on calls that go nowhere', 'A return on ad spend that justified the next month’s budget')),
-  ('text', 'The strategy', '<p>Treat immigration and business setup as two different customers. A founder choosing where to register a company and a family weighing a move have different worries, so they get different ads and different questions.</p><p>Then let the ad and the form do some filtering. When an ad says clearly who a service is for, the wrong people move on by themselves.</p>'),
+  ('text', 'The strategy', '<p>Treat immigration and business setup as two different customers. A founder choosing where to register a company and a family weighing a move have different worries, so they get different ads and different questions.</p>' + FUNNEL + '<p>Then let the ad and the form do some filtering. When an ad says clearly who a service is for, the wrong people move on by themselves.</p>'),
   ('duo', 'Who did what', duo(['Planned and ran the Meta Ads campaigns', 'Built the lead generation strategy for both services', 'Came up with the ad concepts and creatives', 'Adjusted the campaigns for lead quality, not only lead cost', 'Tracked performance and return on ad spend'], 'What the consultancy did', 'The consultancy’s team answered the enquiries, held the consultations and closed the clients. A good return on ads depends on that as much as on the campaign.')),
   ('text', 'The result', '<p class="big-line">The Meta Ads campaigns returned 13 times what was spent on them.</p><p>It is one consultancy, selling high-value services in Dubai, so please don’t read it as a forecast. Its lead and revenue figures belong to the business. I also don’t have ad images from this project that I can show here.</p>'),
   ('text', 'What I took from it', ul('<b>Agree what a good lead is before launch.</b> The sales team knows. Ask them first.', '<b>Clear beats clever</b> when people are nervous. Say what the service is, who it is for and what happens next.', '<b>Judge the campaign on cost per qualified lead.</b> The cheapest lead is often the most expensive one.')),
@@ -143,6 +153,7 @@ CASE_STUDIES = [
  'next': ('Selling a service people think hard about?', 'See how I approach <a class="v link" href="@svc-lead-generation">lead generation</a>, or read <a class="v link" href="@meta-budget-uae">how to set a Meta Ads budget in Dubai</a>.'),
 },
 {
+ 'scope': ['Marketing plan and content strategy', 'Reel scripts and concepts', 'Social media calendars', 'Property campaigns', 'Briefing the video editors'],
  'id': 'cs-zee-real-estate', 'slug': 'case-studies/zee-real-estate', 'crumb': 'Zee Real Estate & Modus D3',
  'name': 'Zee Real Estate and Modus D3', 'years': 'Aug – Oct 2026', 'where': 'Dubai, UAE', 'role': 'Head of Marketing',
  'industry': 'Property, and an in-house creative agency', 'channels': 'Video, Meta Ads, content calendars', 'logo': 'zee-real-estate', 'thumb': 'reel-zee-sharjah-villa',
@@ -165,6 +176,7 @@ CASE_STUDIES = [
  'next': ('Marketing property in Dubai?', 'Read <a class="v link" href="@ind-real-estate">how I’d market a brokerage or developer</a>, or about <a class="v link" href="@svc-lead-generation">lead generation</a>.'),
 },
 {
+ 'scope': ['The website', 'Reel scripts and hooks'],
  'id': 'cs-dr-sara', 'slug': 'case-studies/dr-sara-hashemi', 'crumb': 'Dr. Sara Hashemi',
  'name': 'Dr. Sara Hashemi', 'years': '2026', 'where': 'Dubai, UAE', 'role': 'Website and reel scripts',
  'industry': 'Dentistry', 'channels': 'Website, Instagram reels', 'logo': None, 'thumb': 'site-dr-sara', 'wide': True,
@@ -188,6 +200,7 @@ CASE_STUDIES = [
  'next': ('Run a clinic or a practice?', 'See <a class="v link" href="@svc-web">website optimisation</a> and <a class="v link" href="@svc-content">content strategy and video scripts</a>.'),
 },
 {
+ 'scope': ['Reel ideas', 'Content planning for both pages'],
  'id': 'cs-content-planning', 'slug': 'case-studies/content-planning', 'crumb': 'The District and WrapShap',
  'name': 'The District and WrapShap', 'years': '2026', 'where': 'Pakistan, planned remotely', 'role': 'Content planning',
  'industry': 'Co-working, phone accessories', 'channels': 'Instagram reels', 'logo': 'the-district', 'thumb': 'reel-district-kitchen',

@@ -704,3 +704,20 @@ SERVICE_INDEX = [
   'I look through your accounts, pages and numbers, and tell you what to keep, fix and stop, including when the answer isn’t me.',
   ['Ad account and page audit', 'Written plan in priority order', 'Check-ins with your team'], 'Whether the plan got done, and what it changed'),
 ]
+
+# The four categories on the home page and /services: (anchor, name, promise, what it covers, service ids, (proof line, page id)).
+# Every id in SERVICE_INDEX appears exactly once; build.py stops if one is missing.
+SERVICE_GROUPS = [
+ ('paid-advertising', 'Paid advertising and leads', 'Ads that bring enquiries, not only clicks.',
+  'Meta Ads, Google Ads and the forms and pages behind them, run as one budget.',
+  ['svc-performance', 'svc-meta-ads', 'svc-google-ads', 'svc-lead-generation'], ('10–15X return on ad spend for Unicorn Bakes', 'cs-unicorn-bakes')),
+ ('social-and-content', 'Social media and content', 'Something people stop for, and come back to.',
+  'Calendars, reel ideas, scripts and creators, from the first line to the brief for the editor.',
+  ['svc-social-media', 'svc-content', 'svc-influencer'], ('Reel scripts for Zee Real Estate', 'cs-zee-real-estate')),
+ ('search-and-websites', 'Search and websites', 'Easy to find, and easy to say yes to.',
+  'SEO that gives each search its own useful page, and sites that lead to one clear next step.',
+  ['svc-seo', 'svc-web'], ('A booking website for Dr. Sara Hashemi', 'cs-dr-sara')),
+ ('strategy-and-consulting', 'Strategy and consulting', 'A clear plan, and someone to answer for it.',
+  'For owners and teams who already spend on marketing and want to know what to keep, fix and stop.',
+  ['svc-consulting'], ('How I led marketing for several brands', 'cs-zee-real-estate')),
+]

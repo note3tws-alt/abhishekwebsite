@@ -27,3 +27,8 @@ To check: Reports → Realtime, then click the links on the live site.
 ## Form emails
 
 Both forms use Netlify Forms (`career-enquiry`, `freelance-enquiry`), like the chat form. Netlify emails submissions to the address set in Netlify → Forms → Notifications. The address is not in the code.
+
+## Added 27 Dec 2026
+
+- Every event carries `journey`: `business` or `hire`, the path the visitor is on. Register it as an event-scoped custom dimension in GA4 (Admin → Custom definitions) to compare the two.
+- The forms' "Send on WhatsApp instead" button sends `whatsapp_click` with `link_text` set to "Send on WhatsApp instead".
