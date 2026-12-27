@@ -3,8 +3,16 @@
   var SPA=doc.body.getAttribute('data-mode')==='spa';
   /* mobile menu */
   var nav=doc.querySelector('.nav'),mb=doc.querySelector('.menu-btn');
-  if(mb){mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o?'true':'false');});}
-  function closeMenu(){if(nav){nav.classList.remove('open');}if(mb){mb.setAttribute('aria-expanded','false');}}
+  var behind=[].slice.call(doc.querySelectorAll('#main,.foot-wrap'));
+  function setMenu(o){
+    if(!nav||!mb||nav.classList.contains('open')===o)return;
+    nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o?'true':'false');mb.setAttribute('aria-label',o?'Close menu':'Menu');
+    doc.documentElement.classList.toggle('menu-open',o);
+    behind.forEach(function(n){n.inert=o;});   /* the menu covers the page, so keep focus out of what is underneath */
+  }
+  function closeMenu(){setMenu(false);}
+  if(mb)mb.addEventListener('click',function(){setMenu(!nav.classList.contains('open'));});
+  if(window.matchMedia){var wide=window.matchMedia('(min-width: 1021px)');if(wide.addEventListener)wide.addEventListener('change',closeMenu);}
 
   /* header gets a hairline once the page scrolls */
   var head=doc.querySelector('.site-head');
@@ -15,9 +23,9 @@
 
   /* reveal: blocks rise once as they enter the screen (.bz / .is-in in styles.css). The hero animates in CSS, so it never waits for this file */
   var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var RV=['.sec-head>*','.split-head>*','.ledger>li','.feat-copy','.uni-mo .ph-in','.reel','.sara .feat-vis','.w-row','.story>*','.method li','.svc-list a','.lw','.cl','.cv-row','.a-list a',
-    '.cta-g>div','.cs-item>*','.part>*','.shot','.verdict>*','.chap>*','.quote blockquote','.svc-full>*','.rows>*','.xcell','.step','.job','.skill-list>div','.post-card','.faq-wrap>*','.ind-list a','.wm','.spot>*','.cs-next-g>*','.measure>*'];
-  var GRID='.uni-mo,.reels,.method ol,.logo-wall,.cl-items,.xgrid,.steps,.post-grid,.gal,.clients';
+  var RV=['.sec-head>*','.split-head>*','.feat-vis','.feat-copy','.w-row','.story>*','.method li','.sg','.svc-cat>header','.svc-one','.logo-wall','.testi>*','.cl','.cv-row','.a-list a',
+    '.cta-g>div','.cs-item>*','.part>*','.shot','.verdict>*','.chap>*','.quote blockquote','.tl','.rows>*','.xcell','.step','.job','.skill-list>div','.post-card','.faq-wrap>*','.ind-list a','.wm','.spot>*','.cs-next-g>*','.measure>*'];
+  var GRID='.method,.cl-items,.xgrid,.steps,.post-grid,.gal,.clients,.testi';
   var io=null;
   function arm(el){el.classList.remove('is-in','done');if(io)io.observe(el);}
   if(!reduceMotion&&'IntersectionObserver' in window){
@@ -84,7 +92,7 @@
     var zi=dlg.querySelector('img'),zp=dlg.querySelector('p');
     var showShot=function(i){
       at=(i+set.length)%set.length;var a=set[at],im=a.querySelector('img'),cap=a.parentNode.querySelector('figcaption');
-      zi.src=im.currentSrc||im.src;zi.alt=im.alt;zp.textContent=(cap?cap.textContent+' ':'')+(set.length>1?'('+(at+1)+' of '+set.length+')':'');
+      zi.src=a.href;zi.alt=im.alt;zp.textContent=(cap?cap.textContent+' ':'')+(set.length>1?'('+(at+1)+' of '+set.length+')':'');
     };
     doc.addEventListener('click',function(e){
       var a=e.target.closest&&e.target.closest('[data-zoom]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
@@ -110,7 +118,7 @@
 
   /* analytics events (GA4; does nothing when the tag is not on the page). Names and set-up steps: docs/analytics.md */
   function track(name,params){
-    params=params||{};params.page_path=location.pathname;
+    params=params||{};params.page_path=location.pathname;params.journey=doc.documentElement.classList.contains('path-hire')?'hire':'business';
     try{if(typeof gtag==='function')gtag('event',name,params);}catch(e){}
   }
   doc.addEventListener('click',function(e){
@@ -130,6 +138,8 @@
   if(ways){
     var pick=function(k){
       ways.querySelectorAll('[data-way]').forEach(function(w){w.setAttribute('aria-current',w.getAttribute('data-way')===k?'true':'false');});
+      doc.documentElement.classList.toggle('path-hire',k==='career');
+      try{sessionStorage.journey=k==='career'?'hire':'business';}catch(e){}
       ways.parentNode.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=p.getAttribute('data-panel')!==k;});
     };
     var fromHash=function(){var k=location.hash.slice(1);return k==='career'||k==='project'?k:'';};
@@ -138,12 +148,29 @@
       e.preventDefault();pick(w.getAttribute('data-way'));
       if(!SPA)history.replaceState(null,'','#'+w.getAttribute('data-way'));
     });
-    pick(fromHash()||'project');
+    pick(fromHash()||(doc.documentElement.classList.contains('path-hire')?'career':'project'));
     if(!SPA){
       window.addEventListener('hashchange',function(){var k=fromHash();if(k)pick(k);});
       if(fromHash())ways.scrollIntoView({behavior:'auto',block:'start'});
     }
   }
+
+  /* phone action bar: steps aside while an enquiry form or the closing call to action is on screen */
+  var bar=doc.querySelector('.bar');
+  if(bar&&'IntersectionObserver' in window){
+    var seen=[],bo=new IntersectionObserver(function(es){
+      es.forEach(function(en){var i=seen.indexOf(en.target);if(en.isIntersecting&&i<0)seen.push(en.target);else if(!en.isIntersecting&&i>-1)seen.splice(i,1);});
+      bar.classList.toggle('away',seen.length>0);
+    });
+    doc.querySelectorAll('.hero .btn-row,form[data-form],.cta').forEach(function(n){bo.observe(n);});
+  }
+
+  /* someone who comes from a service page gets that service ticked already */
+  var SVC={'performance-marketing':'Meta Ads|Google Ads','meta-ads':'Meta Ads','google-ads':'Google Ads','lead-generation':'Lead generation','social-media-marketing':'Social media marketing','content-strategy':'Content and scripts','influencer-marketing':'Influencer marketing','seo':'SEO','website-optimisation':'Website or landing page','digital-marketing-consulting':'Consulting'};
+  try{
+    var rf=doc.referrer&&new URL(doc.referrer),sv=rf&&rf.origin===location.origin&&rf.pathname.match(/^\/services\/([\w-]+)/);
+    if(sv&&SVC[sv[1]])SVC[sv[1]].split('|').forEach(function(v){var c=doc.querySelector('.picks input[value="'+v+'"]');if(c)c.checked=true;});
+  }catch(e){}
 
   /* enquiry forms: validate, send to Netlify Forms, answer on the same page */
   var FORMS={
@@ -195,12 +222,22 @@
       box.hidden=false;box.focus();
     }
     function summary(){
-      var out=[];new FormData(form).forEach(function(v,k){if(v&&['form-name','subject','page','bot-field'].indexOf(k)<0)out.push(k.replace('[]','')+': '+v);});
+      var out=[];new FormData(form).forEach(function(v,k){if(v&&['form-name','subject','page','bot-field'].indexOf(k)<0)out.push((k.charAt(0).toUpperCase()+k.slice(1)).replace('[]','').replace('-',' ')+': '+v);});
       return out.join('\n');
     }
     function direct(title,text){
       say('fail',title,text,[['Send by email','mailto:abhisheksayyy@gmail.com?subject='+encodeURIComponent(cfg.subject)+'&body='+encodeURIComponent(summary()),'btn-dark'],
         ['Send on WhatsApp','https://wa.me/971588615423?text='+encodeURIComponent(summary()),'btn-wa']]);
+    }
+    /* the same enquiry, sent from the visitor's own WhatsApp instead. Whatever has been filled in goes along; nothing is required */
+    var ws=form.querySelector('[data-wa-send]');
+    if(ws){
+      ws.hidden=false;
+      ws.addEventListener('click',function(){
+        var hello=cfg.subject==='Career enquiry'?'Hi Abhishek, I’d like to talk about a role.':'Hi Abhishek, I’d like to discuss a project.',sum=summary();
+        track('whatsapp_click',{link_text:'Send on WhatsApp instead'});
+        window.open('https://wa.me/971588615423?text='+encodeURIComponent(hello+(sum?'\n\n'+sum:'')),'_blank','noopener');
+      });
     }
     form.addEventListener('submit',function(e){
       e.preventDefault();

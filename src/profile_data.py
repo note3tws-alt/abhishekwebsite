@@ -28,6 +28,9 @@ RECRUITER_FACTS = []
 # EDITABLE: real testimonials, with the person's permission. Example entry:
 #   {'quote': '...', 'name': 'Full name', 'role': 'Job title, Company', 'link': 'https://www.linkedin.com/in/...'},
 TESTIMONIALS = []
+# While TESTIMONIALS is empty the home page shows this many clearly marked empty places, as Abhishek asked on 27 Dec 2026.
+# They disappear by themselves as real quotes are added. Set to 0 to hide the section until then.
+TESTIMONIAL_PLACEHOLDERS = 3
 
 # Jobs, latest first. Shown on /hire-me and, in short, on the home page. Keep in step with src/cv/cv.html.
 # (when, short period, title, organisation, page id, one line for the home page, duties, result)
@@ -72,4 +75,15 @@ SKILLS = [
     ('grid', 'Canva', 'Posters, social posts and ad creatives, on brand and on time.'),
     ('sliders', 'Marketing strategy', 'Goals, channels, budgets and calendars. I set the direction for several brands at Zee Real Estate and Modus D3.'),
     ('cal', 'Campaign reporting', 'Weekly and monthly reports in leads, cost per lead, sales and ROAS, with what happens next.'),
+]
+
+# The career on one line (/about and /hire-me): (label, detail, from, to, kind, page id). Whole years, drawn to the nearest year,
+# except Zee Real Estate (Aug to Oct 2026). kind: own = creator project, work = professional work, study = education.
+TIMELINE = [
+    ('@TheWorldStories', '2011 – 2018. Creator', 2011, 2019, 'own', 'cs-theworldstories'),
+    ('Unicorn Bakes', '2020 – 2024. Marketing lead', 2020, 2025, 'work', 'cs-unicorn-bakes'),
+    ('Freelance projects', '2020 – present', 2020, 2027, 'work', 'clients'),
+    ('Business consultancy, Dubai', '2025 – 2026. Meta Ads and leads', 2025, 2026.58, 'work', 'cs-consultancy'),
+    ('Zee Real Estate and Modus D3', 'Aug – Oct 2026. Head of Marketing', 2026.58, 2026.84, 'work', 'cs-zee-real-estate'),
+    ('Education', 'BBM 2014 – 2017, diploma 2018, post graduate program 2023', [(2014, 2018), (2018, 2019), (2023, 2024)], None, 'study', 'hire'),
 ]
