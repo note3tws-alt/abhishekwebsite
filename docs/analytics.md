@@ -7,7 +7,7 @@ Google Analytics 4 is already installed. The measurement ID is `GA_ID` in `build
 | `cv_download` | A "Download CV" link is clicked | `link_text` |
 | `career_enquiry_submit` | The career form was accepted by Netlify | |
 | `freelance_enquiry_submit` | The business (project) form was accepted by Netlify | |
-| `generate_lead` | Either form above, or a chat lead, was accepted | `method` |
+| `generate_lead` | Either form above was accepted | `method` |
 | `whatsapp_click` | A WhatsApp link is clicked | `link_text` |
 | `phone_click` | A phone link is clicked | |
 | `email_click` | An email link is clicked | |
@@ -26,4 +26,4 @@ To check: Reports → Realtime, then click the links on the live site.
 
 ## Form emails
 
-Both forms use Netlify Forms (`career-enquiry`, `freelance-enquiry`), like the chat form. Netlify emails submissions to the address set in Netlify → Forms → Notifications. The address is not in the code.
+Both forms use Netlify Forms (`career-enquiry`, `freelance-enquiry`). Netlify emails submissions to the address set in Netlify → Forms → Notifications. The address is not in the code.

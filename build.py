@@ -3,7 +3,7 @@ SRC = os.path.join(os.path.dirname(__file__), 'src')
 OUT = os.path.join(os.path.dirname(__file__), 'out')
 raw = open(os.path.join(SRC, 'pages.html'), encoding='utf-8').read()
 css = open(os.path.join(SRC, 'styles.css'), encoding='utf-8').read()
-js = open(os.path.join(SRC, 'main.js'), encoding='utf-8').read() + '\n' + open(os.path.join(SRC, 'chat.js'), encoding='utf-8').read()
+js = open(os.path.join(SRC, 'main.js'), encoding='utf-8').read()
 
 import sys as _sys
 _sys.path.insert(0, SRC)
@@ -640,6 +640,11 @@ for f in os.listdir(LOGO_DIR):
     shutil.copy(os.path.join(LOGO_DIR, f), os.path.join(H, 'img', 'logos', f))
 
 FORM_SUBJECT = {'career-enquiry': 'Career enquiry from abhishekreally.com', 'freelance-enquiry': 'Freelance enquiry from abhishekreally.com'}
+def _wa_fab(pid, html):
+    """The floating WhatsApp button opens with a job message on the career page."""
+    if pid != 'hire': return html
+    job = _wa_link('Hi Abhishek, I saw your website and would like to talk about a job opportunity.')
+    return re.sub(r'(<a class="wa-fab" href=")[^"]*', lambda m: m.group(1) + job, html, count=1)
 def netlify_forms(s):
     """Turn <form data-form="name"> into a Netlify form: works without JavaScript (posts to /thanks), main.js upgrades it to an inline message.
     'subject' sets the subject line of the notification email, 'page' records where the visitor came from."""
@@ -833,7 +838,7 @@ for p in pages + ['thanks', 'notfound']:
 {links(fill(header), 'mpa')}
 <main class="wrap" id="main"><div class="frame">
 {netlify_forms(links(fill(grab("PAGE", p)), 'mpa'))}
-{links(fill(footer), 'mpa').replace('</div></div>\n<footer', '</div></main>\n<footer', 1)}
+{_wa_fab(p, links(fill(footer), 'mpa')).replace('</div></div>\n<footer', '</div></main>\n<footer', 1)}
 <script src="/{JS_FILE}" defer></script>
 </body>
 </html>

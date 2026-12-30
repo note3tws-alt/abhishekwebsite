@@ -34,7 +34,6 @@ Preview locally: `python3 tools/serve.py` → http://localhost:8000. (Internal l
 | `src/posts.py` | The six blog articles (title, SEO title, description, category, HTML body). `build.py` turns each into a page plus the blog index. |
 | `src/styles.css` | All styles, rewritten 25 Dec 2026. Design tokens are at the top in `:root`; breakpoints (1180, 1020, 760, 460) are at the end. |
 | `src/main.js` | Page behaviour: hash routing (preview only), reveal-on-scroll, follower chart, image viewer, mobile menu, enquiry forms, GA4 events, copy buttons. |
-| `src/chat.js` | "AP Assistant" chat widget (concatenated after main.js at build time). |
 | `src/brand/` | Logo SVGs, favicon/app icons, official WhatsApp glyphs (from WhatsApp's brand pack; use unmodified). |
 | `src/logos/` | Client logos (supplied by Abhishek). |
 | `src/photos/` | `abhishek-bw-hd` (cut-out for home, About, Career; enlarged 2x from the 579px `abhishek-headshot`, the largest original available), `abhishek-face` (small avatar), `abhishek-headshot` (JSON-LD), `unicorn-*` (posters from the shop's Instagram), `reel-*` (reel covers), `site-*` (website screenshots). Images are cached for a year: rename a file when replacing it. |
@@ -68,7 +67,7 @@ Current method: run `python3 build.py`, then in Netlify → the site → Deploys
 
 Better option: push this folder to a GitHub repo and connect it to the Netlify site. The root `netlify.toml` already tells Netlify to run `python3 build.py` and publish `out/abhishek-really-site`, so every push deploys automatically.
 
-**Netlify Forms** must be enabled (Site configuration → Forms → enable form detection) for the enquiry forms (`career-enquiry`, `freelance-enquiry`) and chat leads (`chatbot`) to arrive. Turn on email notifications there too.
+**Netlify Forms** must be enabled (Site configuration → Forms → enable form detection) for the enquiry forms (`career-enquiry`, `freelance-enquiry`) to arrive. Turn on email notifications there too.
 
 ## Facts and content rules (confirmed by Abhishek)
 
@@ -79,7 +78,7 @@ Keep all copy consistent with these. Do not invent clients, numbers, testimonial
 - **Journey (in this order):**
   - **2011–18 · @TheWorldStories** — travel page on Twitter he created in 2011; grew to 3.2M+ followers; "among the most-followed travel pages in its category in 2016" (use exactly this softer wording); suspended in Twitter's 2018 purge. Proof: Wayback Machine capture https://web.archive.org/web/20170726141138/twitter.com/theworldstories (display name "Travel Scenes", 3.21M followers, 60.3K tweets, 13.7K following, 26 July 2017).
   - **2020–24 · Unicorn Bakes** (India, Payyanur) — complete digital marketing and social media growth.
-  - **2025–26 · "a business consultancy in Dubai"**: Meta Ads and lead generation. **Never name this company** on the site, CV, chat or structured data (Abhishek, 25 Dec 2026). Page id `cs-consultancy`. Dates and duties still need confirming.
+  - **2025–26 · "a business consultancy in Dubai"**: Meta Ads and lead generation. **Never name this company** on the site, CV or structured data (Abhishek, 25 Dec 2026). Page id `cs-consultancy`. Dates and duties still need confirming.
   - **Aug–Oct 2026 · Zee Real Estate & Modus D3** (Dubai): Head of Marketing. **Past tense.** Modus D3 (Modus D3 Advertising Agency L.L.C) is Zee's in-house design agency. Never call it "Moduscube". Show exactly three Zee reels plus a line saying there are more.
 - **Results:** always say which business. 10–15X ROAS = the Meta Ads campaigns for **Unicorn Bakes** only; 13X ROAS = **a business consultancy in Dubai** only (unnamed at Abhishek's request). Never call either an average across brands, and say it isn't a forecast.
 - **Home proof list:** 3.2M+ followers on @TheWorldStories · 10–15X (Unicorn Bakes) · 13X (a business consultancy in Dubai) · 5+ years.
@@ -101,7 +100,7 @@ Keep all copy consistent with these. Do not invent clients, numbers, testimonial
 - **Hero photo:** always touches both sides of the lime panel (`object-fit:cover`, cropped at the bottom), so the cut shoulders never show a gap.
 - **Motion:** one short rise per block, the chart line draws once, small image zoom on hover. All off under `prefers-reduced-motion`.
 - **Logo:** Abhishek's own AP mark, recreated as SVG in `src/brand/`.
-- **AP Assistant (chat.js):** rule-based (no AI backend); opens itself once per visit after 10 s on desktop, a small note on phones, never on pages with a form.
+- **WhatsApp button (`.wa-fab`, in the FOOTER block):** fixed at the bottom right on every page and opens WhatsApp directly, with a job message on `/hire-me`. It replaced the "AP Assistant" chatbot at Abhishek's request (30 Dec 2026). Don't bring the chatbot back.
 
 ### Gotchas (learned the hard way)
 
@@ -146,7 +145,7 @@ Keep all copy consistent with these. Do not invent clients, numbers, testimonial
 ## Speed setup (Dec 2026)
 
 - CSS is minified and **inlined** into every page (`CSS_INLINE`); there is no render-blocking stylesheet. `/styles.css` is still written for anything old that links it.
-- JS ships as `/assets/main.<hash>.js` (`fingerprint()`), cached for a year via netlify.toml; the hash changes when main.js/chat.js change.
+- JS ships as `/assets/main.<hash>.js` (`fingerprint()`), cached for a year via netlify.toml; the hash changes when main.js changes.
 - Fonts: self-hosted from `/fonts/` with a preload; `font-display:swap`.
 - GA4: config is queued inline at once, the gtag library loads after page load + idle or on first scroll/tap/key (`GA_TAG`). Events still fire.
 - Above-the-fold intro (hero copy, portrait, float cards, page heroes, about photo) animates in pure CSS (`herorise` in styles.css), not via main.js, so LCP doesn't wait for JS. Don't add those selectors back to `RV` in main.js.
