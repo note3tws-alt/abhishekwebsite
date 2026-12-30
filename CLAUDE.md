@@ -62,7 +62,7 @@ Preview locally: `python3 tools/serve.py` → http://localhost:8000. (Internal l
 
 ## Deploying
 
-**Before any deploy:** check project memory for the latest live source and merge it first. On 30 Dec 2026 two deploys from an older branch took the 28 Dec SEO fixes off the live site for about half an hour.
+**Before any deploy:** check project memory for the latest live source and merge it first. On 30 Dec 2026 two deploys from an older branch took the 28 Dec SEO fixes off the live site for about ten minutes.
 
 Current method: run `python3 build.py`, then in Netlify → the site → Deploys → drag in `out/abhishek-really-netlify.zip` (or the folder).
 
