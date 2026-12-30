@@ -113,7 +113,7 @@ Keep all copy consistent with these. Do not invent clients, numbers, testimonial
 
 - Per-page `<title>` and meta descriptions live in `TITLES` / `DESCS` in build.py (kept under ~60 / ~160 characters).
 - Each page has JSON-LD: WebSite on every page, plus Person, FAQPage (only where the FAQ is visible), Service list, ProfilePage, ContactPage, CollectionPage, BreadcrumbList, BlogPosting.
-- `SITE_UPDATED` in build.py drives sitemap `<lastmod>` and articles' `dateModified`. Bump it when content changes.
+- `SITE_UPDATED` in build.py drives sitemap `<lastmod>` and articles' `dateModified`. Bump it only when every page changed. For edits to a few pages, add them to `PAGE_UPDATED` instead, so unchanged pages keep their old date (Google ignores lastmod when it is always new).
 - Open Graph / Twitter cards use `/img/og-image-2026-12b.jpg`, copied from `src/brand/og-image.jpg` (rename it in build.py when the picture changes, `/img` is cached for a year) (1200×630, from `tools/make_og.js`). Articles get `og:type=article` with published/modified times.
 - All `<img>` tags get width/height from the real file (prevents layout shift); the home hero is preloaded with `fetchpriority=high`; client logos are lazy-loaded and were palette-compressed (~75% smaller, visually identical).
 - Each article ends with "Related reading" links (`RELATED` in build.py) and "More articles" rotates, so every post and both location pages get internal links.

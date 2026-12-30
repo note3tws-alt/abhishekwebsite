@@ -83,8 +83,9 @@ POSTS = [
 </ul>
 <h2>Measure every season</h2>
 <p>After each festival, compare spend, enquiries and sales. Note which creatives and audiences worked, and start the next season from there instead of from zero. Over a year, this is how campaigns get steadily more profitable.</p>
-<h2>Need help planning your next season?</h2>
-<p>I plan and run seasonal campaigns for businesses across Kerala, from strategy and scripts to Meta Ads and reporting. The Meta Ads campaigns I ran for <a href="@cs-unicorn-bakes">Unicorn Bakes</a>, a cake shop in Kerala, returned 10 to 15 times the ad spend.</p>
+<h2>Looking for a digital marketing specialist in Thrissur?</h2>
+<p>I’m Abhishek Prakash, a digital marketing specialist who works with businesses <a href="@kerala">across Kerala</a>. I don’t have an office in Thrissur: planning, ads and reporting happen over WhatsApp, calls and video meetings, and your team or a local videographer I brief handles the shoots. For a seasonal business, the best time to talk is two to three months before your peak, so there is time to prepare content and test ads.</p>
+<p>I handle strategy, scripts, Meta Ads and reporting. The Meta Ads campaigns I ran for <a href="@cs-unicorn-bakes">Unicorn Bakes</a>, a cake shop in Kerala, returned 10 to 15 times the ad spend.</p>
 '''},
 {
  'id': 'google-first-page', 'slug': 'how-to-get-on-first-page-of-google', 'category': 'SEO',
@@ -97,7 +98,7 @@ POSTS = [
  'body': '''
 <p>Almost every business owner asks the same question: how do I get to the top of Google? There is no shortcut, and anyone who guarantees the number one spot is guessing. But there is a clear process, and most businesses skip half of it.</p>
 <h2>1. Choose the searches you want to win</h2>
-<p>Write down the exact phrases your customers type, such as “digital marketing in Kannur” or “bakery near me”. Pick a small number you can realistically win. A local phrase is far easier to rank for than a national one.</p>
+<p>Write down the exact phrases your customers type, such as “<a href="@kn-seo">SEO expert in Kannur</a>” or “bakery near me”. Pick a small number you can realistically win. A local phrase is far easier to rank for than a national one.</p>
 <h2>2. Give each search its own page</h2>
 <p>Google ranks pages, not websites. If you want to rank for a service in a city, create a page about exactly that, with the phrase in the page title, the main heading and the web address. One page trying to rank for everything usually ranks for nothing.</p>
 <h2>3. Write for people first</h2>
@@ -230,12 +231,14 @@ POSTS = [
  'date': '2026-11-26', 'date_label': '26 November 2026',
  'title': 'How Much Should You Spend on Meta Ads in Dubai? A Simple Budget Method',
  'h1': 'How much should you spend on Meta Ads in Dubai? <span class="ghost">A simple budget method.</span>',
- 'seo_title': 'How Much to Spend on Meta Ads in Dubai: A Budget Method',
- 'desc': 'A step-by-step way for UAE businesses to set a Facebook and Instagram ads budget: work back from your goal, run a test, then scale what works. With a worked example.',
+ 'seo_title': 'Meta Ads Cost in Dubai: How to Work Out Your Budget',
+ 'desc': 'What Meta Ads cost in Dubai depends on your customer value, not a price list. Work out what a lead is worth, set a test budget and scale. Worked example in AED.',
  'excerpt': 'There is no single right number. Here is how to work out your own Meta Ads budget from your goals, with a worked example.',
  'read': '6 min read',
  'body': '''
 <p>“How much should we spend on Facebook and Instagram ads?” is the first question most Dubai business owners ask me. The honest answer is that there is no single right number. A budget that works for a perfume brand would be wrong for a real estate project or a clinic. What you can have is a method that gives you a sensible number for your business, and a way to find out quickly whether it works.</p>
+<h2>What do Facebook and Instagram ads cost in Dubai?</h2>
+<p>Meta sells ads by auction, so there is no price list. What you pay for a click or a lead depends on your category, audience, season, offer and creative, and two businesses in the same street can pay very different amounts. Be careful with a single “average cost per lead in the UAE” figure: it mixes cafés with property developers. The useful question is how much you can afford to pay for a lead, and the steps below answer it.</p>
 <h2>Step 1: Decide what one result is worth to you</h2>
 <p>Start with the business, not the ad platform. What is one customer worth on average, over their first purchase or the first year? What share of leads usually turn into customers? From those two numbers you can work out what you can afford to pay for one lead or one sale and still make money.</p>
 <h2>Step 2: Work backwards to a test budget</h2>

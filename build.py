@@ -31,15 +31,15 @@ _gen = f"""
 RELATED = {
   'kochi': ['kannur', 'kozhikode', 'google-business-profile'],
   'malappuram': ['kozhikode', 'kannur', 'services'],
-  'thrissur': ['kannur', 'kozhikode', 'services'],
-  'google-first-page': ['google-business-profile', 'kannur', 'services'],
+  'thrissur': ['kerala', 'kannur', 'kozhikode'],
+  'google-first-page': ['kn-seo', 'google-business-profile', 'kannur'],
   'meta-ads-dubai-real-estate': ['svc-meta-ads', 'freelance-dubai', 'meta-budget-uae'],
-  'google-business-profile': ['payyanur', 'kannur', 'google-first-page'],
+  'google-business-profile': ['kn-seo', 'payyanur', 'google-first-page'],
   'freelancer-vs-agency-dubai': ['freelance-dubai', 'svc-consulting', 'meta-budget-uae'],
   'meta-budget-uae': ['svc-meta-ads', 'google-vs-meta-uae', 'meta-ads-dubai-real-estate'],
   'google-vs-meta-uae': ['svc-google-ads', 'svc-meta-ads', 'meta-budget-uae'],
 }
-REL_LABEL = {'payyanur': 'Digital marketer in Payyanur', 'kannur': 'Digital marketing specialist in Kannur', 'kozhikode': 'Digital marketing strategist in Kozhikode (Calicut)',
+REL_LABEL = {'kn-seo': 'SEO expert in Kannur', 'kerala': 'Digital marketing expert in Kerala', 'payyanur': 'Digital marketer in Payyanur', 'kannur': 'Digital marketing specialist in Kannur', 'kozhikode': 'Digital marketing strategist in Kozhikode (Calicut)',
              'services': 'Digital marketing services in Dubai: Meta Ads, content and lead generation', 'clients': 'Brands I’ve helped grow in the UAE and India',
              'about': 'About Abhishek Prakash', 'freelance-dubai': 'Hire a freelance digital marketer in Dubai',
              'svc-meta-ads': 'Meta Ads specialist in Dubai', 'svc-google-ads': 'Google Ads specialist in Dubai', 'svc-consulting': 'Digital marketing consultant in Dubai', **{p['id']: p['title'] for p in POSTS}}
@@ -127,6 +127,13 @@ for _s in SERVICE_PAGES:
   <div class="kintro">{''.join(f'<p>{x}</p>' for x in _s['local'])}<p>{_loc_link}</p></div></div>
 </section>
 ''' if _s.get('local') else '')
+    _choose = (f'''<section class="block">
+  <div class="rows">
+    <div class="side"><h2>{_s['choose_h']}</h2><p>Four checks that work for anyone you speak to, including me.</p></div>
+    <dl>{''.join(f'<div><dt>{h}</dt><dd>{d}</dd></div>' for h, d in _s['choose'])}</dl>
+  </div>
+</section>
+''' if _s.get('choose') else '')
     _measure = f'<section class="measure bleed"><span>What I measure</span><p>{MEASURE[_s["id"]]}</p></section>' if _s['id'] in MEASURE else ''
     _wa = _wa_link('Hi Abhishek, I found your ' + _s['name'] + ' page and would like to discuss my business.')
     _gen += f"""
@@ -149,7 +156,7 @@ for _s in SERVICE_PAGES:
   <div class="split-head"><h2>{_s['incl_h']}</h2><p>{_s['incl_p']}</p></div>
   <div class="xgrid x3">{_cells}</div>
 </section>
-{_measure}
+{_choose}{_measure}
 <section class="block" style="border-top:0">
   <div class="rows">
     <div class="side"><h2>A good fit if you are</h2><p>Not sure? Send a message and I’ll tell you honestly.</p></div>
@@ -569,7 +576,7 @@ TITLES = {'thanks': 'Thank you | Abhishek Prakash', 'notfound': 'Page not found 
   'services': 'Digital Marketing Services in Dubai | Abhishek Prakash',
   'clients': 'Clients & Brands | Abhishek Prakash, Digital Marketer Dubai',
   'kannur': 'Digital Marketing Specialist in Kannur | Abhishek Prakash',
-  'kozhikode': 'Digital Marketing Strategist in Kozhikode & Calicut',
+  'kozhikode': 'Digital Marketing Strategist in Calicut (Kozhikode)',
   'blog': 'Digital Marketing Blog | Abhishek Prakash',
   'contact': 'Contact Abhishek Prakash | Digital Marketing Specialist, Dubai'}
 DESCS = {
@@ -671,7 +678,12 @@ LLMS_INTRO = """# Abhishek Prakash
 - Contact: abhisheksayyy@gmail.com, +971 58 861 5423 (phone and WhatsApp), https://abhishekreally.com/contact
 - Profiles: https://www.linkedin.com/in/prakashabhishek, https://www.instagram.com/abhishekdigitalasia/
 """
-SITE_UPDATED = '2026-12-30'   # bump when page content changes (sitemap lastmod, article dateModified)
+SITE_UPDATED = '2026-12-25'   # bump when page content changes (sitemap lastmod, article dateModified)
+# Pages edited after SITE_UPDATED. Only list a page here when its own content really changed:
+# Google stops trusting <lastmod> when every page claims a new date on every deploy.
+PAGE_UPDATED = {k: '2026-12-28' for k in ('kn-seo', 'kerala', 'kozhikode', 'thrissur', 'meta-budget-uae', 'google-first-page', 'google-business-profile')}
+PAGE_UPDATED['home'] = '2026-12-30'
+def updated(pid): return max(SITE_UPDATED, PAGE_UPDATED.get(pid, ''))
 WEBSITE = {"@type": "WebSite", "@id": "https://abhishekreally.com/#website", "url": "https://abhishekreally.com/", "name": "Abhishek Prakash",
   "alternateName": "abhishekreally.com", "inLanguage": "en", "publisher": {"@id": "https://abhishekreally.com/#person"}}
 def _ld(*nodes):
@@ -728,7 +740,7 @@ LD['blog'] = _ld({"@type": "Blog", "name": "Abhishek Prakash – Digital Marketi
   _crumbs(("Blog", "https://abhishekreally.com/blog")))
 for _p in POSTS:
     _u = "https://abhishekreally.com/" + _p['slug']
-    LD[_p['id']] = _ld({"@type": "BlogPosting", "headline": _p['title'], "description": _p['desc'], "datePublished": _p.get('date', DATE), "dateModified": SITE_UPDATED,
+    LD[_p['id']] = _ld({"@type": "BlogPosting", "headline": _p['title'], "description": _p['desc'], "datePublished": _p.get('date', DATE), "dateModified": updated(_p['id']),
         "author": {"@type": "Person", "@id": "https://abhishekreally.com/#person", "name": "Abhishek Prakash", "url": "https://abhishekreally.com/about"}, "publisher": {"@id": "https://abhishekreally.com/#person"},
         "mainEntityOfPage": _u, "url": _u, "image": "https://abhishekreally.com/img/og-image-2026-12b.jpg", "articleSection": _p['category'], "inLanguage": "en"},
       {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abhishekreally.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://abhishekreally.com/blog"}, {"@type": "ListItem", "position": 3, "name": _p['title'], "item": _u}]},
@@ -793,7 +805,7 @@ for p in pages + ['thanks', 'notfound']:
           f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{_t}"><meta name="twitter:description" content="{_d}">'
           f'<meta name="twitter:image" content="{SITE}/img/og-image-2026-12b.jpg"><meta name="author" content="Abhishek Prakash">')
     if is_post:
-        og += (f'<meta property="article:published_time" content="{POST_DATE[p]}"><meta property="article:modified_time" content="{SITE_UPDATED}">'
+        og += (f'<meta property="article:published_time" content="{POST_DATE[p]}"><meta property="article:modified_time" content="{updated(p)}">'
                f'<meta property="article:author" content="{SITE}/about"><meta property="article:section" content="{POST_CAT[p]}">')
     if p == 'about':
         og += '<meta property="profile:first_name" content="Abhishek"><meta property="profile:last_name" content="Prakash">'
@@ -867,6 +879,23 @@ open(os.path.join(H, 'netlify.toml'), 'w', encoding='utf-8').write('''[build]
   to = "/industries.html"
   status = 200
   force = true
+# addresses Google found through old broken links (Search Console 404 report, Dec 2026)
+[[redirects]]
+  from = "/@google-first-page"
+  to = "/how-to-get-on-first-page-of-google"
+  status = 301
+[[redirects]]
+  from = "/@google-business-profile"
+  to = "/google-business-profile-for-kerala-businesses"
+  status = 301
+[[redirects]]
+  from = "/@meta-ads-dubai-real-estate"
+  to = "/meta-ads-for-real-estate-in-dubai"
+  status = 301
+[[redirects]]
+  from = "/author/*"
+  to = "/about"
+  status = 301
 # old case study address, retired
 [[redirects]]
   from = "/case-studies/fairmont"
@@ -917,7 +946,7 @@ open(os.path.join(H, 'robots.txt'), 'w', encoding='utf-8').write(
 # llms.txt: plain-language summary for AI assistants (llmstxt.org format)
 _llms_pages = '\n'.join(f'- [{_html.unescape(TITLES.get(u, u)).split(" | ")[0]}]({SITE}{url_for(u)}): {_html.unescape(DESCS.get(u, ""))}' for u in pages if u in DESCS)
 open(os.path.join(H, 'llms.txt'), 'w', encoding='utf-8').write(LLMS_INTRO + '\n## Pages\n\n' + _llms_pages + '\n')
-open(os.path.join(H, 'sitemap.xml'), 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{url_for(u)}</loc><lastmod>{SITE_UPDATED}</lastmod></url>' for u in pages) + '</urlset>\n')
+open(os.path.join(H, 'sitemap.xml'), 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{url_for(u)}</loc><lastmod>{updated(u)}</lastmod></url>' for u in pages) + '</urlset>\n')
 z = os.path.join(OUT, 'abhishek-really-netlify.zip')
 with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
     for root, _, files in os.walk(H):

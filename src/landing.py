@@ -440,6 +440,13 @@ KANNUR_PAGES = [
  'local_h': 'Why local SEO matters <span class="ghost">in Kannur.</span>',
  'local': ['Most local searches in Kannur end on Google Maps or the first few results: “cake shop near me”, “plots for sale in Payyanur”, “salon in Kannur”. Competition is still light in many categories, so a business that fixes the basics and keeps going can stand out.',
            'I built this website’s SEO myself: clean URLs, structured data, a sitemap, location pages and articles. I bring the same method to your site, sized to your budget. SEO takes months, not weeks, and nobody can honestly guarantee a ranking, so I report on real measures: impressions, clicks, calls and enquiries.'],
+ 'choose_h': 'How to choose an SEO expert in Kannur',
+ 'choose': [
+   ('Ask to see Search Console', 'Real SEO work shows up in Google Search Console: which searches bring people to a site and how that changes over time. A screenshot of one ranking proves very little.'),
+   ('Ask what happens in month one', 'You should hear specifics: indexing, page titles, a page for each service, your Google Business Profile and reviews. “We will build backlinks” is not a plan.'),
+   ('Keep ownership of your accounts', 'Your domain, website, Search Console and Google Business Profile should be in your name, with the SEO person added as a user.'),
+   ('Walk away from guarantees', 'Nobody controls Google’s results. Be careful with a guaranteed number one position, bought links or paid reviews, because they can get a site or profile penalised.'),
+ ],
  'incl_h': 'What SEO includes <span class="ghost">for a Kannur business.</span>',
  'incl_p': 'Technical, on-page, off-page and local SEO, handled by one person.',
  'incl': [
@@ -458,6 +465,8 @@ KANNUR_PAGES = [
  'roas': False,
  'related': ['kn-meta-ads', 'kn-social', 'kn-google-ads'],
  'faq': [
+   ('Who is the best SEO expert in Kannur?', 'There is no official ranking, and many people use that title. Compare a few: ask for Search Console data, what they would fix first on your site, and who does the work. I’m happy to be one of the people you compare.'),
+   ('Do you work with businesses in Payyanur too?', 'Yes. Payyanur is where my client work began, and I work across Kannur district. See <a class="v link" href="@payyanur">digital marketing in Payyanur</a>.'),
    ('How long does SEO take for a Kannur business?', 'Usually several months before you see steady results, depending on your website, your category and the competition. Technical fixes and a good Google Business Profile can help sooner.'),
    ('Can you guarantee first page rankings?', 'No, and you should be careful with anyone who does. I can promise the work, clear reporting and honest advice on what is realistic.'),
    ('Do I need a website for local SEO?', 'A Google Business Profile alone can bring calls and visits. A website helps you rank for more searches and gives people a reason to trust you, so I recommend both when the budget allows.'),
