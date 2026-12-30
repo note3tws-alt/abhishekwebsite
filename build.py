@@ -168,6 +168,7 @@ for _s in SERVICE_PAGES:
   <div class="post-grid">{''.join(_cs_card(CS_BY[c]) for c in _s['proof'])}</div>
   {_roas}
 </section>
+{"{{testimonials}}" if _s["id"] == "kn-seo" else ""}
 <section class="block">
   <div class="faq-wrap">
     <div class="side"><h2>Questions people ask</h2><p>Related: {_rel}</p></div>
@@ -394,7 +395,7 @@ GENERATED = {
 GENERATED['home-blog'] = _a_list(list(reversed(POSTS))[:3])   # three newest
 for _k, _v in GENERATED.items(): raw = raw.replace('{{%s}}' % _k, _v)
 raw = raw.replace('\n<!--PAGE:thanks-->', _gen + '\n<!--PAGE:thanks-->', 1)
-raw = (raw.replace('{{tws-chart-short}}', _tws_chart(False)).replace('{{tws-chart}}', _tws_chart()).replace('{{tws-archive}}', TWS_ARCHIVE)
+raw = (raw.replace('{{testimonials}}', _testi).replace('{{tws-chart-short}}', _tws_chart(False)).replace('{{tws-chart}}', _tws_chart()).replace('{{tws-archive}}', TWS_ARCHIVE)
        .replace('{{wa-business}}', _wa_link('Hi Abhishek, I found your website and would like to discuss marketing for my business.').replace('&', '&amp;'))
        .replace('{{wa-career}}', _wa_link('Hi Abhishek, I saw your website and would like to talk about a job opportunity.')))
 
@@ -682,7 +683,7 @@ SITE_UPDATED = '2026-12-25'   # bump when page content changes (sitemap lastmod,
 # Pages edited after SITE_UPDATED. Only list a page here when its own content really changed:
 # Google stops trusting <lastmod> when every page claims a new date on every deploy.
 PAGE_UPDATED = {k: '2026-12-28' for k in ('kn-seo', 'kerala', 'kozhikode', 'thrissur', 'meta-budget-uae', 'google-first-page', 'google-business-profile')}
-PAGE_UPDATED['home'] = '2026-12-30'
+PAGE_UPDATED.update({k: '2026-12-30' for k in ('home', 'cs-seo-website', 'case-studies', 'kozhikode', 'kn-seo', 'svc-seo')})
 def updated(pid): return max(SITE_UPDATED, PAGE_UPDATED.get(pid, ''))
 WEBSITE = {"@type": "WebSite", "@id": "https://abhishekreally.com/#website", "url": "https://abhishekreally.com/", "name": "Abhishek Prakash",
   "alternateName": "abhishekreally.com", "inLanguage": "en", "publisher": {"@id": "https://abhishekreally.com/#person"}}
@@ -764,7 +765,7 @@ for _c in CASE_STUDIES:
     _u = SITE + '/' + _c['slug']
     LD[_c['id']] = _ld({"@type": "Article", "headline": _strip(_c['h1']), "description": _c['desc'], "url": _u, "mainEntityOfPage": _u,
                         "author": {"@type": "Person", "@id": "https://abhishekreally.com/#person", "name": "Abhishek Prakash", "url": SITE + "/about"},
-                        "publisher": {"@id": "https://abhishekreally.com/#person"}, "datePublished": SITE_UPDATED, "dateModified": SITE_UPDATED,
+                        "publisher": {"@id": "https://abhishekreally.com/#person"}, "datePublished": _c.get('date', SITE_UPDATED), "dateModified": _c.get('date', SITE_UPDATED),
                         "image": SITE + ("/img/" + _c['thumb'] + ".webp" if _c.get('thumb') else "/img/og-image-2026-12b.jpg"),
                         "about": {"@type": "WebSite", "name": _c['name'], "url": _c['url']} if _c.get('url') else _c['name'], "inLanguage": "en"},
                        PERSON, _crumbs(("Case studies", SITE + "/case-studies"), (_c['crumb'], _u)))

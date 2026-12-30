@@ -26,7 +26,7 @@ Preview locally: `python3 tools/serve.py` → http://localhost:8000. (Internal l
 |---|---|
 | `src/pages.html` | All page content. Each page is a `<!--PAGE:id-->…<!--/PAGE-->` block; shared pieces are `<!--PART:name-->…<!--/PART-->` blocks; plus `<!--HEADER-->` and `<!--FOOTER-->`. |
 | `src/landing.py` | The ten service pages (`/services/...`), `SERVICE_INDEX` (what /services and the home list show) and the three website case studies (`WEB_PROJECTS`) as data. |
-| `src/casework.py` | The six main case studies (`/case-studies/...`) and the archived @TheWorldStories follower counts behind the chart. |
+| `src/casework.py` | The seven main case studies (`/case-studies/...`) and the archived @TheWorldStories follower counts behind the chart. |
 | `src/industries.py` | The five Dubai industry pages (`/industries/...`) as data. |
 | `src/profile_data.py` | Career facts: roles, skills, tools, languages, education. **Editable placeholders** `CERTIFICATIONS`, `RECRUITER_FACTS` (visa, notice period) and `TESTIMONIALS` are empty lists; their blocks stay hidden until filled with real information. |
 | `src/cv/` | `cv.html` (source) and `Abhishek-Prakash-CV.pdf` (served at `/Abhishek-Prakash-CV.pdf`). Regenerate with `node tools/make_cv.js`. |
@@ -137,6 +137,11 @@ Keep all copy consistent with these. Do not invent clients, numbers, testimonial
 - **Links:** `@page#fragment` works; `{{cv}}` writes the CV link attributes.
 - **Keyword map:** home = digital marketing specialist Dubai; `/hire-me` = digital marketing executive Dubai; `/services` = digital marketing services Dubai; `/freelance-digital-marketer-dubai` = freelance digital marketer Dubai; `/services/*` = one service each in Dubai; `/industries/*` = marketing by industry in Dubai; Kerala pages keep their own towns.
 - Don't add certificates, visa status, testimonials or campaign figures unless Abhishek supplies them.
+
+## SEO case study (30 Dec 2026)
+
+- `/case-studies/seo-abhishekreally` (`cs-seo-website` in casework.py) shows this site's own Search Console numbers for the 28 days to 28 Dec 2026. The weekly bars come from `SEO_WEEKS`, the screenshot from `src/photos/gsc-2026-12-28.webp` (a real, uncut crop). Update the text, the bars and the screenshot together, and keep the section on what hasn't worked.
+- Client words: fill `TESTIMONIALS` in profile_data.py and they appear on Home, `/hire-me`, `/freelance-digital-marketer-dubai` and `/seo-expert-kannur`.
 
 ## Speed setup (Dec 2026)
 

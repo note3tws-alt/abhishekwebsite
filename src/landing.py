@@ -312,7 +312,7 @@ SERVICE_PAGES = [
  ],
  'local_h': 'SEO <span class="ghost">in the Dubai market.</span>',
  'local': ['Search results for Dubai services are crowded with agencies, directories and marketplaces. A smaller business wins with specific pages that answer real questions, a clean technical set-up, a complete Google Business Profile where it is eligible, and steady, genuine links.',
-           'I built this website’s SEO myself: clean URLs, structured data, a sitemap, service and location pages and articles, all tracked in Google Search Console. I bring the same method to your site, sized to your budget. SEO takes months, nobody can honestly guarantee a ranking, and I report on real measures.',
+           'I built this website’s SEO myself: clean URLs, structured data, a sitemap, service and location pages and articles, all tracked in Google Search Console. <a class="v link" href="@cs-seo-website">See the real numbers</a>. I bring the same method to your site, sized to your budget. SEO takes months, nobody can honestly guarantee a ranking, and I report on real measures.',
            'Google’s AI Overviews and assistants such as ChatGPT and Perplexity now answer many questions directly. Clear, factual pages with consistent business details give them something accurate to use. I can’t promise you will be cited, but I make your site easy to understand.'],
  'incl_h': 'What SEO includes <span class="ghost">for a UAE business.</span>',
  'incl_p': 'Technical, on-page, local and off-page SEO, handled by one person.',
@@ -328,7 +328,7 @@ SERVICE_PAGES = [
  'steps': [('Audit', 'I check your site, your Google presence and the searches that matter, and list what to fix first.'),
            ('Fix and build', 'Technical fixes and page improvements first, then new pages and content.'),
            ('Grow and report', 'Steady monthly work and a clear report on what moved and what comes next.')],
- 'proof': ['cs-brandvo-website', 'cs-theworldstories', 'cs-theglodoc'],
+ 'proof': ['cs-seo-website', 'cs-brandvo-website', 'cs-theglodoc'],
  'roas': False,
  'related': ['svc-google-ads', 'svc-content', 'svc-consulting'],
  'faq': [
@@ -439,7 +439,7 @@ KANNUR_PAGES = [
  'lead': 'When someone in Kannur searches for what you sell, your business should show up on Google and Google Maps. I handle the technical work, the content and your Google Business Profile, and I report in plain language on what changed.',
  'local_h': 'Why local SEO matters <span class="ghost">in Kannur.</span>',
  'local': ['Most local searches in Kannur end on Google Maps or the first few results: “cake shop near me”, “plots for sale in Payyanur”, “salon in Kannur”. Competition is still light in many categories, so a business that fixes the basics and keeps going can stand out.',
-           'I built this website’s SEO myself: clean URLs, structured data, a sitemap, location pages and articles. I bring the same method to your site, sized to your budget. SEO takes months, not weeks, and nobody can honestly guarantee a ranking, so I report on real measures: impressions, clicks, calls and enquiries.'],
+           'I built this website’s SEO myself: clean URLs, structured data, a sitemap, location pages and articles. <a class="v link" href="@cs-seo-website">See the Search Console numbers</a>. I bring the same method to your site, sized to your budget. SEO takes months, not weeks, and nobody can honestly guarantee a ranking, so I report on real measures: impressions, clicks, calls and enquiries.'],
  'choose_h': 'How to choose an SEO expert in Kannur',
  'choose': [
    ('Ask to see Search Console', 'Real SEO work shows up in Google Search Console: which searches bring people to a site and how that changes over time. A screenshot of one ranking proves very little.'),
@@ -461,7 +461,7 @@ KANNUR_PAGES = [
  'steps': [('Audit', 'I check your website, Google profile and the searches that matter, and list what to fix first.'),
            ('Fix and build', 'Technical fixes, page improvements and your Google Business Profile, then new content.'),
            ('Grow and report', 'Steady monthly work and a clear report on what moved and what comes next.')],
- 'proof': ['cs-unicorn-bakes', 'cs-theworldstories'],
+ 'proof': ['cs-seo-website', 'cs-unicorn-bakes', 'cs-theworldstories'],
  'roas': False,
  'related': ['kn-meta-ads', 'kn-social', 'kn-google-ads'],
  'faq': [

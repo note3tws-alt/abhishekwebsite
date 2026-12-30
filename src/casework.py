@@ -42,6 +42,7 @@ IMG = {
  'site-brandvo-digital-3': ('Home page of brandvodigital.com, the website for Brandvo Digital Co.', 'brandvodigital.com'),
  'site-thudakkam-3': ('Home page of thudakkam.in, the website for Thudakkam Matrimony', 'thudakkam.in'),
  'site-dr-sara': ('Home page of drsarahashemi.com, the website for dentist Dr. Sara Hashemi in Dubai', 'drsarahashemi.com on a laptop'),
+ 'gsc-2026-12-28': ('Google Search Console for abhishekreally.com: 22 clicks and 1.34K impressions in the last 28 days, against 25 clicks and 311 impressions in the 28 days before; average position 23.5 against 27.5', 'Google Search Console, 28 days to 28 December 2026, compared with the 28 days before.'),
  'site-dr-sara-mobile': ('drsarahashemi.com on a phone', 'The same page on a phone'),
 }
 REELS = {
@@ -58,6 +59,14 @@ TWS_FOLLOWERS = [
  ('20131005091437', 478470, True), ('20131218002320', 725481, True), ('20140212140014', 964386, True), ('20140325074523', 1120185, True),
  ('20140624210200', 1396253, True), ('20140925173941', 1682218, True), ('20150109194307', 1897898, True), ('20170726141138', 3210000, False),
 ]
+
+# This website in Google Search Console: (Monday of the week, times shown in Google that week). Added up from the daily figures on 30 December 2026.
+SEO_WEEKS = [('9 Nov', 25), ('16 Nov', 80), ('23 Nov', 189), ('30 Nov', 249), ('7 Dec', 185), ('14 Dec', 451), ('21 Dec', 415)]
+def seo_chart():
+    top = max(n for _, n in SEO_WEEKS)
+    bars = ''.join(f'<li><div><b>{n}</b><i style="flex-basis:{n / top * 86:.1f}%"></i></div><span>{w.split()[0]} <em>{w.split()[1]}</em></span></li>' for w, n in SEO_WEEKS)
+    return (f'<figure class="chart weeks"><div class="chart-h"><b>Times shown in Google each week</b><span>2026, week starting</span></div><ol>{bars}</ol>'
+            '<figcaption class="src">Impressions from Google Search Console, added up by week. Daily searches vary, so read the direction, not one bar.</figcaption></figure>')
 
 def shot(name, cls=''):
     """One image in a gallery. Opens larger in place (main.js); without JavaScript the link opens the image."""
@@ -207,5 +216,30 @@ CASE_STUDIES = [
   ('text', 'What I took from it', ul('<b>Tension first, product second.</b> The kitchen makes the desk interesting.', '<b>If you can test it, film the test.</b> A demonstration needs no adjectives.')),
  ],
  'next': ('Have a product that’s hard to film?', 'That’s usually an idea problem. See <a class="v link" href="@svc-content">content strategy and video scripts</a>.'),
+},
+{
+ 'id': 'cs-seo-website', 'slug': 'case-studies/seo-abhishekreally', 'crumb': 'SEO for this website', 'date': '2026-12-30',
+ 'name': 'SEO for this website', 'years': 'Nov – Dec 2026', 'where': 'Dubai and Kerala', 'role': 'SEO, content and website',
+ 'industry': 'Personal brand', 'channels': 'Google search, organic only', 'logo': None, 'thumb': None,
+ 'kind_label': 'My own website', 'verdict': '4X', 'verdict_label': 'as many appearances in Google in 28 days as in the 28 days before',
+ 'tile': ('4X', 'as many Google appearances'),
+ 'seo_title': 'SEO Case Study: A New Website in Six Weeks',
+ 'desc': 'How Abhishek Prakash grew a new website from 311 to 1,344 Google impressions per 28 days: the real Search Console numbers, and what hasn’t worked yet.',
+ 'excerpt': 'Six weeks of SEO on a new site, with the real Search Console numbers, good and bad.',
+ 'summary': 'I tell clients to ask an SEO person for their Search Console. Here is mine: a new website, six weeks of work, what moved and what hasn’t yet.',
+ 'h1': 'Six weeks of SEO, with the numbers left in.',
+ 'lead': 'I tell clients to ask any SEO person for their Search Console. This is mine. The website is this one, the work started in November 2026, and it is far from finished.',
+ 'parts': [
+  ('text', 'The starting point', '<p>A new site with hardly any history in Google. In the week of 9 November it appeared in search 25 times. An audit on 16 November found something worse than low numbers: some internal links were broken, so neither readers nor Google could follow them to several pages.</p>'),
+  ('text', 'What I wanted', ul('Fix what stopped Google from reading the site', 'Give every service and town one page of its own', 'Measure all of it, so the next step comes from data')),
+  ('text', 'What I changed', ul('<b>Mid-November, repairs:</b> broken links, clean addresses, page titles, a sitemap and structured data', '<b>Mid to late November, pages:</b> services, Kerala towns such as <a class="v link" href="@kannur">Kannur</a>, and a guide to <a class="v link" href="@freelance-dubai">hiring a freelancer in Dubai</a>', '<b>December, speed:</b> lighter pages and fonts, and code that loads only when it’s needed', '<b>Throughout, listings:</b> a Google Business Profile and genuine directory profiles. No bought links')),
+  ('full', 'What happened', '<p class="part-note">Weekly appearances went from 25 to more than 400.</p>' + seo_chart() + '<div class="gsc">' + shot('gsc-2026-12-28', 'wide') + '</div>'),
+  ('text', 'Searches that moved', '<p>Average position in Google, 28 days to 28 December against the 28 days before. Lower is better.</p><div class="tbl"><table><thead><tr><th scope="col">Search</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><td>seo expert in kannur</td><td>18.6</td><td>9.5</td></tr><tr><td>freelance digital marketer in dubai</td><td>48.1</td><td>20.0</td></tr><tr><td>digital marketing strategist in calicut</td><td>81.3</td><td>41.9</td></tr></tbody></table></div><p>These are low-volume searches, and positions change from day to day.</p>'),
+  ('text', 'What hasn’t worked yet', '<p class="big-line">Four times the appearances. About the same number of clicks.</p><p>The site had 22 clicks in the latest 28 days and 25 in the 28 days before. Most pages still sit on page two or lower, where few people look. Growth from a small base also looks bigger than it is. So this is a good start, not a success story.</p>'),
+  ('text', 'Who did what', '<p>I ran the project and made the decisions, with AI tools helping on code and drafts. The measuring was done in Search Console, Google Analytics and Ahrefs’ free tools.</p>'),
+  ('text', 'What I’m doing next', ul('Moving the pages that are close to page one, instead of publishing more', 'Asking past clients for honest Google reviews, because local searches lead with the map', 'Adding real proof to the pages that ask people to trust me')),
+  ('text', 'What I took from it', ul('<b>Repairs come before content.</b> A new page can’t help if Google can’t reach it.', '<b>One page, one search.</b> The Kannur SEO page answers one question, and it brings about half of the clicks.', '<b>Being seen and being chosen are different jobs.</b> The first has started. The second is next.')),
+ ],
+ 'next': ('Want to know where your site stands?', 'See <a class="v link" href="@svc-seo">SEO in Dubai</a> or <a class="v link" href="@kn-seo">SEO in Kannur</a>, and I’ll start with your own Search Console.'),
 },
 ]
