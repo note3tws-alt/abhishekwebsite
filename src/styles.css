@@ -184,8 +184,6 @@ a:hover>.ph-in img,a.ph-in:hover img{transform:scale(1.03)}
 /* clients */
 .brands{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,90px);align-items:center;background:var(--night);color:#fff;overflow:clip}
 .brands-copy h2{font-size:clamp(44px,5.4vw,84px);line-height:.98}
-.bw-toggle{margin-top:28px;padding:0 0 3px;min-height:44px;border:0;background:none;color:var(--night-muted);font-size:16px;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
-.bw-toggle:hover{color:#fff}.brands :focus-visible{outline-color:var(--lime)}
 .brand-wall{position:relative;height:clamp(600px,54vw,760px);overflow-y:clip}
 .brand-wall::before,.brand-wall::after{content:"";position:absolute;z-index:1;inset:0 -60px auto;height:120px;background:linear-gradient(var(--night),rgba(20,21,15,0));pointer-events:none}
 .brand-wall::after{inset:auto -60px 0;transform:scaleY(-1)}
@@ -712,7 +710,7 @@ body[data-current=contact] .cta,body[data-current=hire] .cta{display:none}
   .plot.draw path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s .1s var(--ease) forwards}
   @keyframes draw{to{stroke-dashoffset:0}}
   .bw-track{animation:bwup 54s linear infinite}.bw-col+.bw-col .bw-track{animation-direction:reverse}
-  .brand-wall.off .bw-track,.brand-wall.paused .bw-track{animation-play-state:paused}
+  .brand-wall.off .bw-track{animation-play-state:paused}
   @keyframes bwup{to{transform:translateY(-50%)}}
 }
 @media (prefers-reduced-motion:no-preference) and (hover:hover){.brand-wall:hover .bw-track{animation-play-state:paused}}
@@ -756,7 +754,7 @@ body[data-current=contact] .cta,body[data-current=hire] .cta{display:none}
   .method ol{grid-template-columns:repeat(2,minmax(0,1fr))}
   .xgrid,.post-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .gal{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .brands{gap:0}.brands-copy{padding-top:clamp(64px,9vw,96px)}
+  .brands{gap:0}.brands-copy{padding-block:clamp(64px,9vw,96px) 28px}
   .c-side{order:2}
 }
 @media (max-width:760px){

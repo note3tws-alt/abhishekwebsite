@@ -95,7 +95,7 @@ Keep all copy consistent with these. Do not invent clients, numbers, testimonial
 - **Two journeys everywhere:** business = "Discuss a project" or WhatsApp; recruiter = "Arrange an interview" or "Download CV".
 - **Case studies:** facts, cover, result, challenge, goals, strategy, work, who did what, result, lessons, next step. "Who did what" must stay honest about the team. A project without pictures uses a number tile (`tile`).
 - **Clients page** groups brands by relationship: marketing I ran, as Head of Marketing, websites, content planning, other work.
-- **Client wall (Home):** two tilted columns of logo cards drifting in opposite directions, after a reference Abhishek sent (30 Dec 2026). CSS only; pauses on hover, off screen and with its Pause button; a plain grid under reduced motion. The old "Some hired me directly" line was removed on request.
+- **Client wall (Home):** two tilted columns of logo cards drifting in opposite directions, after a reference Abhishek sent (30 Dec 2026). CSS only; pauses on hover and off screen (the Pause button was removed on request); a plain grid under reduced motion. The old "Some hired me directly" line was removed on request.
 - **Motion:** one short rise per block, the chart line draws once, small image zoom on hover. All off under `prefers-reduced-motion`.
 - **Logo:** Abhishek's own AP mark, recreated as SVG in `src/brand/`.
 - **AP Assistant (chat.js):** rule-based (no AI backend); opens itself once per visit after 10 s on desktop, a small note on phones, never on pages with a form.

@@ -68,18 +68,14 @@
     doc.querySelectorAll('.nav a').forEach(function(a){if(a.getAttribute('data-nav')===cur)a.setAttribute('aria-current','page');});
   }
 
-  /* client wall: moves only while it is on screen, and the button stops it */
-  var bw=doc.querySelector('.brand-wall'),bt=doc.querySelector('.bw-toggle');
-  if(bw&&!reduceMotion){
-    bt.hidden=false;
-    bt.addEventListener('click',function(){bt.textContent=bw.classList.toggle('paused')?'Play':'Pause';});
-    if('IntersectionObserver' in window){
-      bw.classList.add('off');
-      new IntersectionObserver(function(es){
-        var on=es[es.length-1].isIntersecting;bw.classList.toggle('off',!on);
-        if(on)bw.querySelectorAll('img[loading]').forEach(function(i){i.loading='eager';});
-      },{rootMargin:'300px 0px'}).observe(bw);
-    }
+  /* client wall: moves only while it is on screen */
+  var bw=doc.querySelector('.brand-wall');
+  if(bw&&!reduceMotion&&'IntersectionObserver' in window){
+    bw.classList.add('off');
+    new IntersectionObserver(function(es){
+      var on=es[es.length-1].isIntersecting;bw.classList.toggle('off',!on);
+      if(on)bw.querySelectorAll('img[loading]').forEach(function(i){i.loading='eager';});
+    },{rootMargin:'300px 0px'}).observe(bw);
   }
 
   /* follower chart: the line draws once when it comes into view */
