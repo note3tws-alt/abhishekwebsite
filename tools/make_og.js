@@ -4,7 +4,7 @@
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 (async () => {
   const D = path.join(__dirname, '..', 'src');
-  const face = 'data:image/webp;base64,' + fs.readFileSync(path.join(D, 'photos', 'abhishek-bw.webp')).toString('base64');
+  const face = 'data:image/webp;base64,' + fs.readFileSync(path.join(D, 'photos', 'abhishek-bw-hd.webp')).toString('base64');
   const mark = fs.readFileSync(path.join(D, 'brand', 'mark.svg'), 'utf8').replace('<svg ', '<svg width="60" height="60" ');
   const font = f => 'data:font/woff2;base64,' + fs.readFileSync(path.join(D, 'fonts', f)).toString('base64');
   const html = `<!doctype html><html><head><style>

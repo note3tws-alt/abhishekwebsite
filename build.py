@@ -493,8 +493,8 @@ def logos(s, mode):
 
 PHOTO_DIR = os.path.join(SRC, 'photos')
 MIME = {'.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp'}
-HERO_SRCSET = '/img/abhishek-bw-400.webp 400w, /img/abhishek-bw.webp 571w'
-HERO_SIZES = '(max-width: 1020px) min(560px, 96vw), 42vw'
+HERO_SRCSET = '/img/abhishek-bw-hd-480.webp 480w, /img/abhishek-bw-hd-760.webp 760w, /img/abhishek-bw-hd.webp 1138w'
+HERO_SIZES = '(max-width: 1020px) 100vw, 42vw'
 def photos(s, mode):
     def rep(m):
         name = m.group(1)
@@ -506,9 +506,9 @@ def photos(s, mode):
             src = '/img/' + f
         alt = IMG[name][0] if name in IMG else 'Abhishek Prakash, digital marketing specialist in Dubai'
         w, h = imgsize(os.path.join(PHOTO_DIR, f))
-        extra = ' fetchpriority="high"' if name == 'abhishek-bw' else ' decoding="async"'
+        extra = ' fetchpriority="high"' if name == 'abhishek-bw-hd' else ' decoding="async"'
         if m.group(2): extra += ' loading="lazy"'   # {{photo:name|lazy}} = below the fold
-        if name == 'abhishek-bw' and mode != 'spa':   # portrait: smaller file for phones (performance, LCP)
+        if name == 'abhishek-bw-hd' and mode != 'spa':   # portrait: smaller file for phones (performance, LCP)
             extra += ' srcset="%s" sizes="%s"' % (HERO_SRCSET, HERO_SIZES)
         return '<img src="%s" alt="%s" width="%d" height="%d"%s>' % (src, alt, w, h, extra)
     s = re.sub(r'\{\{photo:([\w-]+)(\|lazy)?\}\}', rep, s)
@@ -810,7 +810,7 @@ for p in pages + ['thanks', 'notfound']:
     if p == 'about':
         og += '<meta property="profile:first_name" content="Abhishek"><meta property="profile:last_name" content="Prakash">'
     if p in ('home', 'about', 'hire'):
-        og += f'<link rel="preload" as="image" href="/img/abhishek-bw.webp" imagesrcset="{HERO_SRCSET}" imagesizes="{HERO_SIZES}" fetchpriority="high">'
+        og += f'<link rel="preload" as="image" href="/img/abhishek-bw-hd.webp" imagesrcset="{HERO_SRCSET}" imagesizes="{HERO_SIZES}" fetchpriority="high">'
     if p in ('thanks', 'notfound'):
         og = '<meta name="robots" content="noindex">'
     html = f'''<!doctype html>

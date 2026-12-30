@@ -37,7 +37,7 @@ Preview locally: `python3 tools/serve.py` → http://localhost:8000. (Internal l
 | `src/chat.js` | "AP Assistant" chat widget (concatenated after main.js at build time). |
 | `src/brand/` | Logo SVGs, favicon/app icons, official WhatsApp glyphs (from WhatsApp's brand pack; use unmodified). |
 | `src/logos/` | Client logos (supplied by Abhishek). |
-| `src/photos/` | `abhishek-bw` (cut-out for home, About, Career), `abhishek-face` (small avatar), `abhishek-headshot` (JSON-LD), `unicorn-*` (posters from the shop's Instagram), `reel-*` (reel covers), `site-*` (website screenshots). Images are cached for a year: rename a file when replacing it. |
+| `src/photos/` | `abhishek-bw-hd` (cut-out for home, About, Career; enlarged 2x from the 579px `abhishek-headshot`, the largest original available), `abhishek-face` (small avatar), `abhishek-headshot` (JSON-LD), `unicorn-*` (posters from the shop's Instagram), `reel-*` (reel covers), `site-*` (website screenshots). Images are cached for a year: rename a file when replacing it. |
 | `src/fonts/` | Self-hosted, OFL: Archivo Display (condensed, headings), Archivo (body), Newsreader text regular + italic (intros, captions). |
 | `build.py` | Templating, per-page SEO titles/descriptions (`TITLES`, `DESCS`), JSON-LD structured data (`LD`), sitemap, robots, netlify.toml, 404/thanks pages, zip. |
 | `tools/make_icons.js` | Regenerates favicon PNGs from `src/brand/mark*.svg` (needs Playwright). |
@@ -61,6 +61,8 @@ Preview locally: `python3 tools/serve.py` → http://localhost:8000. (Internal l
 - **New client logo:** put the PNG in `src/logos/`, then add it to `LOGO_NAMES` and `BRANDS` in build.py (the moving wall on Home) and a cell to the `clients` part. Logos with white text go on dark tiles (`plate dk`, or `1` in `BRANDS`).
 
 ## Deploying
+
+**Before any deploy:** check project memory for the latest live source and merge it first. On 30 Dec 2026 two deploys from an older branch took the 28 Dec SEO fixes off the live site for about half an hour.
 
 Current method: run `python3 build.py`, then in Netlify → the site → Deploys → drag in `out/abhishek-really-netlify.zip` (or the folder).
 
@@ -96,6 +98,7 @@ Keep all copy consistent with these. Do not invent clients, numbers, testimonial
 - **Case studies:** facts, cover, result, challenge, goals, strategy, work, who did what, result, lessons, next step. "Who did what" must stay honest about the team. A project without pictures uses a number tile (`tile`).
 - **Clients page** groups brands by relationship: marketing I ran, as Head of Marketing, websites, content planning, other work.
 - **Client wall (Home):** two tilted columns of logo cards drifting in opposite directions, after a reference Abhishek sent (30 Dec 2026). CSS only; pauses on hover and off screen (the Pause button was removed on request); a plain grid under reduced motion. The old "Some hired me directly" line was removed on request.
+- **Hero photo:** always touches both sides of the lime panel (`object-fit:cover`, cropped at the bottom), so the cut shoulders never show a gap.
 - **Motion:** one short rise per block, the chart line draws once, small image zoom on hover. All off under `prefers-reduced-motion`.
 - **Logo:** Abhishek's own AP mark, recreated as SVG in `src/brand/`.
 - **AP Assistant (chat.js):** rule-based (no AI backend); opens itself once per visit after 10 s on desktop, a small note on phones, never on pages with a form.

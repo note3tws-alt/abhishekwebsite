@@ -105,8 +105,8 @@ h3{font-size:20px;line-height:1.28;font-weight:620;letter-spacing:-.008em}
 .door+.door{border-left:1px solid var(--line);padding-left:24px;padding-right:0}
 .door-h{font-weight:620;font-size:17px}
 .door .btn{align-self:stretch}
-.hero-fig{position:relative;background:var(--lime);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;min-height:420px}
-.hero-fig img{width:100%;max-height:calc(100svh - 110px);object-fit:contain;object-position:50% 100%;filter:grayscale(1) contrast(1.04)}
+.hero-fig{position:relative;background:var(--lime);overflow:hidden;min-height:420px}
+.hero-fig img{position:absolute;left:0;bottom:0;width:100%;max-height:calc(100% - 28px);object-fit:cover;object-position:50% 0;filter:grayscale(1) contrast(1.04)}
 .hero-fig figcaption{position:absolute;left:24px;top:24px;font-size:15px;line-height:1.35}
 .hero-fig figcaption b{display:block;font-weight:680}
 
@@ -741,8 +741,7 @@ body[data-current=contact] .cta,body[data-current=hire] .cta{display:none}
   .menu-btn{display:grid}
   .hero{grid-template-columns:minmax(0,1fr);padding-right:max(var(--pad),calc(50vw - 720px + var(--pad)));min-height:0}
   .hero-copy{padding-right:0}
-  .hero-fig{margin-inline:calc(var(--pad)*-1);max-height:none}
-  .hero-fig img{max-height:620px}
+  .hero-fig{margin-inline:calc(var(--pad)*-1);min-height:0;height:min(115vw,860px)}
   .hero-fig figcaption{display:none}
   .tws .feat-copy,.tws .chart,.uni .feat-copy,.uni-mo,.zee .feat-copy,.zee .reels,.fair-n,.fair .feat-copy{grid-column:1/-1;grid-row:auto}
   .zee .reels{order:2}
@@ -801,6 +800,7 @@ body[data-current=contact] .cta,body[data-current=hire] .cta{display:none}
   .ans{padding-right:0}
 }
 @media (max-width:460px){
+  .head-row{gap:8px}
   .doors{gap:0 16px}
   .door{padding-right:0}.door+.door{padding-left:16px}
   .door .btn{padding-inline:10px;font-size:15.5px}
