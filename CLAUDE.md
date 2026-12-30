@@ -52,13 +52,13 @@ Preview locally: `python3 tools/serve.py` → http://localhost:8000. (Internal l
 - `{{photo:name}}` → photo from `src/photos/`. `{{photo:name|lazy}}` adds `loading="lazy"` (use below the fold only).
 - `{{brandmark}}` → the AP logo (inline SVG from `src/brand/inline.svg`).
 - `{{waicon}}` → official white WhatsApp glyph.
-- `{{partname}}` → a `<!--PART:partname-->` block (`faq`, `socials`, `clients`, `logo-wall`, `project-form`, `career-form`). Generated in build.py: `home-list`, `svc-list`, `svc-full`, `cv-rows`, `jobs`, `glance`, `skills`, `edu-items`, `certs`, `testimonials`, `hire-cases`, `home-blog`, `ind-list`, `picks`, `tws-chart`, `tws-chart-short`, `zee-reels`, `wa-business`, `wa-career`, `cv`.
+- `{{partname}}` → a `<!--PART:partname-->` block (`faq`, `socials`, `clients`, `project-form`, `career-form`). Generated in build.py: `brand-wall`, `home-list`, `svc-list`, `svc-full`, `cv-rows`, `jobs`, `glance`, `skills`, `edu-items`, `certs`, `testimonials`, `hire-cases`, `home-blog`, `ind-list`, `picks`, `tws-chart`, `tws-chart-short`, `zee-reels`, `wa-business`, `wa-career`, `cv`.
 
 ### Adding things
 
 - **New page:** add a `<!--PAGE:id-->` block, add the id to `pages` (and `FILE_NAMES` if the URL should differ), add `TITLES[id]`/`DESCS[id]`, optionally `LD[id]`, and add it to the sitemap list in build.py.
 - **New blog post:** add a dict to `POSTS` in `src/posts.py`; it is picked up automatically (page, blog index, sitemap, structured data, "More articles").
-- **New client logo:** put the PNG in `src/logos/`, then add a tile to the `logo-wall` part and a cell to the `clients` part. Logos with white text go on dark tiles (`plate dk` / `lw dk`).
+- **New client logo:** put the PNG in `src/logos/`, then add it to `LOGO_NAMES` and `BRANDS` in build.py (the moving wall on Home) and a cell to the `clients` part. Logos with white text go on dark tiles (`plate dk`, or `1` in `BRANDS`).
 
 ## Deploying
 
@@ -95,6 +95,7 @@ Keep all copy consistent with these. Do not invent clients, numbers, testimonial
 - **Two journeys everywhere:** business = "Discuss a project" or WhatsApp; recruiter = "Arrange an interview" or "Download CV".
 - **Case studies:** facts, cover, result, challenge, goals, strategy, work, who did what, result, lessons, next step. "Who did what" must stay honest about the team. A project without pictures uses a number tile (`tile`).
 - **Clients page** groups brands by relationship: marketing I ran, as Head of Marketing, websites, content planning, other work.
+- **Client wall (Home):** two tilted columns of logo cards drifting in opposite directions, after a reference Abhishek sent (30 Dec 2026). CSS only; pauses on hover, off screen and with its Pause button; a plain grid under reduced motion. The old "Some hired me directly" line was removed on request.
 - **Motion:** one short rise per block, the chart line draws once, small image zoom on hover. All off under `prefers-reduced-motion`.
 - **Logo:** Abhishek's own AP mark, recreated as SVG in `src/brand/`.
 - **AP Assistant (chat.js):** rule-based (no AI backend); opens itself once per visit after 10 s on desktop, a small note on phones, never on pages with a form.

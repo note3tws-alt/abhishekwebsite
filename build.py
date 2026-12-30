@@ -362,7 +362,21 @@ _testi = ('<section class="block"><div class="sec-head"><h2>In their words</h2><
           + ''.join(f'<figure><blockquote>{t["quote"]}</blockquote><figcaption><b>{t["name"]}</b><span>{t["role"]}</span>' + (f'<a class="v link" href="{t["link"]}" target="_blank" rel="noopener">LinkedIn</a>' if t.get('link') else '') + '</figcaption></figure>' for t in PROFILE.TESTIMONIALS)
           + '</div></section>') if PROFILE.TESTIMONIALS else ''
 _picks = ''.join(f'<label><input type="checkbox" name="services[]" value="{v}"><span>{v}</span></label>' for v in ('Meta Ads', 'Google Ads', 'Lead generation', 'Social media marketing', 'Content and scripts', 'Influencer marketing', 'SEO', 'Website or landing page', 'Consulting', 'Not sure yet'))
+LOGO_NAMES = {'saj-realty': 'SAJ Realty', 'wrapshap': 'WrapShap', 'ruyah-by-naas': 'Ruyah by Naas', 'k1-kitchen-gallery': 'K1 Kitchen Gallery',
+              'land4sale-payyanur': 'Land4Sale Payyanur', 'modus-d3': 'Modus D3', 'the-district': 'The District', 'auto-jota': 'Auto Jota',
+              'brandvo-digital': 'Brandvo Digital', 'zee-real-estate': 'Zee Real Estate', 'unicorn-bakes': 'Unicorn Bakes', 'ethra': 'Ethra'}
+# moving client wall on the home page: two columns that drift in opposite directions. (logo slug, dark tile, what the business is)
+BRANDS = [('unicorn-bakes', 0, 'Cakes, Payyanur'), ('zee-real-estate', 1, 'Property, Dubai'), ('ruyah-by-naas', 0, 'Salon and designer lounge, Kozhikode'),
+          ('brandvo-digital', 1, 'Digital agency, Payyanur'), ('the-district', 0, 'Co-working space, Lahore'), ('auto-jota', 1, 'Auto parts'),
+          ('modus-d3', 0, 'Creative agency, Dubai'), ('saj-realty', 1, 'Real estate'), ('wrapshap', 0, 'Screen protectors and phone skins, Pakistan'),
+          ('k1-kitchen-gallery', 1, 'Kitchens'), ('ethra', 0, 'Perfume, UAE'), ('land4sale-payyanur', 0, 'Land and property, Payyanur')]
+def _brand_col(items):
+    li = ''.join(f'<li><span class="plate{" dk" if dk else ""}">{{{{logo:{l}}}}}</span><b>{LOGO_NAMES[l]}</b><span class="bw-what">{w}</span></li>' for l, dk, w in items)
+    # the list is there twice so the loop has no seam; the copy is hidden from screen readers
+    return f'<div class="bw-col"><div class="bw-track"><ul>{li}</ul><ul aria-hidden="true">{li}</ul></div></div>'
+_brand_wall = '<div class="brand-wall"><div class="bw-tilt">' + _brand_col(BRANDS[:6]) + _brand_col(BRANDS[6:]) + '</div></div>'
 GENERATED = {
+    'brand-wall': _brand_wall,
     'ind-list': _ind_list(), 'glance': _glance, 'jobs': _jobs, 'cv-rows': _cv_rows, 'svc-list': _svc_list, 'svc-full': _svc_full, 'home-list': _home_list, 'testimonials': _testi, 'picks': _picks,
     'zee-reels': _reels(['reel-zee-20-70-plan', 'reel-zee-sharjah-villa', 'reel-zee-golden-visa']),
     'skills': '<div class="skill-list">' + ''.join(f'<div><h3>{n}</h3><p>{d}</p></div>' for _, n, d in PROFILE.SKILLS) + '</div>',
@@ -459,9 +473,6 @@ def imgsize(path):
     raise ValueError(path)
 
 LOGO_DIR = os.path.join(SRC, 'logos')
-LOGO_NAMES = {'saj-realty': 'SAJ Realty', 'wrapshap': 'WrapShap', 'ruyah-by-naas': 'Ruyah by Naas', 'k1-kitchen-gallery': 'K1 Kitchen Gallery',
-              'land4sale-payyanur': 'Land4Sale Payyanur', 'modus-d3': 'Modus D3', 'the-district': 'The District', 'auto-jota': 'Auto Jota',
-              'brandvo-digital': 'Brandvo Digital', 'zee-real-estate': 'Zee Real Estate', 'unicorn-bakes': 'Unicorn Bakes', 'ethra': 'Ethra'}
 def logos(s, mode):
     def rep(m):
         slug = m.group(1); alt = LOGO_NAMES.get(slug, slug.replace('-', ' ').title()) + ' logo'
@@ -660,7 +671,7 @@ LLMS_INTRO = """# Abhishek Prakash
 - Contact: abhisheksayyy@gmail.com, +971 58 861 5423 (phone and WhatsApp), https://abhishekreally.com/contact
 - Profiles: https://www.linkedin.com/in/prakashabhishek, https://www.instagram.com/abhishekdigitalasia/
 """
-SITE_UPDATED = '2026-12-25'   # bump when page content changes (sitemap lastmod, article dateModified)
+SITE_UPDATED = '2026-12-30'   # bump when page content changes (sitemap lastmod, article dateModified)
 WEBSITE = {"@type": "WebSite", "@id": "https://abhishekreally.com/#website", "url": "https://abhishekreally.com/", "name": "Abhishek Prakash",
   "alternateName": "abhishekreally.com", "inLanguage": "en", "publisher": {"@id": "https://abhishekreally.com/#person"}}
 def _ld(*nodes):

@@ -17,7 +17,7 @@
   var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var RV=['.sec-head>*','.split-head>*','.ledger>li','.feat-copy','.uni-mo .ph-in','.reel','.sara .feat-vis','.w-row','.story>*','.method li','.svc-list a','.lw','.cl','.cv-row','.a-list a',
     '.cta-g>div','.cs-item>*','.part>*','.shot','.verdict>*','.chap>*','.quote blockquote','.svc-full>*','.rows>*','.xcell','.step','.job','.skill-list>div','.post-card','.faq-wrap>*','.ind-list a','.wm','.spot>*','.cs-next-g>*','.measure>*'];
-  var GRID='.uni-mo,.reels,.method ol,.logo-wall,.cl-items,.xgrid,.steps,.post-grid,.gal,.clients';
+  var GRID='.uni-mo,.reels,.method ol,.cl-items,.xgrid,.steps,.post-grid,.gal,.clients';
   var io=null;
   function arm(el){el.classList.remove('is-in','done');if(io)io.observe(el);}
   if(!reduceMotion&&'IntersectionObserver' in window){
@@ -66,6 +66,20 @@
   else{
     var cur=doc.body.getAttribute('data-current');
     doc.querySelectorAll('.nav a').forEach(function(a){if(a.getAttribute('data-nav')===cur)a.setAttribute('aria-current','page');});
+  }
+
+  /* client wall: moves only while it is on screen, and the button stops it */
+  var bw=doc.querySelector('.brand-wall'),bt=doc.querySelector('.bw-toggle');
+  if(bw&&!reduceMotion){
+    bt.hidden=false;
+    bt.addEventListener('click',function(){bt.textContent=bw.classList.toggle('paused')?'Play':'Pause';});
+    if('IntersectionObserver' in window){
+      bw.classList.add('off');
+      new IntersectionObserver(function(es){
+        var on=es[es.length-1].isIntersecting;bw.classList.toggle('off',!on);
+        if(on)bw.querySelectorAll('img[loading]').forEach(function(i){i.loading='eager';});
+      },{rootMargin:'300px 0px'}).observe(bw);
+    }
   }
 
   /* follower chart: the line draws once when it comes into view */
