@@ -135,6 +135,7 @@ Keep all copy consistent with these. Do not invent clients, numbers, testimonial
 - **`/contact`:** a chooser with two forms, `#project` (`freelance-enquiry`) and `#career` (`career-enquiry`). The career form is on two pages and must keep identical fields, because Netlify merges forms by name. The business form needs an email **or** a WhatsApp number. `netlify_forms()` in build.py adds the Netlify attributes. Without JS the forms post to `/thanks.html`.
 - **Links:** `@page#fragment` works; `{{cv}}` writes the CV link attributes.
 - **Keyword map:** home = digital marketing specialist Dubai; `/hire-me` = digital marketing executive Dubai; `/services` = digital marketing services Dubai; `/freelance-digital-marketer-dubai` = freelance digital marketer Dubai; `/services/*` = one service each in Dubai; `/industries/*` = marketing by industry in Dubai; Kerala pages keep their own towns.
+- **2 Jan 2027:** `/freelance-digital-marketer-dubai` leads with its exact phrase again and also covers "digital marketing freelancer". The article `/freelance-digital-marketer-vs-agency-dubai` is about "freelancer vs marketing agency" only, so the two stop competing. `/services/digital-marketing-consulting` = freelance digital marketing consultant Dubai; `/services/seo` = freelance SEO specialist Dubai.
 - Don't add certificates, visa status, testimonials or campaign figures unless Abhishek supplies them.
 
 ## SEO case study (30 Dec 2026)

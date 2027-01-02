@@ -64,12 +64,12 @@ POSTS = [
  'id': 'thrissur', 'slug': 'digital-marketing-thrissur', 'category': 'Kerala',
  'title': 'Digital Marketing in Thrissur: Planning Campaigns Around Festivals and Seasons',
  'h1': 'Digital marketing in Thrissur: <span class="ghost">planning campaigns around festivals and seasons.</span>',
- 'seo_title': 'Digital Marketing in Thrissur: Festival & Seasonal Campaigns',
+ 'seo_title': 'Digital Marketing Specialist in Thrissur: Festival Campaigns',
  'desc': 'How Thrissur businesses in jewellery, textiles, weddings and retail can plan Meta Ads and social media campaigns around Onam, Pooram and the wedding season.',
  'excerpt': 'Thrissur’s jewellery, textile and wedding businesses live by the calendar. Here is how to plan digital campaigns around it.',
  'read': '4 min read',
  'body': '''
-<p>Thrissur is known for gold jewellery, textiles and some of Kerala’s best-known festivals, including Thrissur Pooram. For many local businesses, sales are tied closely to the calendar. That makes planning the single most important part of digital marketing here.</p>
+<p>Thrissur is known for gold jewellery, textiles and some of Kerala’s best-known festivals, including Thrissur Pooram. For many local businesses, sales are tied closely to the calendar. That makes planning the single most important part of digital marketing here. I’m a digital marketing specialist who works with Thrissur businesses remotely, and this is the plan I’d start with.</p>
 <h2>Build a 12-month campaign calendar</h2>
 <p>Mark the moments that drive buying in your category: Onam, Vishu, Pooram, Christmas, the wedding season and school reopening. Then work backwards. Content and ads should start two to four weeks before demand peaks, so people already know your offer when they are ready to buy.</p>
 <h2>Warm up your audience before the peak</h2>
@@ -142,6 +142,8 @@ POSTS = [
 <p>Property advertising in Dubai is regulated. Make sure each property ad carries the advertising permit required by the Dubai Land Department and that prices and payment plans are accurate. Compliance protects both the brand and the ad account.</p>
 <h2>Measure cost per qualified lead, not cost per lead</h2>
 <p>A cheap lead that never answers the phone is expensive. Track which campaigns produce site visits, meetings and bookings, and move budget there every week. That shift from cheap leads to qualified leads is where most of the improvement in return on ad spend comes from.</p>
+<h2>Need a real estate Meta Ads expert in Dubai?</h2>
+<p>I plan and run property campaigns as a freelancer: the audiences, the reel scripts, the lead forms or WhatsApp flow, and the weekly report on qualified leads. See <a href="@cs-zee-real-estate">my work at Zee Real Estate</a> and <a href="@ind-real-estate">how I approach real estate marketing in Dubai</a>.</p>
 '''},
 {
  'id': 'google-business-profile', 'slug': 'google-business-profile-for-kerala-businesses', 'category': 'Local SEO',
@@ -177,16 +179,16 @@ POSTS = [
 {
  'id': 'freelancer-vs-agency-dubai', 'slug': 'freelance-digital-marketer-vs-agency-dubai', 'category': 'Hiring',
  'date': '2026-11-26', 'date_label': '26 November 2026',
- 'title': 'Freelance Digital Marketer vs Agency in Dubai: How to Choose',
- 'h1': 'Freelance digital marketer vs agency in Dubai: <span class="ghost">how to choose.</span>',
- 'seo_title': 'Freelance Digital Marketer vs Agency in Dubai: How to Choose',
- 'desc': 'When a freelance digital marketer is the better choice in Dubai, when an agency is, and the questions to ask before you hire either. From a former Head of Marketing.',
+ 'title': 'Freelancer vs Marketing Agency in Dubai: Which Should You Hire?',
+ 'h1': 'Freelancer vs marketing agency in Dubai: <span class="ghost">which should you hire?</span>',
+ 'seo_title': 'Freelancer vs Marketing Agency in Dubai: Which to Hire?',
+ 'desc': 'When a freelancer is the better choice in Dubai, when a marketing agency is, and the questions to ask before you hire either. From a former Head of Marketing.',
  'excerpt': 'When one experienced freelancer beats an agency in Dubai, when it doesn’t, and ten questions to ask before you hire anyone.',
  'read': '7 min read',
  'body': '''
-<p>I have been on both sides of this decision. As a freelancer I work directly with business owners. As Head of Marketing at Zee Real Estate and Modus D3 in Dubai, I managed an in-house creative team and worked with outside suppliers. Neither model is better in general. One is better for your business at this stage, and the choice is easier when you know what each does well.</p>
+<p>I have been on both sides of this decision. As a <a href="@freelance-dubai">freelance digital marketer in Dubai</a> I work directly with business owners. As Head of Marketing at Zee Real Estate and Modus D3 in Dubai, I managed an in-house creative team and worked with outside suppliers. Neither model is better in general. One is better for your business at this stage, and the choice is easier when you know what each does well.</p>
 <h2>The short answer</h2>
-<p>Hire a <strong>freelance digital marketer</strong> when you need one experienced person to plan and run your marketing, mainly on one or two channels, and you want to talk to the person doing the work. Hire an <strong>agency</strong> when you need many specialists at once, high production volume, or cover for several markets and languages at the same time.</p>
+<p>Hire a <strong>freelancer</strong> when you need one experienced person to plan and run your marketing, mainly on one or two channels, and you want to talk to the person doing the work. Hire an <strong>agency</strong> when you need many specialists at once, high production volume, or cover for several markets and languages at the same time.</p>
 <h2>Where a freelancer is usually the better fit</h2>
 <ul>
 <li><strong>You talk to the person doing the work.</strong> No account manager passing messages to a junior media buyer. Decisions happen in one WhatsApp message.</li>
@@ -224,14 +226,14 @@ POSTS = [
 </ul>
 <h2>What this looks like in practice</h2>
 <p>When I take on a Dubai client, the first weeks go to checking tracking, reviewing what ran before and launching several ad concepts at once. Budget then moves every week to what works. The Meta Ads campaigns I ran for <a href="@cs-unicorn-bakes">Unicorn Bakes</a>, a cake shop in Kerala, returned 10 to 15 times the ad spend. That is an average, not a promise; lead-generation work is judged on cost per qualified lead instead.</p>
-<p>If you are weighing a freelancer against an agency, I am happy to give you an honest view of which fits your business, even if the answer is not me. <a href="@freelance-dubai">Here is how working with me as a freelance digital marketer in Dubai works.</a></p>
+<p>If you are weighing a freelancer against an agency, I am happy to give you an honest view of which fits your business, even if the answer is not me. <a href="@freelance-dubai">Here is how I work, what I take on and how I price.</a> You can also <a href="@clients">see the brands I have worked with</a>.</p>
 '''},
 {
  'id': 'meta-budget-uae', 'slug': 'meta-ads-budget-dubai', 'category': 'Meta Ads',
  'date': '2026-11-26', 'date_label': '26 November 2026',
  'title': 'How Much Should You Spend on Meta Ads in Dubai? A Simple Budget Method',
  'h1': 'How much should you spend on Meta Ads in Dubai? <span class="ghost">A simple budget method.</span>',
- 'seo_title': 'Meta Ads Cost in Dubai: How to Work Out Your Budget',
+ 'seo_title': 'Meta Ads Cost in Dubai & the UAE: Work Out Your Budget',
  'desc': 'What Meta Ads cost in Dubai depends on your customer value, not a price list. Work out what a lead is worth, set a test budget and scale. Worked example in AED.',
  'excerpt': 'There is no single right number. Here is how to work out your own Meta Ads budget from your goals, with a worked example.',
  'read': '6 min read',
@@ -239,6 +241,14 @@ POSTS = [
 <p>“How much should we spend on Facebook and Instagram ads?” is the first question most Dubai business owners ask me. The honest answer is that there is no single right number. A budget that works for a perfume brand would be wrong for a real estate project or a clinic. What you can have is a method that gives you a sensible number for your business, and a way to find out quickly whether it works.</p>
 <h2>What do Facebook and Instagram ads cost in Dubai?</h2>
 <p>Meta sells ads by auction, so there is no price list. What you pay for a click or a lead depends on your category, audience, season, offer and creative, and two businesses in the same street can pay very different amounts. Be careful with a single “average cost per lead in the UAE” figure: it mixes cafés with property developers. The useful question is how much you can afford to pay for a lead, and the steps below answer it.</p>
+<h2>What does a Facebook or Instagram lead cost in the UAE?</h2>
+<p>Public averages move too much to plan with. In <a href="https://www.superads.ai/facebook-ads-costs/cost-per-lead/united-arab-emirates" target="_blank" rel="noopener">one benchmark for the UAE</a>, the monthly cost per lead went from about $253 in March 2026 to about $3 in October 2026 (checked in January 2027). The ads behind those two numbers were probably very different, which is the problem with averages. Use three numbers of your own instead:</p>
+<ul>
+<li><strong>Cost per lead:</strong> ad spend divided by enquiries.</li>
+<li><strong>Cost per qualified lead:</strong> ad spend divided by enquiries that fit what you sell.</li>
+<li><strong>Cost per customer:</strong> ad spend divided by people who bought.</li>
+</ul>
+<p>A lead that looks expensive can still be the cheaper one if more of those people buy.</p>
 <h2>Step 1: Decide what one result is worth to you</h2>
 <p>Start with the business, not the ad platform. What is one customer worth on average, over their first purchase or the first year? What share of leads usually turn into customers? From those two numbers you can work out what you can afford to pay for one lead or one sale and still make money.</p>
 <h2>Step 2: Work backwards to a test budget</h2>

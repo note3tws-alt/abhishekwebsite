@@ -29,20 +29,20 @@ _gen = f"""
 """
 # Contextual internal links at the end of each article (helps the location and service pages rank)
 RELATED = {
-  'kochi': ['kannur', 'kozhikode', 'google-business-profile'],
-  'malappuram': ['kozhikode', 'kannur', 'services'],
+  'kochi': ['kerala', 'thrissur', 'kozhikode'],
+  'malappuram': ['kozhikode', 'thrissur', 'kn-meta-ads'],
   'thrissur': ['kerala', 'kannur', 'kozhikode'],
-  'google-first-page': ['kn-seo', 'google-business-profile', 'kannur'],
+  'google-first-page': ['kn-seo', 'google-business-profile', 'svc-seo'],
   'meta-ads-dubai-real-estate': ['svc-meta-ads', 'freelance-dubai', 'meta-budget-uae'],
-  'google-business-profile': ['kn-seo', 'payyanur', 'google-first-page'],
+  'google-business-profile': ['kn-seo', 'payyanur', 'kn-social'],
   'freelancer-vs-agency-dubai': ['freelance-dubai', 'svc-consulting', 'meta-budget-uae'],
   'meta-budget-uae': ['svc-meta-ads', 'google-vs-meta-uae', 'meta-ads-dubai-real-estate'],
-  'google-vs-meta-uae': ['svc-google-ads', 'svc-meta-ads', 'meta-budget-uae'],
+  'google-vs-meta-uae': ['svc-google-ads', 'ind-sme', 'kn-google-ads'],
 }
 REL_LABEL = {'kn-seo': 'SEO expert in Kannur', 'kerala': 'Digital marketing expert in Kerala', 'payyanur': 'Digital marketer in Payyanur', 'kannur': 'Digital marketing specialist in Kannur', 'kozhikode': 'Digital marketing strategist in Kozhikode (Calicut)',
              'services': 'Digital marketing services in Dubai: Meta Ads, content and lead generation', 'clients': 'Brands I’ve helped grow in the UAE and India',
-             'about': 'About Abhishek Prakash', 'freelance-dubai': 'Hire a freelance digital marketer in Dubai',
-             'svc-meta-ads': 'Meta Ads specialist in Dubai', 'svc-google-ads': 'Google Ads specialist in Dubai', 'svc-consulting': 'Digital marketing consultant in Dubai', **{p['id']: p['title'] for p in POSTS}}
+             'about': 'About Abhishek Prakash', 'freelance-dubai': 'Freelance digital marketer in Dubai', 'ind-real-estate': 'Real estate marketing in Dubai', 'ind-sme': 'Small business marketing in Dubai', 'svc-seo': 'Freelance SEO specialist in Dubai', 'kn-social': 'Social media marketing in Kannur', 'kn-google-ads': 'Google Ads expert in Kannur', 'kn-meta-ads': 'Meta Ads expert in Kannur',
+             'svc-meta-ads': 'Meta Ads specialist in Dubai', 'svc-google-ads': 'Google Ads specialist in Dubai', 'svc-consulting': 'Freelance digital marketing consultant in Dubai', **{p['id']: p['title'] for p in POSTS}}
 def _related(pid):
     ids = RELATED.get(pid, [])
     if not ids: return ''
@@ -57,7 +57,7 @@ for _p in POSTS:
     <h1>{_p['h1']}</h1>
   </div>
   <div class="right">
-    <div class="byline"><span class="me-pic sm">{{{{photo:abhishek-face}}}}</span><div><b>Abhishek Prakash</b><span>{_p.get('date_label', DATE_LABEL)} · {_p['read']}</span></div></div>
+    <div class="byline"><span class="me-pic sm">{{{{photo:abhishek-face}}}}</span><div><b><a href="@about">Abhishek Prakash</a></b><span>{_p.get('date_label', DATE_LABEL)} · {_p['read']}</span></div></div>
     <p>{_p['excerpt']}</p>
   </div>
 </section>
@@ -390,6 +390,7 @@ GENERATED = {
     'skills': '<div class="skill-list">' + ''.join(f'<div><h3>{n}</h3><p>{d}</p></div>' for _, n, d in PROFILE.SKILLS) + '</div>',
     'edu-items': '<div class="edu-items">' + ''.join(f'<div class="edu-item"><h3>{n}</h3><p class="muted">{w}, {y}</p></div>' for n, w, y in PROFILE.EDUCATION) + '</div>',
     'certs': f'<div class="areas"><span class="label">Certifications</span><p>{_cert_rows}</p></div>' if _cert_rows else '',
+    'freelance-cases': ''.join(_cs_card(CS_BY[c]) for c in ('cs-consultancy', 'cs-zee-real-estate', 'cs-seo-website')),
     'hire-cases': ''.join(_cs_card(CS_BY[c]) for c in ('cs-zee-real-estate', 'cs-consultancy', 'cs-unicorn-bakes')),
 }
 GENERATED['home-blog'] = _a_list(list(reversed(POSTS))[:3])   # three newest
@@ -597,9 +598,9 @@ for _p in POSTS + SERVICE_PAGES + CASE_STUDIES + INDUSTRIES:
     DESCS[_p['id']] = _p['desc']
 TITLES['kerala'] = 'Digital Marketing Expert in Kerala | Abhishek Prakash'
 DESCS['kerala'] = 'Digital marketing anywhere in Kerala: Meta Ads, social media, content and lead generation, from a strategist with Kannur roots and Dubai experience.'
-TITLES['freelance-dubai'] = 'Hire a Freelance Digital Marketer in Dubai | Abhishek'
-DESCS['freelance-dubai'] = 'How hiring a freelance digital marketer in Dubai works: services, pricing models, the first 90 days, freelancer vs agency, and the questions to ask.'
-TITLES['payyanur'] = 'Digital Marketer in Payyanur, Kannur | Abhishek Prakash'
+TITLES['freelance-dubai'] = 'Freelance Digital Marketer in Dubai | Abhishek Prakash'
+DESCS['freelance-dubai'] = 'Freelance digital marketer in Dubai with 5+ years in Meta Ads, Google Ads, lead generation, social media and SEO. See real work, how I price and how to start.'
+TITLES['payyanur'] = 'Digital & Social Media Marketer in Payyanur | Abhishek'
 DESCS['payyanur'] = 'Digital marketer for Payyanur businesses: Meta Ads, Instagram, content and lead generation. Worked with Unicorn Bakes, Brandvo Digital and Land4Sale Payyanur.'
 TITLES['case-studies'] = 'Digital Marketing Portfolio & Case Studies | Abhishek'
 DESCS['case-studies'] = 'Digital marketing case studies by Abhishek Prakash: Unicorn Bakes, @TheWorldStories, a business consultancy, Zee Real Estate, Dr. Sara Hashemi and four websites.'
@@ -689,6 +690,7 @@ SITE_UPDATED = '2026-12-25'   # bump when page content changes (sitemap lastmod,
 # Google stops trusting <lastmod> when every page claims a new date on every deploy.
 PAGE_UPDATED = {k: '2026-12-28' for k in ('kn-seo', 'kerala', 'kozhikode', 'thrissur', 'meta-budget-uae', 'google-first-page', 'google-business-profile')}
 PAGE_UPDATED.update({k: '2026-12-30' for k in ('home', 'cs-seo-website', 'case-studies', 'kozhikode', 'kn-seo', 'svc-seo')})
+PAGE_UPDATED.update({k: '2027-01-02' for k in ('home', 'hire', 'freelance-dubai', 'freelancer-vs-agency-dubai', 'payyanur', 'thrissur', 'meta-budget-uae', 'meta-ads-dubai-real-estate', 'svc-seo', 'svc-consulting')})
 def updated(pid): return max(SITE_UPDATED, PAGE_UPDATED.get(pid, ''))
 WEBSITE = {"@type": "WebSite", "@id": "https://abhishekreally.com/#website", "url": "https://abhishekreally.com/", "name": "Abhishek Prakash",
   "alternateName": "abhishekreally.com", "inLanguage": "en", "publisher": {"@id": "https://abhishekreally.com/#person"}}
@@ -789,7 +791,7 @@ LD['kerala'] = _ld({"@type": "Service", "name": "Digital marketing in Kerala", "
 LD['payyanur'] = _ld({"@type": "Service", "name": "Digital marketing in Payyanur", "serviceType": "Digital Marketing", "url": SITE + "/digital-marketing-payyanur",
     "provider": {"@id": "https://abhishekreally.com/#person"}, "areaServed": [{"@type": "City", "name": n} for n in ["Payyanur", "Kannur", "Kasaragod"]] + [{"@type": "State", "name": "Kerala"}],
     "description": DESCS['payyanur']}, PERSON, BUSINESS, _faqnode(_page_faq('payyanur')), _crumbs(("Digital marketing in Kerala", SITE + "/digital-marketing-expert-kerala"), ("Payyanur", SITE + "/digital-marketing-payyanur")))
-LD['freelance-dubai'] = _ld({"@type": "Service", "name": "Freelance digital marketing in Dubai", "serviceType": "Digital Marketing", "url": SITE + "/freelance-digital-marketer-dubai",
+LD['freelance-dubai'] = _ld({"@type": "Service", "name": "Freelance digital marketer in Dubai", "serviceType": "Digital Marketing", "url": SITE + "/freelance-digital-marketer-dubai",
     "provider": {"@id": "https://abhishekreally.com/#person"}, "areaServed": [{"@type": "City", "name": "Dubai"}, {"@type": "Country", "name": "United Arab Emirates"}],
     "description": DESCS['freelance-dubai']}, PERSON, _faqnode(_page_faq('freelance-dubai')), _crumbs(("Freelance digital marketer in Dubai", SITE + "/freelance-digital-marketer-dubai")))
 FAVICON = '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png"><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#f7f7f4">'

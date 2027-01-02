@@ -221,10 +221,10 @@ SERVICE_PAGES = [
 {
  'id': 'svc-consulting', 'slug': 'services/digital-marketing-consulting', 'crumb': 'Consulting',
  'name': 'Digital Marketing Consulting',
- 'seo_title': 'Digital Marketing Consultant in Dubai | Abhishek Prakash',
- 'desc': 'Digital marketing consultant in Dubai: ad account and social media audits, growth strategy and guidance for in-house teams, from a hands-on marketer.',
+ 'seo_title': 'Freelance Digital Marketing Consultant in Dubai | Abhishek',
+ 'desc': 'Freelance digital marketing consultant in Dubai: ad account and social media audits, growth strategy and guidance for in-house teams, from a hands-on marketer.',
  'pill': 'Service · Consulting',
- 'h1': 'Digital marketing consultant in Dubai <span class="ghost">for brands that want a clear plan.</span>',
+ 'h1': 'Freelance digital marketing consultant in Dubai <span class="ghost">for brands that want a clear plan.</span>',
  'lead': 'Not every business needs a full-time marketer. Sometimes you need someone experienced to look at what you’re doing, tell you honestly what is and isn’t working, and give your team a plan.',
  'local_h': 'An independent view <span class="ghost">for Dubai businesses.</span>',
  'local': ['Many Dubai businesses already pay an agency, a freelancer or an in-house marketer, and still can’t tell what is working. A consultant’s job is to give an honest, independent answer and a plan.',
@@ -299,10 +299,10 @@ SERVICE_PAGES = [
 {
  'id': 'svc-seo', 'slug': 'services/seo', 'crumb': 'SEO',
  'name': 'SEO Services',
- 'seo_title': 'SEO Specialist in Dubai | Freelance SEO, Abhishek Prakash',
+ 'seo_title': 'Freelance SEO Specialist in Dubai | Abhishek Prakash',
  'desc': 'Freelance SEO specialist in Dubai: technical SEO, local SEO, on-page content and AI search readiness for UAE businesses. Honest reporting, no ranking guarantees.',
  'pill': 'Service · SEO',
- 'h1': 'SEO specialist in Dubai <span class="ghost">for businesses that want to be found.</span>',
+ 'h1': 'Freelance SEO specialist in Dubai <span class="ghost">for businesses that want to be found.</span>',
  'lead': 'When a customer in Dubai searches for what you sell, your business should be in the results they trust. I handle the technical work, the pages and your local presence, and report in plain language on what changed.',
  'problems': [
    ('A website Google can’t read well', 'Slow pages, missing titles, broken links or no sitemap hold back everything else. I fix the foundations first.'),
@@ -333,6 +333,7 @@ SERVICE_PAGES = [
  'related': ['svc-google-ads', 'svc-content', 'svc-consulting'],
  'faq': [
    ('How long does SEO take in Dubai?', 'Usually several months before results are steady, depending on your website, your category and the competition. Technical fixes and a good Google Business Profile can help sooner.'),
+   ('Should I hire a freelance SEO expert or an agency in Dubai?', 'A freelancer suits one website with a clear set of services: the person who checks the site also fixes it and explains the results. An agency suits large sites, several languages or a lot of new content every month. <a class="v link" href="@freelancer-vs-agency-dubai">I compare the two here.</a>'),
    ('Can you guarantee first page rankings?', 'No, and be careful with anyone who does. I promise the work, clear reporting and honest advice on what is realistic.'),
    ('Can I get a Google Business Profile without an office in Dubai?', 'Only if you serve customers at their location or have a real place where customers are served. Google does not allow virtual offices or addresses you don’t staff. I check eligibility before setting one up.'),
    ('Do you do WordPress SEO?', 'Yes. Most SEO work applies directly to WordPress, and I also manage WordPress websites.'),

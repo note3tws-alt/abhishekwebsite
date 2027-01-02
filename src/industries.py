@@ -184,7 +184,7 @@ INDUSTRIES = [
  'special_p': 'Three honest options, including two that aren’t monthly management.',
  'special': '''<div class="opts"><div><h3>Do it yourself, with a plan</h3><p>You have time but no direction. I audit what you have and write a prioritised plan you can follow.</p><a class="arrow-link" href="@svc-consulting">Consulting {{i:arrow}}</a></div>
 <div><h3>Fix one thing</h3><p>You know what’s broken: a website that brings no enquiries, an ad account, tracking. I do that job and hand it back.</p><a class="arrow-link" href="@svc-web">Website optimisation {{i:arrow}}</a></div>
-<div><h3>Hand it over</h3><p>You’d rather run the business. I manage ads and content each month and report in enquiries and sales.</p><a class="arrow-link" href="@freelance-dubai">How hiring me works {{i:arrow}}</a></div></div>''',
+<div><h3>Hand it over</h3><p>You’d rather run the business. I manage ads and content each month and report in enquiries and sales.</p><a class="arrow-link" href="@freelance-dubai">Hire a freelance marketer {{i:arrow}}</a></div></div>''',
  'services': [('svc-consulting', 'An independent look at what you have, and what to do next.'), ('svc-lead-generation', 'A steady flow of enquiries that doesn’t depend on referrals.'), ('svc-web', 'A site that explains what you do and gets people to message.'), ('svc-seo', 'Being found without paying for every click.')],
  'proof_p': 'Most of the businesses I’ve worked with are owner-run. These three are written up in detail.',
  'proof': ['cs-unicorn-bakes', 'cs-consultancy', 'cs-theglodoc'], 'logos': [],
