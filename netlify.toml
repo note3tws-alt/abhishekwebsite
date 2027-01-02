@@ -26,6 +26,15 @@
   status = 200
   force = true
 [[redirects]]
+  from = "/industries"
+  to = "/industries.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/case-studies/fairmont"
+  to = "/case-studies"
+  status = 301
+[[redirects]]
   from = "/work"
   to = "/case-studies"
   status = 301
